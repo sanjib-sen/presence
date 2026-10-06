@@ -24,7 +24,6 @@ docs/raw/github/.github/
 
 # Captures (*.bin), logs (*.csv, *.jsonl, *.log), firmware images and backups are kept on purpose.
 
-# Bundled third-party search library from the vendor website. Not documentation, and it
-# trips GitHub's secret scanner (a 32-character string near the word "mistral").
-docs/raw/website/chunks/team-search.worker-*.js
-docs/raw/website/extracted/team-search.worker-*.txt
+# Saved copy of the vendor's website (19 MB of their content, including bundled libraries that
+# trip GitHub's secret scanner). Kept on disk only; docs/10 to docs/12 summarise it.
+docs/raw/website/
