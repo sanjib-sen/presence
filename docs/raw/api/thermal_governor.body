@@ -1,0 +1,1 @@
+{"current_freq_mhz":600,"current_step":0,"demand_level":"Idle","max_stable_mhz":1000,"max_step":4,"steps_mhz":[600,700,800,900,1000],"thermal_zone":"Cool","tick_count":1943,"turbo_active":true,"turbo_cooldown":false}

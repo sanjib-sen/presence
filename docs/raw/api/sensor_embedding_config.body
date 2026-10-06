@@ -1,0 +1,1 @@
+{"anti_spoofing":{"action":"warn","enabled":true,"min_entropy_bits":0.5,"streak_threshold":3},"features":{"basic":true,"cross_channel":false,"spectral":false,"temporal":true},"hd_gate_threshold":128,"hd_hash_bits":1024,"normalization":{"ema_alpha":0.1,"method":"ema_zscore","warmup_samples":50},"store_dimension":8,"window_ms":100,"window_overlap":0.5}

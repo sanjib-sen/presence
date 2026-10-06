@@ -1,0 +1,265 @@
+Listening on UDP 5006. Ctrl-C to stop.
+09:17:04 node1 empty   score=  0.00 motion= 0.00  breath=  0.0 heart=  0.0 persons=0 rssi=-67 raw=1/s
+09:17:05 node1 empty   score=  0.00 motion= 0.00  breath=  0.0 heart=  0.0 persons=0 rssi=-66 raw=33/s
+09:17:07 node1 empty   score=  0.00 motion= 0.00  breath=  0.0 heart=  0.0 persons=0 rssi=-66 raw=36/s
+09:17:08 node1 empty   score=  0.00 motion= 0.00  breath=  0.0 heart=  0.0 persons=0 rssi=-66 raw=34/s
+09:17:09 node1 empty   score=  0.00 motion= 0.00  breath=  0.0 heart=  0.0 persons=0 rssi=-66 raw=36/s
+09:17:10 node1 PRESENT score=  0.84 motion= 0.84* breath=  0.0 heart=  0.0 persons=2 rssi=-66 raw=34/s  <-- changed
+09:17:11 node1 PRESENT score=  6.16 motion= 6.16* breath=  0.0 heart= 70.3 persons=2 rssi=-66 raw=37/s
+09:17:12 node1 PRESENT score=  2.79 motion= 2.79* breath=  0.0 heart= 85.9 persons=2 rssi=-66 raw=36/s
+09:17:13 node1 PRESENT score= 17.38 motion=17.38* breath=  0.0 heart= 78.6 persons=2 rssi=-66 raw=35/s
+09:17:14 node1 PRESENT score= 10.64 motion=10.64* breath= 21.1 heart= 76.7 persons=2 rssi=-66 raw=36/s
+09:17:15 node1 PRESENT score= 10.68 motion=10.68* breath= 21.0 heart= 85.7 persons=2 rssi=-66 raw=35/s
+09:17:16 node1 PRESENT score=  3.98 motion= 3.98* breath= 21.0 heart= 85.2 persons=2 rssi=-66 raw=36/s
+09:17:17 node1 PRESENT score=  2.56 motion= 2.56* breath= 21.4 heart= 79.8 persons=2 rssi=-66 raw=40/s
+09:17:18 node1 PRESENT score=  4.06 motion= 4.06* breath= 21.4 heart= 80.1 persons=2 rssi=-66 raw=37/s
+09:17:19 node1 PRESENT score=  6.22 motion= 6.22* breath= 22.0 heart= 99.9 persons=2 rssi=-66 raw=33/s
+09:17:20 node1 PRESENT score= 11.20 motion=11.20* breath= 22.0 heart= 79.8 persons=3 rssi=-66 raw=34/s
+09:17:21 node1 PRESENT score=  9.25 motion= 9.25* breath= 22.1 heart= 80.0 persons=3 rssi=-66 raw=38/s
+09:17:22 node1 PRESENT score=  5.30 motion= 5.30* breath= 22.0 heart= 80.0 persons=3 rssi=-66 raw=34/s
+09:17:23 node1 PRESENT score= 14.95 motion=14.95* breath= 22.2 heart= 80.0 persons=3 rssi=-66 raw=37/s
+09:17:24 node1 PRESENT score=  9.02 motion= 9.02* breath= 22.4 heart= 80.0 persons=3 rssi=-66 raw=35/s
+09:17:25 node1 PRESENT score= 13.77 motion=13.77* breath= 21.9 heart= 79.8 persons=3 rssi=-66 raw=35/s
+09:17:26 node1 PRESENT score= 17.69 motion=17.69* breath= 21.9 heart= 86.5 persons=3 rssi=-66 raw=37/s
+09:17:27 node1 PRESENT score=  2.23 motion= 2.23* breath= 21.9 heart= 84.3 persons=3 rssi=-66 raw=36/s
+09:17:28 node1 PRESENT score=  2.77 motion= 2.77* breath= 22.0 heart= 83.3 persons=3 rssi=-66 raw=34/s
+09:17:29 node1 PRESENT score=  2.65 motion= 2.65* breath= 21.5 heart= 82.7 persons=3 rssi=-66 raw=35/s
+09:17:30 node1 PRESENT score=  5.35 motion= 5.35* breath= 21.4 heart= 81.9 persons=2 rssi=-66 raw=37/s
+09:17:31 node1 PRESENT score= 16.74 motion=16.74* breath= 21.5 heart= 75.1 persons=2 rssi=-66 raw=38/s
+09:17:32 node1 PRESENT score=  7.16 motion= 7.16* breath= 17.4 heart= 80.2 persons=2 rssi=-66 raw=33/s
+09:17:33 node1 PRESENT score=  2.11 motion= 2.11* breath= 17.5 heart= 75.5 persons=2 rssi=-66 raw=33/s
+09:17:34 node1 PRESENT score=  5.41 motion= 5.41* breath= 17.1 heart= 79.9 persons=2 rssi=-66 raw=33/s
+09:17:35 node1 PRESENT score=  3.20 motion= 3.20* breath= 16.8 heart= 81.5 persons=2 rssi=-66 raw=33/s
+09:17:36 node1 PRESENT score= 13.28 motion=13.28* breath= 16.4 heart= 80.9 persons=2 rssi=-66 raw=31/s
+09:17:37 node1 PRESENT score=  5.70 motion= 5.70* breath= 16.5 heart= 80.3 persons=2 rssi=-66 raw=35/s
+09:17:38 node1 PRESENT score=  3.95 motion= 3.95* breath= 16.6 heart= 80.0 persons=2 rssi=-66 raw=37/s
+09:17:39 node1 PRESENT score=  9.39 motion= 9.39* breath= 20.2 heart= 80.9 persons=2 rssi=-66 raw=33/s
+09:17:40 node1 PRESENT score= 12.46 motion=12.46* breath= 25.3 heart= 81.2 persons=3 rssi=-66 raw=34/s
+09:17:42 node1 PRESENT score= 11.18 motion=11.18* breath= 25.0 heart= 78.6 persons=3 rssi=-66 raw=37/s
+09:17:43 node1 PRESENT score=  6.58 motion= 6.58* breath= 23.8 heart= 77.6 persons=3 rssi=-66 raw=34/s
+09:17:44 node1 PRESENT score=  3.67 motion= 3.67* breath= 23.8 heart= 81.2 persons=3 rssi=-66 raw=35/s
+09:17:45 node1 PRESENT score= 17.48 motion=17.48* breath= 25.0 heart= 79.3 persons=3 rssi=-66 raw=36/s
+09:17:46 node1 PRESENT score=  4.63 motion= 4.63* breath= 27.9 heart= 79.6 persons=3 rssi=-66 raw=34/s
+09:17:47 node1 PRESENT score=  3.98 motion= 3.98* breath= 28.2 heart= 79.0 persons=3 rssi=-66 raw=38/s
+09:17:48 node1 PRESENT score=  3.06 motion= 3.06* breath= 25.9 heart= 78.5 persons=3 rssi=-66 raw=35/s
+09:17:49 node1 PRESENT score= 12.09 motion=12.09* breath= 27.3 heart= 78.2 persons=3 rssi=-66 raw=33/s
+09:17:50 node1 PRESENT score=  7.30 motion= 7.30* breath= 25.9 heart= 77.6 persons=3 rssi=-66 raw=31/s
+09:17:51 node1 PRESENT score=  5.61 motion= 5.61* breath= 25.9 heart= 77.6 persons=3 rssi=-66 raw=37/s
+09:17:52 node1 PRESENT score= 10.67 motion=10.67* breath= 24.6 heart= 77.6 persons=3 rssi=-66 raw=33/s
+09:17:53 node1 PRESENT score=  4.34 motion= 4.34* breath= 25.9 heart= 77.6 persons=3 rssi=-66 raw=37/s
+09:17:54 node1 PRESENT score=  3.68 motion= 3.68* breath= 25.9 heart= 80.5 persons=3 rssi=-66 raw=31/s
+09:17:55 node1 PRESENT score=  8.40 motion= 8.40* breath= 23.8 heart= 82.9 persons=3 rssi=-66 raw=35/s
+09:17:56 node1 PRESENT score=  1.62 motion= 1.62* breath= 21.9 heart= 82.9 persons=4 rssi=-66 raw=39/s
+09:17:57 node1 PRESENT score=  4.50 motion= 4.50* breath= 23.2 heart= 81.1 persons=4 rssi=-66 raw=35/s
+09:17:58 node1 PRESENT score=  8.39 motion= 8.39* breath= 22.2 heart= 83.7 persons=4 rssi=-66 raw=33/s
+09:17:59 node1 PRESENT score=  5.71 motion= 5.71* breath= 22.2 heart= 84.9 persons=4 rssi=-66 raw=32/s
+09:18:00 node1 PRESENT score= 13.91 motion=13.91* breath= 22.5 heart= 87.8 persons=3 rssi=-66 raw=31/s
+09:18:01 node1 PRESENT score=  3.41 motion= 3.41* breath= 19.0 heart= 87.7 persons=3 rssi=-66 raw=9/s
+09:18:03 node1 PRESENT score=  6.56 motion= 6.56* breath= 16.3 heart= 73.5 persons=3 rssi=-66 raw=9/s
+09:18:04 node1 PRESENT score=  8.85 motion= 8.85* breath= 17.7 heart= 73.3 persons=3 rssi=-66 raw=6/s
+09:18:05 node1 PRESENT score=  9.33 motion= 9.33* breath= 16.0 heart= 63.8 persons=3 rssi=-66 raw=5/s
+09:18:06 node1 PRESENT score=  4.06 motion= 4.06* breath= 16.0 heart= 49.0 persons=3 rssi=-66 raw=39/s
+09:18:08 node1 PRESENT score= 19.89 motion=19.89* breath= 16.9 heart= 59.1 persons=3 rssi=-66 raw=25/s
+09:18:09 node1 PRESENT score=  3.70 motion= 3.70* breath= 19.3 heart= 59.1 persons=3 rssi=-66 raw=31/s
+09:18:10 node1 PRESENT score=  3.20 motion= 3.20* breath= 25.8 heart= 59.1 persons=3 rssi=-66 raw=35/s
+09:18:11 node1 empty   score=  9.20 motion= 9.20* breath= 31.7 heart= 59.1 persons=0 rssi=-66 raw=36/s  <-- changed
+09:18:12 node1 empty   score= 14.07 motion=14.07* breath= 35.3 heart= 59.1 persons=0 rssi=-66 raw=33/s
+09:18:14 node1 PRESENT score=  6.60 motion= 6.60* breath= 38.6 heart= 59.1 persons=3 rssi=-66 raw=24/s  <-- changed
+09:18:15 node1 empty   score=  7.13 motion= 7.13* breath= 38.4 heart= 59.1 persons=0 rssi=-66 raw=38/s  <-- changed
+09:18:16 node1 empty   score=  3.05 motion= 3.05* breath= 38.4 heart= 59.1 persons=0 rssi=-66 raw=34/s
+09:18:17 node1 empty   score=  7.48 motion= 7.48* breath= 38.4 heart= 59.1 persons=0 rssi=-66 raw=37/s
+09:18:18 node1 empty   score=  3.38 motion= 3.38* breath= 40.0 heart= 59.1 persons=0 rssi=-66 raw=36/s
+09:18:19 node1 empty   score=  8.13 motion= 8.13* breath= 40.0 heart= 59.1 persons=0 rssi=-66 raw=35/s
+09:18:20 node1 empty   score=  3.93 motion= 3.93* breath= 39.6 heart= 59.1 persons=0 rssi=-66 raw=29/s
+09:18:21 node1 empty   score= 15.16 motion=15.16* breath= 37.7 heart= 59.1 persons=0 rssi=-66 raw=32/s
+09:18:22 node1 empty   score=  2.35 motion= 2.35* breath= 38.2 heart= 59.1 persons=0 rssi=-66 raw=33/s
+09:18:24 node1 empty   score=  5.61 motion= 5.61* breath= 32.5 heart= 59.1 persons=0 rssi=-66 raw=32/s
+09:18:25 node1 empty   score=  2.32 motion= 2.32* breath= 34.0 heart= 68.7 persons=0 rssi=-66 raw=38/s
+09:18:26 node1 empty   score=  3.63 motion= 3.63* breath= 27.5 heart= 71.4 persons=0 rssi=-66 raw=33/s
+09:18:27 node1 empty   score=  5.00 motion= 5.00* breath= 24.3 heart= 73.7 persons=0 rssi=-66 raw=32/s
+09:18:28 node1 empty   score=  6.94 motion= 6.94* breath= 32.0 heart= 73.3 persons=0 rssi=-66 raw=36/s
+09:18:29 node1 empty   score=  4.49 motion= 4.49* breath= 38.6 heart= 79.9 persons=0 rssi=-66 raw=34/s
+09:18:30 node1 empty   score=  3.04 motion= 3.04* breath= 38.6 heart= 80.9 persons=0 rssi=-66 raw=36/s
+09:18:31 node1 empty   score=  2.63 motion= 2.63* breath= 38.6 heart= 80.9 persons=0 rssi=-66 raw=35/s
+09:18:32 node1 PRESENT score= 30.22 motion=30.22* breath= 39.4 heart= 80.9 persons=4 rssi=-66 raw=37/s  <-- changed
+09:18:33 node1 empty   score=  6.93 motion= 6.93* breath= 39.4 heart= 85.8 persons=0 rssi=-66 raw=35/s  <-- changed
+09:18:34 node1 empty   score=  2.41 motion= 2.41* breath= 36.1 heart= 84.4 persons=0 rssi=-66 raw=36/s
+09:18:35 node1 empty   score= 13.63 motion=13.63* breath= 35.9 heart= 87.8 persons=0 rssi=-66 raw=35/s
+09:18:36 node1 PRESENT score= 25.61 motion=25.61* breath= 39.5 heart= 86.0 persons=4 rssi=-66 raw=32/s  <-- changed
+09:18:37 node1 empty   score=  8.43 motion= 8.43* breath= 39.5 heart= 87.4 persons=0 rssi=-66 raw=33/s  <-- changed
+09:18:38 node1 PRESENT score= 25.54 motion=25.54* breath= 37.3 heart= 85.3 persons=0 rssi=-66 raw=37/s  <-- changed
+09:18:39 node1 empty   score=  5.69 motion= 5.69* breath= 37.4 heart= 85.3 persons=0 rssi=-66 raw=37/s  <-- changed
+09:18:40 node1 empty   score=  1.24 motion= 1.24* breath= 33.3 heart= 85.3 persons=0 rssi=-66 raw=36/s
+09:18:41 node1 empty   score=  3.45 motion= 3.45* breath= 26.3 heart= 85.3 persons=0 rssi=-66 raw=32/s
+09:18:42 node1 empty   score=  8.08 motion= 8.08* breath= 23.5 heart= 85.3 persons=0 rssi=-66 raw=37/s
+09:18:43 node1 empty   score= 10.92 motion=10.92* breath= 26.0 heart= 85.3 persons=0 rssi=-66 raw=33/s
+09:18:44 node1 empty   score=  5.01 motion= 5.01* breath= 22.2 heart= 85.3 persons=0 rssi=-66 raw=36/s
+09:18:45 node1 empty   score=  4.11 motion= 4.11* breath= 22.3 heart= 85.3 persons=0 rssi=-66 raw=34/s
+09:18:46 node1 empty   score=  7.81 motion= 7.81* breath= 22.7 heart= 85.3 persons=0 rssi=-66 raw=36/s
+09:18:47 node1 empty   score=  5.32 motion= 5.32* breath= 22.7 heart= 85.3 persons=0 rssi=-66 raw=34/s
+09:18:48 node1 empty   score=  7.44 motion= 7.44* breath= 21.3 heart= 64.4 persons=0 rssi=-66 raw=36/s
+09:18:49 node1 empty   score=  3.78 motion= 3.78* breath= 22.3 heart= 63.0 persons=0 rssi=-66 raw=36/s
+09:18:50 node1 empty   score= 13.68 motion=13.68* breath= 22.3 heart= 62.9 persons=0 rssi=-66 raw=31/s
+09:18:51 node1 empty   score=  8.29 motion= 8.29* breath= 21.2 heart= 62.9 persons=0 rssi=-66 raw=32/s
+09:18:52 node1 empty   score= 19.80 motion=19.80* breath= 21.2 heart= 62.9 persons=0 rssi=-66 raw=35/s
+09:18:53 node1 empty   score=  2.74 motion= 2.74* breath= 23.3 heart= 62.9 persons=0 rssi=-66 raw=33/s
+09:18:55 node1 empty   score=  2.71 motion= 2.71* breath= 23.8 heart= 62.9 persons=0 rssi=-66 raw=35/s
+09:18:56 node1 empty   score=  3.26 motion= 3.26* breath= 23.9 heart= 62.9 persons=0 rssi=-66 raw=38/s
+09:18:57 node1 empty   score=  4.45 motion= 4.45* breath= 28.7 heart= 62.9 persons=0 rssi=-66 raw=36/s
+09:18:58 node1 empty   score=  1.43 motion= 1.43* breath= 31.9 heart= 62.9 persons=0 rssi=-66 raw=37/s
+09:18:59 node1 empty   score=  7.32 motion= 7.32* breath= 32.2 heart= 62.9 persons=0 rssi=-66 raw=35/s
+09:19:00 node1 empty   score=  4.89 motion= 4.89* breath= 33.7 heart= 62.9 persons=0 rssi=-66 raw=36/s
+09:19:01 node1 empty   score=  4.44 motion= 4.44* breath= 31.5 heart= 62.9 persons=0 rssi=-66 raw=37/s
+09:19:02 node1 empty   score=  2.79 motion= 2.79* breath= 35.3 heart= 62.9 persons=0 rssi=-66 raw=36/s
+09:19:03 node1 empty   score=  6.31 motion= 6.31* breath= 35.4 heart= 62.9 persons=0 rssi=-66 raw=34/s
+09:19:04 node1 empty   score=  8.02 motion= 8.02* breath= 35.1 heart= 62.9 persons=0 rssi=-66 raw=34/s
+09:19:05 node1 empty   score= 11.31 motion=11.31* breath= 27.6 heart= 95.8 persons=0 rssi=-66 raw=36/s
+09:19:06 node1 empty   score=  3.11 motion= 3.11* breath= 27.5 heart= 95.2 persons=0 rssi=-66 raw=36/s
+09:19:07 node1 empty   score=  7.58 motion= 7.58* breath= 27.0 heart= 95.2 persons=0 rssi=-65 raw=35/s
+09:19:08 node1 empty   score= 12.91 motion=12.91* breath= 26.9 heart= 95.2 persons=0 rssi=-66 raw=32/s
+09:19:09 node1 empty   score=  4.96 motion= 4.96* breath= 19.9 heart= 95.2 persons=0 rssi=-66 raw=35/s
+09:19:10 node1 empty   score= 18.57 motion=18.57* breath= 19.5 heart= 95.2 persons=0 rssi=-66 raw=34/s
+09:19:11 node1 empty   score=  3.71 motion= 3.71* breath= 18.5 heart= 95.2 persons=0 rssi=-66 raw=39/s
+09:19:12 node1 empty   score= 11.55 motion=11.55* breath= 18.5 heart= 95.2 persons=0 rssi=-66 raw=39/s
+09:19:13 node1 empty   score=  4.61 motion= 4.61* breath= 23.8 heart= 83.9 persons=0 rssi=-66 raw=33/s
+09:19:14 node1 empty   score=  4.12 motion= 4.12* breath= 19.6 heart= 82.4 persons=0 rssi=-66 raw=37/s
+09:19:15 node1 empty   score=  4.59 motion= 4.59* breath= 19.6 heart= 83.4 persons=0 rssi=-66 raw=33/s
+09:19:16 node1 empty   score=  6.67 motion= 6.67* breath= 20.8 heart= 82.7 persons=0 rssi=-66 raw=41/s
+09:19:17 node1 empty   score= 10.86 motion=10.86* breath= 20.8 heart= 83.8 persons=0 rssi=-66 raw=37/s
+09:19:18 node1 empty   score= 11.89 motion=11.89* breath= 26.0 heart= 85.6 persons=0 rssi=-66 raw=38/s
+09:19:19 node1 empty   score=  4.86 motion= 4.86* breath= 25.9 heart= 85.0 persons=0 rssi=-66 raw=33/s
+09:19:20 node1 empty   score= 11.50 motion=11.50* breath= 26.0 heart= 87.3 persons=0 rssi=-66 raw=37/s
+09:19:21 node1 empty   score=  3.83 motion= 3.83* breath= 25.9 heart= 90.2 persons=0 rssi=-66 raw=38/s
+09:19:22 node1 PRESENT score= 17.39 motion=17.39* breath= 20.5 heart= 90.2 persons=3 rssi=-66 raw=35/s  <-- changed
+09:19:23 node1 empty   score=  5.55 motion= 5.55* breath= 23.3 heart= 90.2 persons=0 rssi=-66 raw=35/s  <-- changed
+09:19:24 node1 empty   score=  6.07 motion= 6.07* breath= 24.0 heart= 90.2 persons=0 rssi=-66 raw=34/s
+09:19:25 node1 empty   score=  5.37 motion= 5.37* breath= 24.0 heart= 90.2 persons=0 rssi=-66 raw=35/s
+09:19:26 node1 empty   score= 11.32 motion=11.32* breath= 24.0 heart= 90.2 persons=0 rssi=-66 raw=32/s
+09:19:27 node1 PRESENT score= 21.09 motion=21.09* breath= 23.0 heart= 90.2 persons=3 rssi=-66 raw=40/s  <-- changed
+09:19:28 node1 empty   score=  5.81 motion= 5.81* breath= 25.1 heart= 90.2 persons=0 rssi=-66 raw=35/s  <-- changed
+09:19:29 node1 empty   score= 21.41 motion=21.41* breath= 23.6 heart= 90.2 persons=0 rssi=-66 raw=39/s
+09:19:31 node1 empty   score= 16.29 motion=16.29* breath= 23.7 heart= 90.2 persons=0 rssi=-66 raw=39/s
+09:19:32 node1 empty   score=  6.53 motion= 6.53* breath= 27.3 heart= 90.2 persons=0 rssi=-66 raw=31/s
+09:19:33 node1 PRESENT score= 27.10 motion=27.10* breath= 21.9 heart= 90.2 persons=0 rssi=-66 raw=37/s  <-- changed
+09:19:34 node1 empty   score=  2.32 motion= 2.32* breath= 21.6 heart= 90.2 persons=0 rssi=-66 raw=35/s  <-- changed
+09:19:35 node1 empty   score=  3.21 motion= 3.21* breath= 20.6 heart= 90.2 persons=0 rssi=-66 raw=34/s
+09:19:36 node1 empty   score=  3.40 motion= 3.40* breath= 20.6 heart= 90.2 persons=0 rssi=-66 raw=39/s
+09:19:37 node1 empty   score=  3.92 motion= 3.92* breath= 19.2 heart= 90.2 persons=0 rssi=-66 raw=35/s
+09:19:38 node1 empty   score=  4.61 motion= 4.61* breath= 19.2 heart= 90.2 persons=0 rssi=-66 raw=34/s
+09:19:39 node1 empty   score=  4.31 motion= 4.31* breath= 19.2 heart= 90.2 persons=0 rssi=-66 raw=38/s
+09:19:40 node1 empty   score=  6.84 motion= 6.84* breath= 16.4 heart= 90.2 persons=0 rssi=-66 raw=37/s
+09:19:41 node1 empty   score=  6.56 motion= 6.56* breath= 22.0 heart= 90.2 persons=0 rssi=-66 raw=34/s
+09:19:42 node1 empty   score=  4.52 motion= 4.52* breath= 22.1 heart= 90.2 persons=0 rssi=-66 raw=37/s
+09:19:43 node1 empty   score= 15.97 motion=15.97* breath= 23.8 heart= 90.2 persons=0 rssi=-66 raw=33/s
+09:19:44 node1 empty   score=  3.64 motion= 3.64* breath= 23.6 heart= 90.2 persons=0 rssi=-66 raw=36/s
+09:19:45 node1 empty   score=  3.79 motion= 3.79* breath= 23.6 heart= 90.2 persons=0 rssi=-66 raw=34/s
+09:19:46 node1 empty   score=  5.60 motion= 5.60* breath= 25.6 heart= 90.2 persons=0 rssi=-66 raw=35/s
+09:19:47 node1 empty   score= 11.06 motion=11.06* breath= 25.5 heart= 89.8 persons=0 rssi=-66 raw=36/s
+09:19:48 node1 empty   score= 13.49 motion=13.49* breath= 25.3 heart= 91.3 persons=0 rssi=-66 raw=35/s
+09:19:49 node1 empty   score= 11.39 motion=11.39* breath= 27.4 heart= 91.6 persons=0 rssi=-66 raw=34/s
+09:19:50 node1 empty   score= 15.22 motion=15.22* breath= 28.7 heart= 92.5 persons=0 rssi=-66 raw=33/s
+09:19:51 node1 empty   score=  1.21 motion= 1.21* breath= 28.7 heart= 45.4 persons=0 rssi=-66 raw=31/s
+09:19:52 node1 empty   score=  5.30 motion= 5.30* breath= 27.2 heart= 89.0 persons=0 rssi=-66 raw=35/s
+09:19:53 node1 empty   score=  8.86 motion= 8.86* breath= 26.8 heart= 88.7 persons=0 rssi=-66 raw=34/s
+09:19:54 node1 empty   score=  3.48 motion= 3.48* breath= 25.9 heart= 88.8 persons=0 rssi=-66 raw=37/s
+09:19:55 node1 empty   score= 10.27 motion=10.27* breath= 25.2 heart= 90.1 persons=0 rssi=-66 raw=37/s
+09:19:56 node1 empty   score=  5.88 motion= 5.88* breath= 26.4 heart= 88.7 persons=0 rssi=-66 raw=39/s
+09:19:57 node1 empty   score=  2.69 motion= 2.69* breath= 26.5 heart= 87.6 persons=0 rssi=-66 raw=35/s
+09:19:58 node1 empty   score=  9.60 motion= 9.60* breath= 27.5 heart= 86.5 persons=0 rssi=-66 raw=35/s
+09:19:59 node1 empty   score= 11.77 motion=11.77* breath= 22.5 heart= 85.9 persons=0 rssi=-66 raw=38/s
+09:20:00 node1 empty   score=  2.35 motion= 2.35* breath= 22.6 heart= 86.4 persons=0 rssi=-66 raw=37/s
+09:20:01 node1 empty   score=  3.60 motion= 3.60* breath= 21.8 heart= 86.8 persons=0 rssi=-66 raw=33/s
+09:20:02 node1 empty   score=  3.93 motion= 3.93* breath= 20.4 heart= 82.3 persons=0 rssi=-66 raw=39/s
+09:20:03 node1 empty   score=  1.94 motion= 1.94* breath= 20.1 heart= 82.0 persons=0 rssi=-66 raw=31/s
+09:20:04 node1 PRESENT score= 22.00 motion=22.00* breath= 19.9 heart= 83.0 persons=3 rssi=-66 raw=36/s  <-- changed
+09:20:05 node1 empty   score=  4.32 motion= 4.32* breath= 19.2 heart= 82.1 persons=0 rssi=-66 raw=35/s  <-- changed
+09:20:06 node1 empty   score=  2.58 motion= 2.58* breath= 19.3 heart= 82.5 persons=0 rssi=-66 raw=34/s
+09:20:07 node1 empty   score=  3.70 motion= 3.70* breath= 22.4 heart= 82.2 persons=0 rssi=-66 raw=36/s
+09:20:08 node1 empty   score=  2.93 motion= 2.93* breath= 22.5 heart= 85.7 persons=0 rssi=-66 raw=37/s
+09:20:09 node1 empty   score=  9.21 motion= 9.21* breath= 22.2 heart= 85.8 persons=0 rssi=-66 raw=38/s
+09:20:10 node1 empty   score=  5.93 motion= 5.93* breath= 22.4 heart= 86.6 persons=0 rssi=-66 raw=36/s
+09:20:11 node1 empty   score=  2.16 motion= 2.16* breath= 20.7 heart= 93.6 persons=0 rssi=-66 raw=37/s
+09:20:13 node1 empty   score=  7.38 motion= 7.38* breath= 20.6 heart= 92.8 persons=0 rssi=-66 raw=37/s
+09:20:14 node1 empty   score=  4.89 motion= 4.89* breath= 19.4 heart= 48.2 persons=0 rssi=-66 raw=36/s
+09:20:15 node1 empty   score=  6.87 motion= 6.87* breath= 19.4 heart= 48.1 persons=0 rssi=-66 raw=37/s
+09:20:16 node1 empty   score=  3.45 motion= 3.45* breath= 19.4 heart= 48.3 persons=0 rssi=-66 raw=35/s
+09:20:17 node1 empty   score= 22.14 motion=22.14* breath= 18.7 heart= 50.8 persons=0 rssi=-66 raw=34/s
+09:20:18 node1 PRESENT score= 30.75 motion=30.75* breath= 18.7 heart= 49.8 persons=2 rssi=-66 raw=34/s  <-- changed
+09:20:19 node1 empty   score=  5.49 motion= 5.49* breath= 18.6 heart= 49.8 persons=0 rssi=-66 raw=36/s  <-- changed
+09:20:20 node1 empty   score=  2.89 motion= 2.89* breath= 18.9 heart= 49.8 persons=0 rssi=-66 raw=34/s
+09:20:21 node1 empty   score=  5.10 motion= 5.10* breath= 18.8 heart= 49.8 persons=0 rssi=-66 raw=31/s
+09:20:22 node1 empty   score= 14.00 motion=14.00* breath= 19.0 heart= 49.8 persons=0 rssi=-66 raw=35/s
+09:20:23 node1 empty   score= 10.36 motion=10.36* breath= 18.8 heart= 49.8 persons=0 rssi=-66 raw=33/s
+09:20:24 node1 empty   score=  3.53 motion= 3.53* breath= 18.5 heart= 49.8 persons=0 rssi=-66 raw=35/s
+09:20:25 node1 empty   score=  7.02 motion= 7.02* breath= 21.4 heart= 49.8 persons=0 rssi=-66 raw=35/s
+09:20:26 node1 empty   score= 14.21 motion=14.21* breath= 25.1 heart= 49.8 persons=0 rssi=-66 raw=36/s
+09:20:27 node1 empty   score=  5.00 motion= 5.00* breath= 25.1 heart= 74.5 persons=0 rssi=-66 raw=33/s
+09:20:28 node1 empty   score=  4.93 motion= 4.93* breath= 26.7 heart= 74.9 persons=0 rssi=-66 raw=35/s
+09:20:29 node1 empty   score=  9.68 motion= 9.68* breath= 27.9 heart= 92.2 persons=0 rssi=-66 raw=31/s
+09:20:30 node1 empty   score= 15.45 motion=15.45* breath= 27.7 heart= 92.2 persons=0 rssi=-66 raw=35/s
+09:20:31 node1 empty   score=  5.01 motion= 5.01* breath= 27.6 heart= 84.7 persons=0 rssi=-66 raw=34/s
+09:20:32 node1 empty   score=  4.54 motion= 4.54* breath= 34.1 heart= 84.9 persons=0 rssi=-66 raw=35/s
+09:20:33 node1 empty   score=  4.94 motion= 4.94* breath= 33.6 heart= 83.6 persons=0 rssi=-67 raw=33/s
+09:20:34 node1 empty   score=  2.78 motion= 2.78* breath= 27.5 heart= 84.2 persons=0 rssi=-67 raw=36/s
+09:20:35 node1 empty   score=  3.32 motion= 3.32* breath= 28.6 heart= 74.0 persons=0 rssi=-66 raw=34/s
+09:20:36 node1 empty   score=  6.34 motion= 6.34* breath= 27.0 heart= 86.0 persons=0 rssi=-67 raw=36/s
+09:20:37 node1 empty   score=  4.67 motion= 4.67* breath= 27.8 heart= 98.3 persons=0 rssi=-66 raw=35/s
+09:20:38 node1 empty   score=  9.14 motion= 9.14* breath= 27.8 heart= 98.3 persons=0 rssi=-66 raw=34/s
+09:20:39 node1 empty   score=  4.50 motion= 4.50* breath= 26.6 heart= 86.3 persons=0 rssi=-68 raw=33/s
+09:20:40 node1 empty   score= 12.70 motion=12.70* breath= 26.3 heart= 86.0 persons=0 rssi=-67 raw=37/s
+09:20:41 node1 empty   score=  7.02 motion= 7.02* breath= 26.4 heart= 46.0 persons=0 rssi=-67 raw=38/s
+09:20:42 node1 empty   score=  8.53 motion= 8.53* breath= 24.8 heart= 45.8 persons=0 rssi=-67 raw=35/s
+09:20:43 node1 empty   score=  5.13 motion= 5.13* breath= 28.6 heart= 45.7 persons=0 rssi=-66 raw=31/s
+09:20:44 node1 empty   score=  4.11 motion= 4.11* breath= 28.8 heart= 45.7 persons=0 rssi=-67 raw=34/s
+09:20:45 node1 empty   score= 20.02 motion=20.02* breath= 28.8 heart= 45.7 persons=0 rssi=-66 raw=35/s
+09:20:46 node1 empty   score=  5.91 motion= 5.91* breath= 27.8 heart= 45.7 persons=0 rssi=-66 raw=37/s
+09:20:48 node1 empty   score=  3.41 motion= 3.41* breath= 26.4 heart= 45.7 persons=0 rssi=-66 raw=38/s
+09:20:49 node1 empty   score= 11.30 motion=11.30* breath= 23.6 heart= 45.7 persons=0 rssi=-66 raw=36/s
+09:20:50 node1 empty   score=  4.02 motion= 4.02* breath= 23.3 heart= 45.7 persons=0 rssi=-66 raw=35/s
+09:20:51 node1 empty   score= 14.48 motion=14.48* breath= 21.9 heart= 45.7 persons=0 rssi=-66 raw=36/s
+09:20:52 node1 empty   score=  6.81 motion= 6.81* breath= 21.9 heart= 45.8 persons=0 rssi=-66 raw=35/s
+09:20:53 node1 empty   score= 13.58 motion=13.58* breath= 22.4 heart= 45.8 persons=0 rssi=-66 raw=36/s
+09:20:54 node1 empty   score=  3.53 motion= 3.53* breath= 25.8 heart= 45.8 persons=0 rssi=-66 raw=33/s
+09:20:55 node1 empty   score=  7.03 motion= 7.03* breath= 24.7 heart= 45.5 persons=0 rssi=-66 raw=34/s
+09:20:56 node1 empty   score= 13.02 motion=13.02* breath= 27.4 heart= 45.5 persons=0 rssi=-66 raw=35/s
+09:20:57 node1 empty   score=  2.65 motion= 2.65* breath= 29.2 heart= 79.9 persons=0 rssi=-66 raw=35/s
+09:20:58 node1 empty   score=  5.08 motion= 5.08* breath= 33.1 heart= 80.8 persons=0 rssi=-66 raw=37/s
+09:20:59 node1 empty   score= 17.22 motion=17.22* breath= 33.1 heart= 80.4 persons=0 rssi=-66 raw=34/s
+09:21:00 node1 empty   score=  7.48 motion= 7.48* breath= 37.2 heart= 79.2 persons=0 rssi=-66 raw=34/s
+09:21:01 node1 empty   score=  9.76 motion= 9.76* breath= 38.8 heart= 79.2 persons=0 rssi=-66 raw=34/s
+09:21:02 node1 empty   score=  3.69 motion= 3.69* breath= 38.7 heart= 79.2 persons=0 rssi=-66 raw=37/s
+09:21:03 node1 empty   score=  6.07 motion= 6.07* breath= 38.7 heart= 79.2 persons=0 rssi=-66 raw=33/s
+09:21:04 node1 empty   score=  5.07 motion= 5.07* breath= 38.2 heart= 79.2 persons=0 rssi=-66 raw=36/s
+09:21:05 node1 empty   score=  2.50 motion= 2.50* breath= 38.3 heart= 79.2 persons=0 rssi=-66 raw=35/s
+09:21:06 node1 empty   score= 10.96 motion=10.96* breath= 36.5 heart= 79.2 persons=0 rssi=-66 raw=33/s
+09:21:07 node1 empty   score= 12.18 motion=12.18* breath= 30.7 heart= 79.2 persons=0 rssi=-66 raw=38/s
+09:21:08 node1 empty   score=  5.05 motion= 5.05* breath= 31.2 heart= 79.2 persons=0 rssi=-66 raw=34/s
+09:21:09 node1 empty   score=  6.20 motion= 6.20* breath= 31.4 heart= 79.2 persons=0 rssi=-66 raw=35/s
+09:21:10 node1 empty   score=  5.81 motion= 5.81* breath= 24.3 heart= 79.2 persons=0 rssi=-66 raw=34/s
+09:21:11 node1 empty   score= 10.67 motion=10.67* breath= 28.3 heart= 79.2 persons=0 rssi=-66 raw=31/s
+09:21:12 node1 empty   score=  5.35 motion= 5.35* breath= 28.1 heart= 79.2 persons=0 rssi=-66 raw=38/s
+09:21:14 node1 empty   score=  6.69 motion= 6.69* breath= 21.9 heart= 79.2 persons=0 rssi=-66 raw=16/s
+09:21:15 node1 empty   score=  2.47 motion= 2.47* breath= 22.6 heart= 79.2 persons=0 rssi=-65 raw=36/s
+09:21:16 node1 empty   score=  4.68 motion= 4.68* breath= 25.3 heart= 79.2 persons=0 rssi=-66 raw=39/s
+09:21:17 node1 empty   score=  5.37 motion= 5.37* breath= 27.9 heart= 79.2 persons=0 rssi=-66 raw=35/s
+09:21:18 node1 PRESENT score= 22.20 motion=22.20* breath= 31.8 heart= 79.2 persons=4 rssi=-66 raw=35/s  <-- changed
+09:21:19 node1 PRESENT score= 31.13 motion=31.13* breath= 31.1 heart= 79.2 persons=0 rssi=-66 raw=34/s
+09:21:20 node1 empty   score=  5.58 motion= 5.58* breath= 31.6 heart= 79.2 persons=0 rssi=-66 raw=34/s  <-- changed
+09:21:21 node1 PRESENT score= 22.01 motion=22.01* breath= 37.4 heart= 79.2 persons=4 rssi=-66 raw=38/s  <-- changed
+09:21:22 node1 empty   score=  5.24 motion= 5.24* breath= 32.7 heart= 79.2 persons=0 rssi=-66 raw=34/s  <-- changed
+09:21:23 node1 empty   score=  4.09 motion= 4.09* breath= 32.9 heart= 79.2 persons=0 rssi=-66 raw=34/s
+09:21:24 node1 empty   score=  8.73 motion= 8.73* breath= 28.1 heart= 79.2 persons=0 rssi=-66 raw=36/s
+09:21:25 node1 empty   score=  4.39 motion= 4.39* breath= 29.0 heart= 79.2 persons=0 rssi=-66 raw=36/s
+09:21:26 node1 empty   score=  5.33 motion= 5.33* breath= 29.0 heart= 79.2 persons=0 rssi=-66 raw=32/s
+09:21:27 node1 empty   score= 21.22 motion=21.22* breath= 28.8 heart= 79.2 persons=0 rssi=-66 raw=36/s
+09:21:28 node1 empty   score=  5.58 motion= 5.58* breath= 26.0 heart= 79.2 persons=0 rssi=-66 raw=35/s
+09:21:29 node1 empty   score=  3.19 motion= 3.19* breath= 19.5 heart= 79.2 persons=0 rssi=-66 raw=32/s
+09:21:30 node1 empty   score= 15.30 motion=15.30* breath= 17.9 heart= 79.2 persons=0 rssi=-66 raw=36/s
+09:21:31 node1 empty   score=  6.83 motion= 6.83* breath= 18.0 heart= 79.2 persons=0 rssi=-66 raw=36/s
+09:21:32 node1 empty   score=  4.15 motion= 4.15* breath= 18.4 heart= 79.2 persons=0 rssi=-66 raw=37/s
+09:21:33 node1 empty   score= 14.83 motion=14.83* breath= 18.5 heart= 79.2 persons=0 rssi=-66 raw=34/s
+09:21:34 node1 empty   score=  6.12 motion= 6.12* breath= 18.2 heart= 79.2 persons=0 rssi=-66 raw=36/s
+09:21:35 node1 empty   score=  6.34 motion= 6.34* breath= 16.6 heart= 79.2 persons=0 rssi=-66 raw=34/s
+09:21:36 node1 empty   score=  4.36 motion= 4.36* breath= 16.6 heart= 79.2 persons=0 rssi=-66 raw=37/s
+09:21:37 node1 empty   score=  3.06 motion= 3.06* breath= 18.7 heart= 79.2 persons=0 rssi=-66 raw=36/s
+09:21:38 node1 empty   score=  7.79 motion= 7.79* breath= 18.7 heart= 79.2 persons=0 rssi=-66 raw=32/s

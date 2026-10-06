@@ -1,0 +1,1 @@
+{"actuators":[{"current_state":false,"duty":null,"fire_count":0,"kind":"relay","last_fired_us":0,"name":"fragility-cutoff"},{"current_state":false,"duty":null,"fire_count":0,"kind":"relay","last_fired_us":0,"name":"alarm"},{"current_state":false,"duty":0.0,"fire_count":0,"kind":"pwm","last_fired_us":0,"name":"indicator-brightness"}],"count":3}

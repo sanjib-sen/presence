@@ -1,0 +1,1 @@
+{"jsonrpc": "2.0", "result": {"contents": [{"mimeType": "application/json", "text": "{\"available\":true,\"note\":\"Use seed.status.get for thermal data.\"}", "uri": "telemetry://7935e77c-d7dc-4a68-8dad-60cc8eae4682/thermal"}]}, "id": 6}

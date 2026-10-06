@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Cognitum Seed — Framework</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+--font:'Segoe UI',system-ui,-apple-system,sans-serif;
+--mono:'Cascadia Code','Fira Code',Consolas,monospace;
+--bg:#0a0e1a;--bg2:#111627;--card:#171d30;--card-h:#1e2540;--border:#252d45;
+--t1:#e0e4f0;--t2:#8890a8;--t3:#505872;
+--cyan:#4ecdc4;--cyan-d:rgba(78,205,196,0.15);
+--green:#6bcb77;--green-d:rgba(107,203,119,0.15);
+--amber:#d4a574;--amber-d:rgba(212,165,116,0.15);
+--red:#e06060;--red-d:rgba(224,96,96,0.15);
+--purple:#a78bfa;--purple-d:rgba(167,139,250,0.15);
+--r:10px;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--t1);line-height:1.6}
+.top{background:var(--bg2);border-bottom:1px solid var(--border);padding:20px 24px;position:sticky;top:0;z-index:10}
+.top-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand-icon{width:36px;height:36px;background:var(--cyan-d);border-radius:8px;display:flex;align-items:center;justify-content:center}
+.brand-icon svg{width:22px;height:22px;stroke:var(--cyan);fill:none;stroke-width:2}
+.brand h1{font-size:18px;color:#fff;font-weight:600}
+.brand h1 span{color:var(--cyan)}
+.guide-link{display:inline-flex;align-items:center;gap:6px;background:var(--cyan-d);color:var(--cyan);font-size:12px;font-weight:600;padding:6px 14px;border-radius:6px;text-decoration:none;transition:background 0.2s}
+.guide-link:hover{background:rgba(78,205,196,0.25)}
+.stats{display:flex;gap:16px;flex-wrap:wrap}
+.stat{text-align:center;min-width:70px}
+.stat-val{font-size:18px;font-weight:700;color:#fff}
+.stat-lbl{font-size:11px;color:var(--t3);text-transform:uppercase;letter-spacing:1px}
+.wrap{max-width:1100px;margin:0 auto;padding:24px}
+.welcome{margin-bottom:32px}
+.welcome h2{font-size:20px;font-weight:600;color:#fff;margin-bottom:6px}
+.welcome p{font-size:13px;color:var(--t2);margin:0}
+.cat{margin-bottom:32px}
+.cat-title{font-size:13px;color:var(--t3);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.cat-title::after{content:'';flex:1;height:1px;background:var(--border)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:18px 20px;margin-bottom:14px;transition:border-color 0.2s}
+.card:hover{border-color:var(--cyan)}
+.card h3{font-size:14px;color:#fff;margin:0 0 4px;font-weight:600}
+.card p.lead{font-size:12px;color:var(--t2);margin:0 0 12px;line-height:1.5}
+.kv{display:grid;grid-template-columns:160px 1fr;gap:6px 12px;font-size:13px}
+.kv .k{color:var(--t3)}
+.kv .v{color:var(--t1);word-break:break-all}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row > .label{font-size:12px;color:var(--t3);min-width:120px}
+code{background:var(--bg);padding:2px 6px;border-radius:3px;font:12px var(--mono);color:var(--cyan)}
+pre{background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:12px;overflow-x:auto;font:12px var(--mono)}
+.btn{background:transparent;border:1px solid var(--border);color:var(--t1);padding:6px 14px;font:inherit;font-size:12px;font-weight:600;border-radius:6px;cursor:pointer;transition:border-color 0.15s,background 0.15s}
+.btn:hover{border-color:var(--cyan);color:var(--cyan)}
+.btn.primary{background:var(--cyan);border-color:var(--cyan);color:var(--bg)}
+.btn.primary:hover{background:#3dbdb5;color:var(--bg)}
+.btn:disabled{opacity:0.5;cursor:not-allowed}
+input,select{background:var(--bg);border:1px solid var(--border);color:var(--t1);padding:7px 10px;font:inherit;font-size:13px;font-family:var(--mono);border-radius:6px;min-width:220px}
+input:focus,select:focus{outline:none;border-color:var(--cyan)}
+.status{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--t2)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--t3)}
+.dot.good{background:var(--green);box-shadow:0 0 6px rgba(107,203,119,0.5)}
+.dot.warn{background:var(--amber)}
+.dot.bad{background:var(--red)}
+.muted{color:var(--t3);font-size:12px}
+.copy-row{display:flex;gap:6px;align-items:center}
+.copy-row code{flex:1;padding:8px 10px;user-select:all;color:var(--t1);background:var(--bg2);border:1px solid var(--border)}
+#testOut,#rvliteOut,#rulakeOut{font-family:var(--mono);font-size:11px;color:var(--t2);white-space:pre-wrap;max-height:200px;overflow-y:auto;margin-top:8px;background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:10px;display:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:640px){.grid{grid-template-columns:1fr}.kv{grid-template-columns:1fr;gap:2px 0}.kv .k{margin-top:8px}}
+footer{text-align:center;padding:32px;font-size:12px;color:var(--t3)}
+footer a{color:var(--cyan);text-decoration:none}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="top-inner">
+<div class="brand">
+<div class="brand-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"/></svg></div>
+<h1><span>Cognitum</span> Framework</h1>
+<a href="/" class="guide-link"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>API</a>
+<a href="/guide" class="guide-link"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>Guide</a>
+<a href="/store" class="guide-link"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Cog Store</a>
+<a href="/api/v1/status" class="guide-link"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Status</a>
+</div>
+</div></div>
+
+<div class="wrap">
+
+<div class="welcome">
+  <h2>Framework</h2>
+  <p>Configuration surface for this seed. The seed exposes capabilities through MCP and the Cog Store; build your own applications against them with Claude or Claude Code.</p>
+</div>
+
+<div class="cat">
+  <div class="cat-title">Identity</div>
+  <section class="card" id="identityCard">
+    <h3>This seed</h3>
+    <p class="lead">Stable identity. Apps you build should partition client-side state by <code>device_id</code>.</p>
+    <div class="kv" id="identityKv">
+      <div class="k">device_id</div><div class="v" id="kvDeviceId">…</div>
+      <div class="k">firmware</div><div class="v" id="kvFirmware">…</div>
+      <div class="k">paired</div><div class="v" id="kvPaired">…</div>
+      <div class="k">public_key</div><div class="v"><code id="kvPubKey" style="font-size:11px">…</code></div>
+    </div>
+  </section>
+</div>
+
+<div class="cat">
+  <div class="cat-title">MCP connection</div>
+  <section class="card">
+    <h3>Browser-addressable endpoint</h3>
+    <p class="lead">Paste this URL into your Claude / Claude Code session via <code>claude mcp add</code> — every cog management, sensor, and registry operation is exposed as an MCP tool here.</p>
+    <div class="copy-row">
+      <code id="mcpUrl">…</code>
+      <button class="btn" onclick="copyText('mcpUrl', this)">Copy</button>
+    </div>
+    <div style="margin-top:12px">
+      <button class="btn primary" onclick="testMcp()">Test connection</button>
+      <span id="mcpStatus" class="status" style="margin-left:8px"><span class="dot"></span><span>not tested</span></span>
+    </div>
+    <div id="testOut"></div>
+  </section>
+</div>
+
+<div class="cat">
+  <div class="cat-title">Workflow tooling</div>
+  <div class="grid">
+    <section class="card">
+      <h3>Claude Code plugin</h3>
+      <p class="lead">Slash commands, skills, and subagents for the cog dev/test/deploy/ops loop. Wires this seed's MCP into your Claude / Claude Code session.</p>
+      <div class="copy-row">
+        <code id="pluginInstall">claude mcp add cognitum-seed --transport http --header "Authorization: Bearer &lt;token&gt;" http://169.254.42.1/mcp</code>
+        <button class="btn" onclick="copyText('pluginInstall', this)">Copy</button>
+      </div>
+      <p class="muted" style="margin-top:10px">Pair the seed first to mint a bearer token. Source for the bundled plugin lives at <code>tools/cog-dev-plugin/</code> in the seed repo; the <code>npx</code> wrapper is in development and not yet published — use the manual <code>claude mcp add</code> recipe above until then.</p>
+    </section>
+    <section class="card">
+      <h3>ESP32 firmware</h3>
+      <p class="lead">Cognitum-pinned distribution. Flash via the Cog Store wizard or direct download.</p>
+      <div class="kv" id="esp32Kv">
+        <div class="k">version</div><div class="v" id="esp32Ver">…</div>
+        <div class="k">download</div><div class="v"><a id="esp32Url" href="#" style="color:var(--cyan);font-size:12px">…</a></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="cat">
+  <div class="cat-title">Status</div>
+  <div class="grid">
+    <section class="card">
+      <h3>Mesh overlay</h3>
+      <p class="lead">Cross-seed peer connectivity.</p>
+      <div class="kv">
+        <div class="k">auto_mesh</div><div class="v" id="meshAuto">…</div>
+        <div class="k">peers</div><div class="v" id="meshPeers">…</div>
+        <div class="k">password set</div><div class="v" id="meshPass">…</div>
+      </div>
+    </section>
+    <section class="card">
+      <h3>Firmware OTA</h3>
+      <p class="lead">Slot, version, boot count.</p>
+      <div class="kv">
+        <div class="k">version</div><div class="v" id="fwVer">…</div>
+        <div class="k">active slot</div><div class="v" id="fwSlot">…</div>
+        <div class="k">boot count</div><div class="v" id="fwBoot">…</div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="cat">
+  <div class="cat-title">Persistence</div>
+  <section class="card">
+    <h3>Embedded WASM (rvlite + rulake)</h3>
+    <p class="lead"><b>rvlite</b>: SQL/SPARQL/Cypher vector DB with IndexedDB persistence. <b>rulake</b>: exact brute-force kNN + SHAKE-256 bundle witnesses. Both served from <code>/static/wasm/</code> on this seed — no CDN, no external deps.</p>
+    <div class="row" style="margin-bottom:8px;gap:6px;flex-wrap:wrap">
+      <button class="btn primary" onclick="rvliteDemo()">rvlite demo</button>
+      <span id="rvliteStatus" class="status" style="margin-left:6px"><span class="dot"></span><span>not loaded</span></span>
+      <button class="btn primary" onclick="rulakeDemo()" style="margin-left:14px">rulake demo</button>
+      <span id="rulakeStatus" class="status" style="margin-left:6px"><span class="dot"></span><span>not loaded</span></span>
+    </div>
+    <pre id="rvliteOut"></pre>
+    <pre id="rulakeOut"></pre>
+    <p class="muted" style="margin-top:10px">User-built UIs <code>import { RvLite } from '/static/wasm/rvlite.js'</code> + <code>import init, { searchBruteForceL2, computeWitness } from '/static/wasm/rulake_wasm.js'</code> for persistence + provable bundles.</p>
+  </section>
+</div>
+
+<div class="cat">
+  <div class="cat-title">Settings</div>
+  <section class="card">
+    <h3>Framework defaults</h3>
+    <p class="lead">Applied to user-built apps. Persisted on save.</p>
+    <div class="row" style="margin-bottom:10px">
+      <div class="label">Default sensor source</div>
+      <select id="setSource">
+        <option value="auto">auto (probe UDP, fall back to seed-stream)</option>
+        <option value="seed-stream">seed-stream (always loopback)</option>
+        <option value="esp32-udp=0.0.0.0:5006">esp32-udp (port 5006)</option>
+      </select>
+    </div>
+    <div class="row" style="margin-bottom:10px">
+      <div class="label">Pairing window</div>
+      <input id="setPairWin" type="text" value="5m" placeholder="e.g. 5m">
+    </div>
+    <div class="row" style="margin-bottom:10px">
+      <div class="label">Auto-update</div>
+      <select id="setAutoUpdate">
+        <option value="true">enabled</option>
+        <option value="false">disabled</option>
+      </select>
+    </div>
+    <div class="row">
+      <button class="btn primary" onclick="saveSettings()">Save</button>
+      <span id="settingsStatus" class="muted" style="margin-left:6px"></span>
+    </div>
+  </section>
+</div>
+
+</div>
+
+<footer>
+  Cognitum Seed · <span id="footerVer">…</span> · <a href="/">API</a> · <a href="/guide">Guide</a> · <a href="/store">Cog Store</a>
+</footer>
+
+<script>
+// ── MCP client (Streamable HTTP) ────────────────────────────────────
+const MCP_PATH = '/mcp';
+let _rpcId = 1;
+let _initialized = false;
+// Captured from `initialize` response; echoed on every subsequent
+// request per MCP Streamable HTTP, Session Management.
+let _mcpSessionId = null;
+
+function _mcpHeaders() {
+  const h = { 'Content-Type': 'application/json' };
+  if (_mcpSessionId) h['Mcp-Session-Id'] = _mcpSessionId;
+  return h;
+}
+
+function _captureSession(r) {
+  // Browser only exposes headers listed in Access-Control-Expose-Headers
+  // (the seed sets that since v0.21.x). On same-origin fetches the
+  // header is always readable. Accept the legacy alias too during the
+  // v0.21.x deprecation window.
+  const sid = r.headers.get('Mcp-Session-Id') || r.headers.get('X-MCP-Session');
+  if (sid && !_mcpSessionId) _mcpSessionId = sid;
+}
+
+async function rpc(method, params) {
+  const id = _rpcId++;
+  const r = await fetch(MCP_PATH, {
+    method: 'POST',
+    headers: _mcpHeaders(),
+    body: JSON.stringify({ jsonrpc: '2.0', id, method, params: params || {} }),
+  });
+  _captureSession(r);
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  const d = await r.json();
+  if (d.error) throw new Error(d.error.message + ' (' + d.error.code + ')');
+  return d.result;
+}
+
+async function notify(method, params) {
+  const r = await fetch(MCP_PATH, {
+    method: 'POST',
+    headers: _mcpHeaders(),
+    body: JSON.stringify({ jsonrpc: '2.0', method, params: params || {} }),
+  });
+  _captureSession(r);
+}
+
+async function ensureInit() {
+  if (_initialized) return;
+  await rpc('initialize', {
+    protocolVersion: '2025-11-25',
+    clientInfo: { name: 'cognitum-framework', version: '1.0' },
+    capabilities: {},
+  });
+  await notify('notifications/initialized', {});
+  _initialized = true;
+}
+
+async function callTool(name, args) {
+  await ensureInit();
+  const r = await rpc('tools/call', { name, arguments: args || {} });
+  const t = r?.content?.[0]?.text;
+  if (typeof t === 'string') {
+    try { return JSON.parse(t); } catch { return { _raw: t }; }
+  }
+  return r;
+}
+
+// ── UI helpers ──────────────────────────────────────────────────────
+function copyText(elId, btn) {
+  const el = document.getElementById(elId);
+  navigator.clipboard.writeText(el.textContent.trim()).then(() => {
+    const old = btn.textContent;
+    btn.textContent = 'Copied';
+    setTimeout(() => { btn.textContent = old; }, 1200);
+  });
+}
+
+function setDot(id, cls, label) {
+  const wrap = document.getElementById(id);
+  if (!wrap) return;
+  const dot = wrap.querySelector('.dot');
+  const txt = wrap.querySelector('span:last-child');
+  dot.className = 'dot ' + cls;
+  if (txt) txt.textContent = label;
+}
+
+function setVal(id, val) {
+  const el = document.getElementById(id);
+  if (el) el.textContent = (val == null || val === '') ? '—' : String(val);
+}
+
+// ── Boot ────────────────────────────────────────────────────────────
+async function loadIdentity() {
+  try {
+    const id = await callTool('seed.framework.identity', {});
+    setVal('kvDeviceId', id.device_id);
+    setVal('kvFirmware', id.firmware_version);
+    setVal('kvPaired', id.paired ? 'yes' : 'no');
+    setVal('kvPubKey', (id.public_key || '').replace(/-----[^-]+-----/g, '').replace(/\s+/g, '').slice(0, 64) + (id.public_key && id.public_key.length > 64 ? '…' : ''));
+    setVal('footerVer', 'firmware ' + (id.firmware_version || '?'));
+  } catch (e) {
+    setVal('kvDeviceId', '(error: ' + e.message + ')');
+  }
+}
+
+async function loadEsp32() {
+  try {
+    const u = await callTool('seed.framework.esp32_flash_url', {});
+    setVal('esp32Ver', u.version);
+    const a = document.getElementById('esp32Url');
+    a.href = u.url; a.textContent = u.url;
+  } catch (e) {
+    setVal('esp32Ver', '(error)');
+  }
+}
+
+async function loadMesh() {
+  try {
+    const m = await callTool('seed.framework.mesh_status', {});
+    setVal('meshAuto', m.auto_mesh ? 'on' : 'off');
+    setVal('meshPeers', (m.peer_count != null ? m.peer_count : (m.peers || []).length));
+    setVal('meshPass', m.has_mesh_password ? 'yes' : 'no');
+  } catch (e) { setVal('meshAuto', '(error)'); }
+}
+
+async function loadFirmware() {
+  try {
+    const f = await callTool('seed.framework.firmware_status', {});
+    setVal('fwVer', f.firmware_version);
+    setVal('fwSlot', f.active_slot);
+    setVal('fwBoot', f.boot_count);
+  } catch (e) { setVal('fwVer', '(error)'); }
+}
+
+async function testMcp() {
+  setDot('mcpStatus', '', 'testing…');
+  const out = document.getElementById('testOut');
+  out.style.display = 'block';
+  out.textContent = '';
+  try {
+    await ensureInit();
+    const r = await rpc('tools/list', {});
+    const tools = r.tools || [];
+    const cogs = tools.filter(t => t.name.startsWith('seed.cogs.')).length;
+    const fw = tools.filter(t => t.name.startsWith('seed.framework.')).length;
+    setDot('mcpStatus', 'good', `OK — ${tools.length} tools (${cogs} cogs, ${fw} framework)`);
+    out.textContent = tools.map(t => `  ${t.name.padEnd(32)} ${t.description || ''}`).join('\n');
+  } catch (e) {
+    setDot('mcpStatus', 'bad', 'failed: ' + e.message);
+  }
+}
+
+// ── rvlite demo ─────────────────────────────────────────────────────
+let _rvliteMod = null;
+async function loadRvlite() {
+  if (_rvliteMod) return _rvliteMod;
+  _rvliteMod = await import('/static/wasm/rvlite.js');
+  if (typeof _rvliteMod.default === 'function') {
+    await _rvliteMod.default('/static/wasm/rvlite_bg.wasm');
+  }
+  return _rvliteMod;
+}
+
+async function rvliteDemo() {
+  setDot('rvliteStatus', '', 'loading…');
+  const out = document.getElementById('rvliteOut');
+  out.style.display = 'block';
+  out.textContent = '';
+  try {
+    const mod = await loadRvlite();
+    const summary = [];
+    summary.push('rvlite WASM loaded — exports: ' + Object.keys(mod).filter(k => !k.startsWith('__')).join(', '));
+    const RvLite = mod.RvLite;
+    if (!RvLite) throw new Error('RvLite export missing');
+    const cfg = new mod.RvLiteConfig(4);
+    const db = new RvLite(cfg);
+    summary.push('RvLite instance created');
+    if (typeof db.init_storage === 'function') db.init_storage('cognitum-framework');
+    summary.push('len before insert: ' + (typeof db.len === 'function' ? db.len() : '(no len)'));
+    if (typeof db.insert_with_id === 'function') {
+      db.insert_with_id('demo:1', new Float32Array([0.1, 0.2, 0.3, 0.4]));
+      summary.push('inserted demo:1 (4-d)');
+      summary.push('len after insert: ' + db.len());
+      if (typeof db.search === 'function') {
+        const hits = db.search(new Float32Array([0.1, 0.2, 0.3, 0.4]), 1);
+        summary.push('search → ' + JSON.stringify(hits).slice(0, 240));
+      }
+    }
+    if (typeof db.get_features === 'function') {
+      summary.push('features: ' + JSON.stringify(db.get_features()).slice(0, 200));
+    }
+    if (typeof db.get_version === 'function') {
+      summary.push('version: ' + db.get_version());
+    }
+    out.textContent = summary.join('\n');
+    setDot('rvliteStatus', 'good', 'loaded · ready');
+  } catch (e) {
+    out.textContent = 'error: ' + e.message;
+    setDot('rvliteStatus', 'bad', 'failed: ' + e.message);
+  }
+}
+
+// ── rulake demo ─────────────────────────────────────────────────────
+let _rulakeMod = null;
+async function loadRulake() {
+  if (_rulakeMod) return _rulakeMod;
+  _rulakeMod = await import('/static/wasm/rulake_wasm.js');
+  if (typeof _rulakeMod.default === 'function') {
+    await _rulakeMod.default('/static/wasm/rulake_wasm_bg.wasm');
+  }
+  return _rulakeMod;
+}
+
+async function rulakeDemo() {
+  setDot('rulakeStatus', '', 'loading…');
+  const out = document.getElementById('rulakeOut');
+  out.style.display = 'block';
+  out.textContent = '';
+  try {
+    const m = await loadRulake();
+    const summary = [];
+    summary.push('rulake WASM loaded — exports: ' + Object.keys(m).filter(k => !k.startsWith('__')).join(', '));
+    if (typeof m.buildInfo === 'function') summary.push('buildInfo: ' + m.buildInfo());
+    if (typeof m.formatVersion === 'function') summary.push('formatVersion: ' + m.formatVersion());
+    if (typeof m.searchBruteForceL2 === 'function') {
+      const vectors = new Float32Array([0.1,0,0,0, 0,0.1,0,0, 0,0,0.1,0, 0,0,0,0.1]);
+      const ids = new Float64Array([10, 20, 30, 40]);
+      const query = new Float32Array([0, 0.1, 0, 0]);
+      const hits = m.searchBruteForceL2(vectors, ids, 4, query, 2);
+      summary.push('searchBruteForceL2 (exact, k=2): ' + JSON.stringify(hits).slice(0, 240));
+    }
+    if (typeof m.computeWitness === 'function') {
+      const w = m.computeWitness('demo:bundle', 4, 0n, 1, { Num: 1 });
+      summary.push('computeWitness("demo:bundle", dim=4, gen=Num(1)) → ' + w);
+    }
+    out.textContent = summary.join('\n');
+    setDot('rulakeStatus', 'good', 'loaded · exact kNN + witnesses ready');
+  } catch (e) {
+    out.textContent = 'error: ' + e.message;
+    setDot('rulakeStatus', 'bad', 'failed: ' + e.message);
+  }
+}
+
+// ── Settings ────────────────────────────────────────────────────────
+async function saveSettings() {
+  const s = document.getElementById('settingsStatus');
+  s.textContent = 'saving…';
+  try {
+    const payload = {
+      sensor_source: document.getElementById('setSource').value,
+      pair_window: document.getElementById('setPairWin').value,
+      auto_update: document.getElementById('setAutoUpdate').value === 'true',
+    };
+    localStorage.setItem('cognitum.settings', JSON.stringify(payload));
+    const r = await fetch('/api/v1/framework/settings', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    if (r.ok) {
+      const j = await r.json();
+      s.textContent = 'saved → ' + (j.path || j.saved);
+    } else if (r.status === 401) {
+      s.textContent = 'saved locally — pair the seed to persist server-side';
+    } else {
+      s.textContent = `server returned ${r.status} (saved locally)`;
+    }
+  } catch (e) {
+    s.textContent = 'error: ' + e.message;
+  }
+}
+
+async function loadServerSettings() {
+  try {
+    const r = await fetch('/api/v1/framework/settings');
+    if (!r.ok) return;
+    const j = await r.json();
+    if (j.sensor_source) document.getElementById('setSource').value = j.sensor_source;
+    if (j.pair_window) document.getElementById('setPairWin').value = j.pair_window;
+    if (j.auto_update != null) document.getElementById('setAutoUpdate').value = j.auto_update ? 'true' : 'false';
+  } catch {}
+}
+
+document.getElementById('mcpUrl').textContent = `${location.origin}${MCP_PATH}`;
+
+try {
+  const sv = JSON.parse(localStorage.getItem('cognitum.settings') || '{}');
+  if (sv.sensor_source) document.getElementById('setSource').value = sv.sensor_source;
+  if (sv.pair_window) document.getElementById('setPairWin').value = sv.pair_window;
+  if (sv.auto_update != null) document.getElementById('setAutoUpdate').value = sv.auto_update ? 'true' : 'false';
+} catch {}
+
+loadIdentity();
+loadEsp32();
+loadMesh();
+loadFirmware();
+loadServerSettings();
+</script>
+</body>
+</html>

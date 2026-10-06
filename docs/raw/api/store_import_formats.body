@@ -1,0 +1,1 @@
+{"current_dimension":8,"current_epoch":3651,"current_vectors":1753,"formats":["rvf"],"notes":"Import via POST /store/import with {\"path\": \"/path/to/file.rvf\"}. Source dimension must match."}

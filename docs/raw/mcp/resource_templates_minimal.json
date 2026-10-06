@@ -1,0 +1,1 @@
+{"jsonrpc":"2.0","result":{"resourceTemplates":[{"description":"Status by device ID.","name":"Device Status","uriTemplate":"seed://{deviceId}/status"},{"description":"Vector store by device ID.","name":"RVF Store","uriTemplate":"rvf://{deviceId}/store"},{"description":"Witness chain by device ID.","name":"Witness Chain","uriTemplate":"witness://{deviceId}/chain"}]},"id":3}

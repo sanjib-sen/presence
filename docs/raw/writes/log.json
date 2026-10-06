@@ -1,0 +1,1413 @@
+[
+ {
+  "method": "POST",
+  "path": "/pair",
+  "body": {
+   "client_name": "claude-docs"
+  },
+  "auth": false,
+  "status": "403",
+  "response": "{\"error\":\"pairing window closed \u2014 open with POST /pair/window from USB first\"}",
+  "note": "pair with window closed"
+ },
+ {
+  "method": "GET",
+  "path": "/pair/status",
+  "body": null,
+  "auth": false,
+  "status": "200",
+  "response": "{\"client_count\":4,\"paired\":true,\"pairing_window_open\":false,\"window_remaining_secs\":0}",
+  "note": ""
+ },
+ {
+  "method": "POST",
+  "path": "/pair/window",
+  "body": null,
+  "auth": false,
+  "status": "200",
+  "response": "{\"expires_at\":1778830423,\"window_open\":true,\"window_secs\":30}",
+  "note": "open 30s window from USB"
+ },
+ {
+  "method": "GET",
+  "path": "/pair/status",
+  "body": null,
+  "auth": false,
+  "status": "200",
+  "response": "{\"client_count\":4,\"paired\":true,\"pairing_window_open\":true,\"window_remaining_secs\":30}",
+  "note": ""
+ },
+ {
+  "method": "POST",
+  "path": "/pair",
+  "body": {
+   "client_name": "claude-docs"
+  },
+  "auth": false,
+  "status": "201",
+  "response": "{\"client_name\":\"claude-docs\",\"device_id\":\"7935e77c-d7dc-4a68-8dad-60cc8eae4682\",\"paired\":true,\"token\":\"<redacted-revoked-token>\"}",
+  "note": "pair inside window"
+ },
+ {
+  "method": "GET",
+  "path": "/pair/status",
+  "body": null,
+  "auth": false,
+  "status": "200",
+  "response": "{\"client_count\":5,\"paired\":true,\"pairing_window_open\":true,\"window_remaining_secs\":30}",
+  "note": ""
+ },
+ {
+  "method": "GET",
+  "path": "/pair/clients",
+  "body": null,
+  "auth": false,
+  "status": "200",
+  "response": "{\"clients\":[{\"client_name\":\"guide-user\",\"created_at\":1778771630,\"last_seen\":1778771630},{\"client_name\":\"guide-user\",\"created_at\":1778771842,\"last_seen\":1778771842},{\"client_name\":\"guide-user\",\"created_at\":1778805416,\"last_seen\":1778805416},{\"client_name\":\"api-doc-test\",\"created_at\":1778829954,\"last_seen\":1778829954},{\"client_name\":\"claude-docs\",\"created_at\":1778830393,\"last_seen\":1778830393}],\"count\":5}",
+  "note": ""
+ },
+ {
+  "method": "POST",
+  "path": "/store/query",
+  "body": {
+   "vector": [
+    0.11,
+    0.22,
+    0.33,
+    0.44,
+    0.55,
+    0.66,
+    0.77,
+    0.88
+   ],
+   "k": 3
+  },
+  "auth": false,
+  "status": "200",
+  "response": "{\"filtered\":false,\"k\":3,\"metric\":\"cosine\",\"results\":[{\"distance\":0.4011802077293396,\"id\":45073,\"metadata\":[]},{\"distance\":0.40772736072540283,\"id\":45009,\"metadata\":[]},{\"distance\":0.4571344256401062,\"id\":45092,\"metadata\":[]}],\"total_searched\":1753}",
+  "note": "cosine default"
+ },
+ {
+  "method": "POST",
+  "path": "/store/query",
+  "body": {
+   "vector": [
+    0.11,
+    0.22,
+    0.33,
+    0.44,
+    0.55,
+    0.66,
+    0.77,
+    0.88
+   ],
+   "k": 2,
+   "metric": "l2"
+  },
+  "auth": false,
+  "status": "200",
+  "response": "{\"filtered\":false,\"k\":2,\"metric\":\"l2\",\"results\":[{\"distance\":1.3921689987182617,\"id\":45073,\"metadata\":[]},{\"distance\":1.4261542558670044,\"id\":45092,\"metadata\":[]}],\"total_searched\":1753}",
+  "note": ""
+ },
+ {
+  "method": "POST",
+  "path": "/store/query",
+  "body": {
+   "vector": [
+    0.11,
+    0.22,
+    0.33,
+    0.44,
+    0.55,
+    0.66,
+    0.77,
+    0.88
+   ],
+   "k": 2,
+   "metric": "dot"
+  },
+  "auth": false,
+  "status": "200",
+  "response": "{\"filtered\":false,\"k\":2,\"metric\":\"dot\",\"results\":[{\"distance\":-1.712497591972351,\"id\":45009,\"metadata\":[]},{\"distance\":-1.5061089992523193,\"id\":45032,\"metadata\":[]}],\"total_searched\":1753}",
+  "note": ""
+ },
+ {
+  "method": "POST",
+  "path": "/store/query",
+  "body": {
+   "vector": [
+    0.11,
+    0.22,
+    0.33,
+    0.44,
+    0.55,
+    0.66,
+    0.77,
+    0.88
+   ],
+   "k": 2,
+   "metric": "l2",
+   "filter": {
+    "field_id": 0,
+    "op": "eq",
+    "value": "sensor"
+   }
+  },
+  "auth": false,
+  "status": "400",
+  "response": "{\"error\":\"invalid JSON: invalid type: map, expected a sequence at line 1 column 95\"}",
+  "note": "metadata filter"
+ },
+ {
+  "method": "POST",
+  "path": "/store/query",
+  "body": {
+   "vector": [
+    0.1,
+    0.2
+   ],
+   "k": 2
+  },
+  "auth": false,
+  "status": "400",
+  "response": "{\"error\":\"query dim mismatch: expected 8, got 2\"}",
+  "note": "wrong dimension"
+ },
+ {
+  "method": "POST",
+  "path": "/store/query",
+  "body": "{not json",
+  "auth": false,
+  "status": "400",
+  "response": "{\"error\":\"invalid JSON: key must be a string at line 1 column 2\"}",
+  "note": "malformed JSON"
+ },
+ {
+  "method": "POST",
+  "path": "/store/query",
+  "body": {
+   "k": 2
+  },
+  "auth": false,
+  "status": "400",
+  "response": "{\"error\":\"invalid JSON: missing field `vector` at line 1 column 8\"}",
+  "note": "missing vector"
+ },
+ {
+  "method": "POST",
+  "path": "/store/ingest",
+  "body": {
+   "vectors": [
+    [
+     990001,
+     [
+      0.11,
+      0.22,
+      0.33,
+      0.44,
+      0.55,
+      0.66,
+      0.77,
+      0.88
+     ]
+    ]
+   ]
+  },
+  "auth": false,
+  "status": "200",
+  "response": "{\"accepted\":true,\"count\":1,\"new_epoch\":3652,\"rejected\":0,\"verified\":false,\"witness_head\":\"6afe221c6914bc488304fffdb3215c12f8d53055e2c50879d6568ac581a19866\"}",
+  "note": "ingest WITHOUT token over USB (trust bypass check)"
+ },
+ {
+  "method": "POST",
+  "path": "/store/ingest",
+  "body": {
+   "vectors": [
+    [
+     990002,
+     [
+      0.9,
+      0.8,
+      0.7,
+      0.6,
+      0.5,
+      0.4,
+      0.3,
+      0.2
+     ]
+    ]
+   ]
+  },
+  "auth": true,
+  "status": "200",
+  "response": "{\"accepted\":true,\"count\":1,\"new_epoch\":3653,\"rejected\":0,\"verified\":false,\"witness_head\":\"071ae45cd052e5737042d54bcbb723ec10421457c541bab17ad32b261d0dbc46\"}",
+  "note": "ingest with token"
+ },
+ {
+  "method": "POST",
+  "path": "/store/ingest",
+  "body": {
+   "vectors": [
+    [
+     0,
+     [
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.25
+     ]
+    ],
+    [
+     0,
+     [
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.25
+     ]
+    ]
+   ],
+   "dedup": true
+  },
+  "auth": true,
+  "status": "200",
+  "response": "{\"accepted\":true,\"count\":2,\"deduped\":0,\"mode\":\"content_hash\",\"new_epoch\":3654,\"rejected\":0,\"verified\":false,\"witness_head\":\"b1c1288eade2153f707cd88894ab110ada0f5aef08b2e0eb8fd5f468fc6e78ad\"}",
+  "note": "id 0 = content-hash id, dedup"
+ },
+ {
+  "method": "POST",
+  "path": "/store/ingest",
+  "body": {
+   "vectors": [
+    [
+     990003,
+     [
+      0.1,
+      0.2,
+      0.3
+     ]
+    ]
+   ]
+  },
+  "auth": true,
+  "status": "400",
+  "response": "{\"error\":\"proof verification failed: dimension mismatch for vector 990003: expected 8, got 3 (stub verifier)\"}",
+  "note": "dimension mismatch"
+ },
+ {
+  "method": "GET",
+  "path": "/store/vectors/990001",
+  "body": null,
+  "auth": false,
+  "status": "200",
+  "response": "{\"id\":990001,\"vector\":[0.11,0.22,0.33,0.44,0.55,0.66,0.77,0.88],\"metadata\":[],\"slot\":1753,\"deleted\":false}",
+  "note": ""
+ },
+ {
+  "method": "PUT",
+  "path": "/store/vectors/990001/metadata",
+  "body": {
+   "metadata": [
+    {
+     "field_id": 0,
+     "value": {
+      "String": "docs-test-label"
+     }
+    }
+   ]
+  },
+  "auth": true,
+  "status": "200",
+  "response": "{\"id\":990001,\"new_epoch\":3655,\"updated\":true,\"witness_head\":\"8adaca1528983867696c3685379f893433959445daf7b0f85804e77ee617c318\"}",
+  "note": ""
+ },
+ {
+  "method": "GET",
+  "path": "/store/vectors/990001",
+  "body": null,
+  "auth": false,
+  "status": "200",
+  "response": "{\"id\":990001,\"vector\":[0.11,0.22,0.33,0.44,0.55,0.66,0.77,0.88],\"metadata\":[{\"field_id\":0,\"value\":{\"String\":\"docs-test-label\"}}],\"slot\":1753,\"deleted\":false}",
+  "note": ""
+ },
+ {
+  "method": "POST",
+  "path": "/store/query",
+  "body": {
+   "vector": [
+    0.11,
+    0.22,
+    0.33,
+    0.44,
+    0.55,
+    0.66,
+    0.77,
+    0.88
+   ],
+   "k": 3,
+   "filter": {
+    "field_id": 0,
+    "op": "eq",
+    "value": "docs-test-label"
+   }
+  },
+  "auth": false,
+  "status": "400",
+  "response": "{\"error\":\"invalid JSON: invalid type: map, expected a sequence at line 1 column 79\"}",
+  "note": "filter on label just set"
+ },
+ {
+  "method": "GET",
+  "path": "/store/status",
+  "body": null,
+  "auth": false,
+  "status": "200",
+  "response": "{\"total_vectors\":1756,\"deleted_vectors\":0,\"file_size_bytes\":351542,\"dimension\":8,\"witness_chain_length\":1774,\"epoch\":3655,\"profile_id\":0,\"dead_space_ratio\":0.0,\"zero_hash_repairs\":0,\"truncated_at_entry\":null,\"truncated_at_offset\":null,\"truncation_reason\":null,\"on_disk_file_size_bytes\":588962,\"writes_gated\":false,\"forensic_hex_dump\":null,\"forensic_stored_witness\":null,\"forensic_expected_sha256\":null,\"forensic_expected_legacy\":null}",
+  "note": ""
+ },
+ {
+  "method": "POST",
+  "path": "/store/query",
+  "body": {
+   "vector": [
+    0.11,
+    0.22,
+    0.33,
+    0.44,
+    0.55,
+    0.66,
+    0.77,
+    0.88
+   ],
+   "k": 3,
+   "filter": [
+    {
+     "field_id": 0,
+     "op": "eq",
+     "value": "docs-test-label"
+    }
+   ]
+  },
+  "auth": false,
+  "status": "400",
+  "response": "{\"error\":\"invalid JSON: unknown variant `docs-test-label`, expected one of `U64`, `I64`, `F64`, `String`, `Bytes` at line 1 column 134\"}",
+  "note": "filter as array of objects"
+ },
+ {
+  "method": "POST",
+  "path": "/store/query",
+  "body": {
+   "vector": [
+    0.11,
+    0.22,
+    0.33,
+    0.44,
+    0.55,
+    0.66,
+    0.77,
+    0.88
+   ],
+   "k": 3,
+   "filter": [
+    {
+     "field_id": 0,
+     "op": "eq",
+     "value": {
+      "String": "docs-test-label"
+     }
+    }
+   ]
+  },
+  "auth": false,
+  "status": "200",
+  "response": "{\"filtered\":true,\"k\":3,\"metric\":\"cosine\",\"results\":[{\"distance\":5.960464477539063e-8,\"id\":990001,\"metadata\":[{\"field_id\":0,\"value\":{\"String\":\"docs-test-label\"}}]}],\"total_searched\":1756}",
+  "note": "filter array, typed value"
+ },
+ {
+  "method": "POST",
+  "path": "/store/query",
+  "body": {
+   "vector": [
+    0.11,
+    0.22,
+    0.33,
+    0.44,
+    0.55,
+    0.66,
+    0.77,
+    0.88
+   ],
+   "k": 3,
+   "filter": [
+    [
+     0,
+     "eq",
+     "docs-test-label"
+    ]
+   ]
+  },
+  "auth": false,
+  "status": "400",
+  "response": "{\"error\":\"invalid JSON: unknown variant `docs-test-label`, expected one of `U64`, `I64`, `F64`, `String`, `Bytes` at line 1 column 107\"}",
+  "note": "filter as tuple"
+ },
+ {
+  "method": "POST",
+  "path": "/store/query",
+  "body": {
+   "vector": [
+    0.11,
+    0.22,
+    0.33,
+    0.44,
+    0.55,
+    0.66,
+    0.77,
+    0.88
+   ],
+   "k": 3,
+   "filter": [
+    0,
+    "docs-test-label"
+   ]
+  },
+  "auth": false,
+  "status": "400",
+  "response": "{\"error\":\"invalid JSON: invalid type: integer `0`, expected struct MetadataFilter at line 1 column 81\"}",
+  "note": "filter flat"
+ },
+ {
+  "method": "GET",
+  "path": "/store/sync?since_epoch=3651",
+  "body": null,
+  "auth": false,
+  "status": "200",
+  "response": "{\"current_epoch\":3655,\"deletions\":[],\"from_epoch\":3651,\"is_delta\":true,\"vectors\":[[990001,[0.10999999940395355,0.2199999988079071,0.33000001311302185,0.4399999976158142,0.550000011920929,0.6600000262260437,0.7699999809265137,0.8799999952316284]],[990002,[0.8999999761581421,0.800000011920929,0.699999988079071,0.6000000238418579,0.5,0.4000000059604645,0.30000001192092896,0.20000000298023224]],[2112017569995710505,[0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.25]]],\"witness_head\":\"8b1a4e12affb66efb2e7f461138bf81e847f7682b009488baf1b4f7c6cbe1914\"}",
+  "note": "find ids created by this test"
+ },
+ {
+  "method": "GET",
+  "path": "/store/graph/neighbors/990001",
+  "body": null,
+  "auth": false,
+  "status": "200",
+  "response": "{\"degree\":16,\"id\":990001,\"neighbors\":[{\"id\":990002,\"similarity\":0.6614173054695129},{\"id\":45073,\"similarity\":0.5984252095222473},{\"id\":45009,\"similarity\":0.5905511975288391},{\"id\":45092,\"similarity\":0.5354330539703369},{\"id\":45032,\"similarity\":0.5275590419769287},{\"id\":45070,\"similarity\":0.4645669162273407},{\"id\":45007,\"similarity\":0.4173228442668915},{\"id\":45028,\"similarity\":0.4094488322734833},{\"id\":45051,\"similarity\":0.3858267664909363},{\"id\":45075,\"similarity\":0.36220473051071167},{\"id\":45057,\"similarity\":0.35433071851730347},{\"id\":45041,\"similarity\":0.35433071851730347},{\"id\":45012,\"similarity\":0.35433071851730347},{\"id\":45015,\"similarity\":0.33070865273475647},{\"id\":45099,\"similarity\":0.33070865273475647},{\"id\":45020,\"similarity\":0.30708661675453186}]}",
+  "note": ""
+ },
+ {
+  "method": "POST",
+  "path": "/custody/witness",
+  "body": {
+   "event": "docs-test-witness"
+  },
+  "auth": true,
+  "status": "400",
+  "response": "{\"error\":\"invalid JSON: missing field `payload` at line 1 column 30\"}",
+  "note": ""
+ },
+ {
+  "method": "POST",
+  "path": "/custody/sign",
+  "body": {
+   "data": "test data"
+  },
+  "auth": true,
+  "status": "200",
+  "response": "{\"algorithm\":\"Ed25519\",\"device_id\":\"7935e77c-d7dc-4a68-8dad-60cc8eae4682\",\"public_key\":\"5d92072a9222d5e464c69e48f3951f59b4bbb20b98c89ff8b44d093f4ef0c396\",\"signature\":\"53d03eedd3163a23098419d957b964a60520e440ccf4a952e5b56ae97fff6fbac0acffe735fc4b2b722bc11441fceb824668c69ff197b2f492507ef2bf58da01\"}",
+  "note": ""
+ },
+ {
+  "method": "POST",
+  "path": "/custody/verify",
+  "body": {
+   "data": "test data",
+   "signature": "53d03eedd3163a23098419d957b964a60520e440ccf4a952e5b56ae97fff6fbac0acffe735fc4b2b722bc11441fceb824668c69ff197b2f492507ef2bf58da01"
+  },
+  "auth": false,
+  "status": "200",
+  "response": "{\"algorithm\":\"Ed25519\",\"valid\":true}",
+  "note": "valid signature"
+ },
+ {
+  "method": "POST",
+  "path": "/custody/verify",
+  "body": {
+   "data": "tampered",
+   "signature": "53d03eedd3163a23098419d957b964a60520e440ccf4a952e5b56ae97fff6fbac0acffe735fc4b2b722bc11441fceb824668c69ff197b2f492507ef2bf58da01"
+  },
+  "auth": false,
+  "status": "200",
+  "response": "{\"algorithm\":\"Ed25519\",\"valid\":false}",
+  "note": "wrong data"
+ },
+ {
+  "method": "POST",
+  "path": "/custody/verify",
+  "body": {
+   "data": "test data",
+   "signature": "00"
+  },
+  "auth": false,
+  "status": "400",
+  "response": "{\"error\":\"signature must be 128 hex chars (64 bytes Ed25519)\"}",
+  "note": "malformed signature"
+ },
+ {
+  "method": "POST",
+  "path": "/witness/verify",
+  "body": null,
+  "auth": false,
+  "status": "200",
+  "response": "{\"algorithm\":\"sha256\",\"chain_length\":1775,\"head_hash\":\"8b1a4e12affb66efb2e7f461138bf81e847f7682b009488baf1b4f7c6cbe1914\",\"note\":\"full SHA-256 chain replay verified\",\"replayed_head\":\"8b1a4e12affb66efb2e7f461138bf81e847f7682b009488baf1b4f7c6cbe1914\",\"verified\":true}",
+  "note": ""
+ },
+ {
+  "method": "GET",
+  "path": "/witness/chain",
+  "body": null,
+  "auth": false,
+  "status": "200",
+  "response": "{\"depth\":1775,\"epoch\":3655,\"head_hash\":\"8b1a4e12affb66efb2e7f461138bf81e847f7682b009488baf1b4f7c6cbe1914\"}",
+  "note": ""
+ },
+ {
+  "method": "POST",
+  "path": "/optimize/trigger",
+  "body": null,
+  "auth": true,
+  "status": "200",
+  "response": "{\"reason\":\"no dead space to compact\",\"triggered\":false}",
+  "note": ""
+ },
+ {
+  "method": "POST",
+  "path": "/boundary/recompute",
+  "body": null,
+  "auth": true,
+  "status": "202",
+  "response": "{\"note\":\"boundary analysis will run in next idle window (< 60s)\",\"queued\":true}",
+  "note": ""
+ },
+ {
+  "method": "POST",
+  "path": "/cognitive/tick",
+  "body": null,
+  "auth": true,
+  "status": "200",
+  "response": "{\"components_completed\":31,\"decision\":\"inconclusive\",\"epoch\":75,\"partial\":false,\"receipt_hash\":\"13370976f4493e33de4d9e3a14bb285c53e7df274fd34eccfeb92bbe8e6ab0fd\",\"tick_time_us\":32}",
+  "note": ""
+ },
+ {
+  "method": "POST",
+  "path": "/custody/witness",
+  "body": {
+   "payload": "docs-test-witness"
+  },
+  "auth": true,
+  "status": "200",
+  "response": "{\"epoch\":3656,\"payload_hash\":\"464e500763f9c006181696942a635586d2ee7bd47a1b8fa61806486a6260bc67\",\"verified\":false,\"witness_head\":\"bf58622ec08f03a1b025b16d3d9ded36ed3319e99833f77d27d6d55efca0ee63\",\"witness_id\":8227846652485493709}",
+  "note": "payload field (explorer example uses event)"
+ },
+ {
+  "method": "PUT",
+  "path": "/coherence/config",
+  "body": {
+   "slices_per_recompute": 5
+  },
+  "auth": true,
+  "status": "200",
+  "response": "{\"alpha\":0.5,\"cold_start_min_slices\":3,\"enabled\":true,\"epochs_per_slice\":10,\"k_temporal\":4,\"max_hot_nodes\":2000,\"max_slices\":60,\"persistence_threshold\":2,\"phase_confidence_threshold\":2.0,\"recompute_threshold\":5,\"sim_gate\":0.30000001192092896,\"slice_mode\":\"fixed_window\",\"slice_window_ms\":1000,\"tau\":3.0,\"updated\":true}",
+  "note": "current value re-sent"
+ },
+ {
+  "method": "PUT",
+  "path": "/coherence/config",
+  "body": {},
+  "auth": true,
+  "status": "200",
+  "response": "{\"alpha\":0.5,\"cold_start_min_slices\":3,\"enabled\":true,\"epochs_per_slice\":10,\"k_temporal\":4,\"max_hot_nodes\":2000,\"max_slices\":60,\"persistence_threshold\":2,\"phase_confidence_threshold\":2.0,\"recompute_threshold\":5,\"sim_gate\":0.30000001192092896,\"slice_mode\":\"fixed_window\",\"slice_window_ms\":1000,\"tau\":3.0,\"updated\":true}",
+  "note": "empty body - shows accepted fields?"
+ },
+ {
+  "method": "PUT",
+  "path": "/thermal/config",
+  "body": {
+   "tick_ms": 1000
+  },
+  "auth": true,
+  "status": "200",
+  "response": "{\"config\":{\"characterize_on_first_boot\":true,\"cool_holdoff_secs\":5.0,\"cooldown_ticks\":30,\"demand_holdoff_ticks\":3,\"enable_turbo_burst\":true,\"max_turbo_duration_ticks\":120,\"telemetry_capacity\":3600,\"temporal_coherence_capacity\":120,\"thermal_alpha\":0.30000001192092896,\"tick_ms\":1000,\"track_accuracy\":true,\"undervolt_downgrade_threshold\":3},\"updated\":true}",
+  "note": "current value re-sent"
+ },
+ {
+  "method": "GET",
+  "path": "/thermal/config",
+  "body": null,
+  "auth": false,
+  "status": "200",
+  "response": "{\"characterize_on_first_boot\":true,\"cool_holdoff_secs\":5.0,\"cooldown_ticks\":30,\"demand_holdoff_ticks\":3,\"enable_turbo_burst\":true,\"max_turbo_duration_ticks\":120,\"telemetry_capacity\":3600,\"temporal_coherence_capacity\":120,\"thermal_alpha\":0.30000001192092896,\"tick_ms\":1000,\"track_accuracy\":true,\"undervolt_downgrade_threshold\":3}",
+  "note": ""
+ },
+ {
+  "method": "PUT",
+  "path": "/cognitive/config",
+  "body": {
+   "enabled": true,
+   "tick_every_n_cycles": 3,
+   "slab_size": 524288,
+   "max_receipts": 1000
+  },
+  "auth": true,
+  "status": "400",
+  "response": "{\"error\":\"invalid config: missing field `total_ticks` at line 1 column 86\"}",
+  "note": "current values re-sent"
+ },
+ {
+  "method": "PUT",
+  "path": "/framework/settings",
+  "body": {
+   "sensor_source": "auto",
+   "pair_window": "5m",
+   "auto_update": true,
+   "esp32_udp_port": 5006
+  },
+  "auth": true,
+  "status": "200",
+  "response": "{\"path\":\"/var/lib/cognitum/framework-settings.json\",\"saved\":true}",
+  "note": "current values re-sent"
+ },
+ {
+  "method": "POST",
+  "path": "/ota/config",
+  "body": {
+   "enabled": true
+  },
+  "auth": true,
+  "status": "200",
+  "response": "{\"channel\":\"stable\",\"check_interval_secs\":21600,\"enabled\":true,\"status\":\"ok\"}",
+  "note": "current value re-sent"
+ },
+ {
+  "method": "GET",
+  "path": "/ota/config",
+  "body": null,
+  "auth": false,
+  "status": "200",
+  "response": "{\"channel\":\"stable\",\"check_interval_secs\":21600,\"enabled\":true,\"last_check_epoch\":0,\"last_update_version\":\"\",\"update_url\":\"https://storage.googleapis.com/cognitum-apps/firmware/latest.json\"}",
+  "note": ""
+ },
+ {
+  "method": "POST",
+  "path": "/thermal/boost",
+  "body": {
+   "ticks": 5
+  },
+  "auth": true,
+  "status": "429",
+  "response": "{\"boosted\":false,\"cooldown_remaining\":23,\"reason\":\"turbo scheduler in cooldown\"}",
+  "note": "5-second turbo burst request"
+ },
+ {
+  "method": "GET",
+  "path": "/thermal/turbo",
+  "body": null,
+  "auth": false,
+  "status": "200",
+  "response": "{\"burst_active\":false,\"burst_ticks_remaining\":0,\"bursts_completed\":4,\"cooldown_ticks_remaining\":23,\"ready\":false,\"total_turbo_seconds\":480.0}",
+  "note": ""
+ },
+ {
+  "method": "POST",
+  "path": "/store/export",
+  "body": {
+   "path": "/tmp/claude-docs-export.rvf"
+  },
+  "auth": true,
+  "status": "400",
+  "response": "{\"error\":\"invalid export directory: Operation not permitted (os error 1)\"}",
+  "note": ""
+ },
+ {
+  "method": "POST",
+  "path": "/store/import",
+  "body": {
+   "path": "/tmp/claude-docs-export.rvf"
+  },
+  "auth": true,
+  "status": "404",
+  "response": "{\"error\":\"file not found: /tmp/claude-docs-export.rvf\"}",
+  "note": "re-import own export (dedup expected)"
+ },
+ {
+  "method": "POST",
+  "path": "/store/import",
+  "body": {
+   "path": "/tmp/does-not-exist.rvf"
+  },
+  "auth": true,
+  "status": "404",
+  "response": "{\"error\":\"file not found: /tmp/does-not-exist.rvf\"}",
+  "note": "missing file"
+ },
+ {
+  "method": "POST",
+  "path": "/store/import",
+  "body": {
+   "path": "/etc/passwd"
+  },
+  "auth": true,
+  "status": "400",
+  "response": "{\"error\":\"invalid path: Operation not permitted (os error 1)\"}",
+  "note": "path outside allowlist"
+ },
+ {
+  "method": "POST",
+  "path": "/store/sync",
+  "body": {
+   "vectors": [],
+   "deletions": [],
+   "source_device_id": "docs-test",
+   "source_epoch": 0
+  },
+  "auth": true,
+  "status": "200",
+  "response": "{\"accepted\":true,\"deleted\":0,\"epoch\":3657,\"ingested\":0,\"rejected\":0,\"witness_head\":\"bf58622ec08f03a1b025b16d3d9ded36ed3319e99833f77d27d6d55efca0ee63\"}",
+  "note": "empty delta push"
+ },
+ {
+  "method": "GET",
+  "path": "/sync/stats",
+  "body": null,
+  "auth": false,
+  "status": "200",
+  "response": "{\"estimated_bytes_saved\":337824,\"peers\":[{\"device_id\":\"docs-test\",\"last_sync_time\":1778830426,\"last_synced_epoch\":0}],\"total_peers\":1,\"total_syncs\":4,\"total_vectors_received\":0,\"total_vectors_sent\":3519}",
+  "note": ""
+ },
+ {
+  "method": "PUT",
+  "path": "/cognitive/config",
+  "body": {
+   "enabled": true,
+   "tick_every_n_cycles": 3,
+   "slab_size": 524288,
+   "max_receipts": 1000,
+   "total_ticks": 5000
+  },
+  "auth": true,
+  "status": "200",
+  "response": "{\"ok\":true}",
+  "note": "current values incl. total_ticks"
+ },
+ {
+  "method": "POST",
+  "path": "/store/export",
+  "body": {
+   "path": "/var/lib/cognitum/incoming/claude-docs-export.rvf"
+  },
+  "auth": true,
+  "status": "400",
+  "response": "{\"error\":\"invalid export directory: Operation not permitted (os error 1)\"}",
+  "note": ""
+ },
+ {
+  "method": "POST",
+  "path": "/store/export",
+  "body": {
+   "path": "/home/genesis/claude-docs-export.rvf"
+  },
+  "auth": true,
+  "status": "400",
+  "response": "{\"error\":\"invalid export directory: Operation not permitted (os error 1)\"}",
+  "note": ""
+ },
+ {
+  "method": "POST",
+  "path": "/store/export",
+  "body": {
+   "path": "/var/lib/cognitum/claude-docs-export.rvf"
+  },
+  "auth": true,
+  "status": "400",
+  "response": "{\"error\":\"invalid export directory: Operation not permitted (os error 1)\"}",
+  "note": ""
+ },
+ {
+  "method": "POST",
+  "path": "/store/import",
+  "body": {
+   "path": "/var/lib/cognitum/incoming/claude-docs-export.rvf"
+  },
+  "auth": true,
+  "status": "404",
+  "response": "{\"error\":\"file not found: /var/lib/cognitum/incoming/claude-docs-export.rvf\"}",
+  "note": "re-import own export"
+ },
+ {
+  "method": "POST",
+  "path": "/store/delete",
+  "body": {
+   "ids": [
+    990001
+   ]
+  },
+  "auth": true,
+  "status": "200",
+  "response": "{\"deleted\":1,\"epoch\":3658}",
+  "note": ""
+ },
+ {
+  "method": "GET",
+  "path": "/store/vectors/990001",
+  "body": null,
+  "auth": false,
+  "status": "200",
+  "response": "{\"id\":990001,\"vector\":[0.11,0.22,0.33,0.44,0.55,0.66,0.77,0.88],\"metadata\":[{\"field_id\":0,\"value\":{\"String\":\"docs-test-label\"}}],\"slot\":1753,\"deleted\":true}",
+  "note": "after soft delete"
+ },
+ {
+  "method": "GET",
+  "path": "/store/deleted",
+  "body": null,
+  "auth": false,
+  "status": "200",
+  "response": "{\"count\":1,\"deleted_ids\":[990001],\"epoch\":3658}",
+  "note": ""
+ },
+ {
+  "method": "DELETE",
+  "path": "/store/vectors",
+  "body": {
+   "ids": [
+    990002,
+    2112017569995710505
+   ]
+  },
+  "auth": true,
+  "status": "200",
+  "response": "{\"deleted\":2,\"epoch\":3659}",
+  "note": "DELETE alias"
+ },
+ {
+  "method": "POST",
+  "path": "/store/delete",
+  "body": {
+   "ids": [
+    123456789
+   ]
+  },
+  "auth": true,
+  "status": "200",
+  "response": "{\"deleted\":1,\"epoch\":3660}",
+  "note": "nonexistent id"
+ },
+ {
+  "method": "GET",
+  "path": "/store/deleted",
+  "body": null,
+  "auth": false,
+  "status": "200",
+  "response": "{\"count\":4,\"deleted_ids\":[2112017569995710505,990002,990001,123456789],\"epoch\":3660}",
+  "note": ""
+ },
+ {
+  "method": "GET",
+  "path": "/optimize/status",
+  "body": null,
+  "auth": false,
+  "status": "200",
+  "response": "{\"compaction_threshold\":0.2,\"dead_space_ratio\":0.0022766078542970974,\"last_optimization_secs_ago\":0,\"next_scheduled_in_secs\":3600,\"optimization_interval_secs\":3600,\"total_optimizations\":0}",
+  "note": ""
+ },
+ {
+  "method": "POST",
+  "path": "/store/compact",
+  "body": null,
+  "auth": true,
+  "status": "200",
+  "response": "{\"epoch\":3661,\"reclaimed_bytes\":2936,\"vectors_compacted\":1754,\"witness_head\":\"8a6d2b3c62f0d77378d6fe954d6df4bf3d2519c5a010e45a177cee3d2b7dbb5e\"}",
+  "note": ""
+ },
+ {
+  "method": "GET",
+  "path": "/store/deleted",
+  "body": null,
+  "auth": false,
+  "status": "200",
+  "response": "{\"count\":0,\"deleted_ids\":[],\"epoch\":3661}",
+  "note": ""
+ },
+ {
+  "method": "GET",
+  "path": "/store/status",
+  "body": null,
+  "auth": false,
+  "status": "200",
+  "response": "{\"total_vectors\":1754,\"deleted_vectors\":0,\"file_size_bytes\":349312,\"dimension\":8,\"witness_chain_length\":1754,\"epoch\":3661,\"profile_id\":0,\"dead_space_ratio\":0.0,\"zero_hash_repairs\":0,\"truncated_at_entry\":null,\"truncated_at_offset\":null,\"truncation_reason\":null,\"on_disk_file_size_bytes\":588962,\"writes_gated\":false,\"forensic_hex_dump\":null,\"forensic_stored_witness\":null,\"forensic_expected_sha256\":null,\"forensic_expected_legacy\":null}",
+  "note": ""
+ },
+ {
+  "method": "POST",
+  "path": "/witness/verify",
+  "body": null,
+  "auth": false,
+  "status": "200",
+  "response": "{\"algorithm\":\"sha256\",\"chain_length\":1754,\"head_hash\":\"8a6d2b3c62f0d77378d6fe954d6df4bf3d2519c5a010e45a177cee3d2b7dbb5e\",\"note\":\"full SHA-256 chain replay verified\",\"replayed_head\":\"8a6d2b3c62f0d77378d6fe954d6df4bf3d2519c5a010e45a177cee3d2b7dbb5e\",\"verified\":true}",
+  "note": ""
+ },
+ {
+  "method": "POST",
+  "path": "/store/export",
+  "body": {
+   "path": "/var/lib/cognitum/exports/claude-docs.rvf"
+  },
+  "auth": true,
+  "status": "400",
+  "response": "{\"error\":\"invalid export directory: Operation not permitted (os error 1)\"}",
+  "note": "searching for an allowed export dir"
+ },
+ {
+  "method": "POST",
+  "path": "/store/export",
+  "body": {
+   "path": "/var/lib/cognitum/rvf-store/claude-docs-export.rvf"
+  },
+  "auth": true,
+  "status": "400",
+  "response": "{\"error\":\"invalid export directory: Operation not permitted (os error 1)\"}",
+  "note": "searching for an allowed export dir"
+ },
+ {
+  "method": "POST",
+  "path": "/store/export",
+  "body": {
+   "path": "claude-docs.rvf"
+  },
+  "auth": true,
+  "status": "400",
+  "response": "{\"error\":\"invalid export directory: No such file or directory (os error 2)\"}",
+  "note": "searching for an allowed export dir"
+ },
+ {
+  "method": "POST",
+  "path": "/store/export",
+  "body": {
+   "path": "/var/lib/cognitum/staging/claude-docs.rvf"
+  },
+  "auth": true,
+  "status": "400",
+  "response": "{\"error\":\"invalid export directory: Operation not permitted (os error 1)\"}",
+  "note": "searching for an allowed export dir"
+ },
+ {
+  "method": "POST",
+  "path": "/store/export",
+  "body": {},
+  "auth": true,
+  "status": "400",
+  "response": "{\"error\":\"invalid request: missing field `path` at line 1 column 2\"}",
+  "note": "no path"
+ },
+ {
+  "method": "POST",
+  "path": "/apps/install",
+  "body": {
+   "id": "presence"
+  },
+  "auth": true,
+  "status": "503",
+  "response": "{\"error\":\"network error reaching storage.googleapis.com \u2014 check WiFi connection\",\"id\":\"presence\",\"binary\":false,\"reason\":\"DNS resolve storage.googleapis.com: failed to lookup address information: Temporary failure in name resolution\"}",
+  "note": "device has no internet"
+ },
+ {
+  "method": "GET",
+  "path": "/apps",
+  "body": null,
+  "auth": false,
+  "status": "200",
+  "response": "{\"installed\":[],\"count\":0}",
+  "note": ""
+ },
+ {
+  "method": "POST",
+  "path": "/apps/presence/start",
+  "body": null,
+  "auth": true,
+  "status": "404",
+  "response": "{\"error\":\"cog 'presence' not installed\"}",
+  "note": "not installed"
+ },
+ {
+  "method": "POST",
+  "path": "/apps/presence/stop",
+  "body": null,
+  "auth": true,
+  "status": "200",
+  "response": "{\"id\":\"presence\",\"status\":\"not_running\"}",
+  "note": "not installed"
+ },
+ {
+  "method": "GET",
+  "path": "/apps/no-such-cog/config",
+  "body": null,
+  "auth": false,
+  "status": "200",
+  "response": "{\"id\":\"no-such-cog\",\"interval\":10,\"threshold\":2.5,\"enabled\":true}",
+  "note": ""
+ },
+ {
+  "method": "GET",
+  "path": "/apps/no-such-cog/logs",
+  "body": null,
+  "auth": false,
+  "status": "200",
+  "response": "{\"errors\":[],\"id\":\"no-such-cog\",\"output\":[]}",
+  "note": ""
+ },
+ {
+  "method": "POST",
+  "path": "/sync/delta",
+  "body": {},
+  "auth": true,
+  "status": "400",
+  "response": "{\"error\":\"invalid JSON: missing field `source_device_id` at line 1 column 2\"}",
+  "note": "empty body"
+ },
+ {
+  "method": "POST",
+  "path": "/peers/sync",
+  "body": {},
+  "auth": true,
+  "status": "400",
+  "response": "{\"error\":\"invalid JSON: missing field `device_id` at line 1 column 2\"}",
+  "note": "empty body, no peers"
+ },
+ {
+  "method": "DELETE",
+  "path": "/status",
+  "body": null,
+  "auth": false,
+  "status": "404",
+  "response": "{\"error\":\"not found\"}",
+  "note": "wrong method"
+ },
+ {
+  "method": "POST",
+  "path": "/thermal/boost",
+  "body": {
+   "ticks": 500
+  },
+  "auth": true,
+  "status": "200",
+  "response": "{\"boosted\":true,\"burst_ticks\":120}",
+  "note": "over max 120"
+ },
+ {
+  "method": "GET",
+  "path": "/sensor/latest/synthetic",
+  "body": null,
+  "auth": false,
+  "status": "200",
+  "response": "{\"channels\":[{\"name\":\"ch0\",\"quality\":0,\"raw_value\":0.7334403991699219,\"value\":0.7334403991699219},{\"name\":\"ch1\",\"quality\":0,\"raw_value\":0.036644548177719116,\"value\":0.036644548177719116},{\"name\":\"ch2\",\"quality\":0,\"raw_value\":0.6228436827659607,\"value\":0.6228436827659607},{\"name\":\"ch3\",\"quality\":0,\"raw_value\":-0.9772478938102722,\"value\":-0.9772478938102722},{\"name\":\"ch4\",\"quality\":0,\"raw_value\":0.5405548214912415,\"value\":0.5405548214912415},{\"name\":\"ch5\",\"quality\":0,\"raw_value\":0.406472384929657,\"value\":0.406472384929657}],\"healthy\":true,\"name\":\"synthetic\",\"timestamp_us\":2241357139}",
+  "note": ""
+ },
+ {
+  "method": "GET",
+  "path": "/sensor/latest/reed-switch",
+  "body": null,
+  "auth": false,
+  "status": "404",
+  "response": "{\"error\":\"sensor 'reed-switch' not found\"}",
+  "note": ""
+ },
+ {
+  "method": "GET",
+  "path": "/mesh/resolve/cognitum-cfe3",
+  "body": null,
+  "auth": false,
+  "status": "200",
+  "response": "{\"name\":\"cognitum-cfe3\",\"overlay_ip\":null,\"device_id\":null,\"resolved\":false}",
+  "note": ""
+ },
+ {
+  "method": "POST",
+  "path": "/demo/ingest-sample",
+  "body": null,
+  "auth": false,
+  "status": "200",
+  "response": "{\"dimension\":8,\"ingested\":100,\"new_epoch\":3662,\"rejected\":0,\"verified\":false,\"witness_head\":\"650b368d06954396f59066e1e743d84ad6aeef52e73188182575e5348d7fcac8\"}",
+  "note": "adds/overwrites 100 demo vectors"
+ },
+ {
+  "method": "GET",
+  "path": "/store/status",
+  "body": null,
+  "auth": false,
+  "status": "200",
+  "response": "{\"total_vectors\":1854,\"deleted_vectors\":0,\"file_size_bytes\":357466,\"dimension\":8,\"witness_chain_length\":1856,\"epoch\":3662,\"profile_id\":0,\"dead_space_ratio\":0.0,\"zero_hash_repairs\":0,\"truncated_at_entry\":null,\"truncated_at_offset\":null,\"truncation_reason\":null,\"on_disk_file_size_bytes\":588962,\"writes_gated\":false,\"forensic_hex_dump\":null,\"forensic_stored_witness\":null,\"forensic_expected_sha256\":null,\"forensic_expected_legacy\":null}",
+  "note": ""
+ },
+ {
+  "method": "GET",
+  "path": "/demo/coherence",
+  "body": null,
+  "auth": false,
+  "status": "200",
+  "response": "{\"coherence_score\":1.0,\"epoch\":3662,\"total_vectors\":1854,\"witness_head\":\"650b368d06954396f59066e1e743d84ad6aeef52e73188182575e5348d7fcac8\",\"witness_integrity\":true}",
+  "note": ""
+ },
+ {
+  "method": "POST",
+  "path": "/store/delete",
+  "body": {
+   "ids": [
+    3671000,
+    3671001,
+    3671002,
+    3671003,
+    3671004,
+    3671005,
+    3671006,
+    3671007,
+    3671008,
+    3671009,
+    3671010,
+    3671011,
+    3671012,
+    3671013,
+    3671014,
+    3671015,
+    3671016,
+    3671017,
+    3671018,
+    3671019,
+    3671020,
+    3671021,
+    3671022,
+    3671023,
+    3671024,
+    3671025,
+    3671026,
+    3671027,
+    3671028,
+    3671029,
+    3671030,
+    3671031,
+    3671032,
+    3671033,
+    3671034,
+    3671035,
+    3671036,
+    3671037,
+    3671038,
+    3671039,
+    3671040,
+    3671041,
+    3671042,
+    3671043,
+    3671044,
+    3671045,
+    3671046,
+    3671047,
+    3671048,
+    3671049,
+    3671050,
+    3671051,
+    3671052,
+    3671053,
+    3671054,
+    3671055,
+    3671056,
+    3671057,
+    3671058,
+    3671059,
+    3671060,
+    3671061,
+    3671062,
+    3671063,
+    3671064,
+    3671065,
+    3671066,
+    3671067,
+    3671068,
+    3671069,
+    3671070,
+    3671071,
+    3671072,
+    3671073,
+    3671074,
+    3671075,
+    3671076,
+    3671077,
+    3671078,
+    3671079,
+    3671080,
+    3671081,
+    3671082,
+    3671083,
+    3671084,
+    3671085,
+    3671086,
+    3671087,
+    3671088,
+    3671089,
+    3671090,
+    3671091,
+    3671092,
+    3671093,
+    3671094,
+    3671095,
+    3671096,
+    3671097,
+    3671098,
+    3671099
+   ]
+  },
+  "auth": true,
+  "status": "200",
+  "response": "{\"deleted\":100,\"epoch\":3663}",
+  "note": "cleanup: remove the 100 demo vectors added by this test"
+ },
+ {
+  "method": "POST",
+  "path": "/store/compact",
+  "body": null,
+  "auth": true,
+  "status": "200",
+  "response": "{\"epoch\":3664,\"reclaimed_bytes\":12981,\"vectors_compacted\":1754,\"witness_head\":\"8a6d2b3c62f0d77378d6fe954d6df4bf3d2519c5a010e45a177cee3d2b7dbb5e\"}",
+  "note": "cleanup"
+ },
+ {
+  "method": "GET",
+  "path": "/store/status",
+  "body": null,
+  "auth": false,
+  "status": "200",
+  "response": "{\"total_vectors\":1754,\"deleted_vectors\":0,\"file_size_bytes\":349312,\"dimension\":8,\"witness_chain_length\":1754,\"epoch\":3664,\"profile_id\":0,\"dead_space_ratio\":0.0,\"zero_hash_repairs\":0,\"truncated_at_entry\":null,\"truncated_at_offset\":null,\"truncation_reason\":null,\"on_disk_file_size_bytes\":588962,\"writes_gated\":false,\"forensic_hex_dump\":null,\"forensic_stored_witness\":null,\"forensic_expected_sha256\":null,\"forensic_expected_legacy\":null}",
+  "note": ""
+ },
+ {
+  "method": "POST",
+  "path": "/witness/verify",
+  "body": null,
+  "auth": false,
+  "status": "200",
+  "response": "{\"algorithm\":\"sha256\",\"chain_length\":1754,\"head_hash\":\"8a6d2b3c62f0d77378d6fe954d6df4bf3d2519c5a010e45a177cee3d2b7dbb5e\",\"note\":\"full SHA-256 chain replay verified\",\"replayed_head\":\"8a6d2b3c62f0d77378d6fe954d6df4bf3d2519c5a010e45a177cee3d2b7dbb5e\",\"verified\":true}",
+  "note": ""
+ },
+ {
+  "method": "GET",
+  "path": "/store/graph/stats",
+  "body": null,
+  "auth": false,
+  "status": "200",
+  "response": "{\"nodes\":1854,\"total_edges\":808,\"avg_degree\":0.87162894,\"orphan_count\":1653,\"dirty_count\":0,\"pending_inserts\":0,\"mean_max_sim\":-0.903972,\"core_count\":101,\"boundary_count\":0}",
+  "note": ""
+ },
+ {
+  "method": "DELETE",
+  "path": "/pair/claude-docs",
+  "body": null,
+  "auth": false,
+  "status": "401",
+  "response": "{\"error\":\"Bearer token required to unpair\"}",
+  "note": "unpair WITHOUT token over USB"
+ },
+ {
+  "method": "DELETE",
+  "path": "/pair/claude-docs",
+  "body": null,
+  "auth": true,
+  "status": "200",
+  "response": "{\"client_name\":\"claude-docs\",\"remaining_clients\":4,\"unpaired\":true}",
+  "note": "self-unpair with token"
+ },
+ {
+  "method": "GET",
+  "path": "/pair/clients",
+  "body": null,
+  "auth": false,
+  "status": "200",
+  "response": "{\"clients\":[{\"client_name\":\"guide-user\",\"created_at\":1778771630,\"last_seen\":1778771630},{\"client_name\":\"guide-user\",\"created_at\":1778771842,\"last_seen\":1778771842},{\"client_name\":\"guide-user\",\"created_at\":1778805416,\"last_seen\":1778805416},{\"client_name\":\"api-doc-test\",\"created_at\":1778829954,\"last_seen\":1778829954}],\"count\":4}",
+  "note": ""
+ },
+ {
+  "method": "POST",
+  "path": "/store/ingest",
+  "body": {
+   "vectors": []
+  },
+  "auth": true,
+  "status": "200",
+  "response": "{\"accepted\":true,\"count\":0,\"new_epoch\":3665,\"rejected\":0,\"verified\":false,\"witness_head\":\"8a6d2b3c62f0d77378d6fe954d6df4bf3d2519c5a010e45a177cee3d2b7dbb5e\"}",
+  "note": "revoked token, empty ingest over USB"
+ },
+ {
+  "method": "GET",
+  "path": "/thermal/turbo",
+  "body": null,
+  "auth": false,
+  "status": "200",
+  "response": "{\"burst_active\":true,\"burst_ticks_remaining\":98,\"bursts_completed\":4,\"cooldown_ticks_remaining\":0,\"ready\":false,\"total_turbo_seconds\":502.0}",
+  "note": ""
+ },
+ {
+  "method": "GET",
+  "path": "/thermal/state",
+  "body": null,
+  "auth": false,
+  "status": "200",
+  "response": "{\"d_temp\":184.68077087402344,\"freq_mhz\":1000,\"peak_temp_mdeg\":45000,\"temp_c\":39.70399856567383,\"temp_mdeg\":39704,\"throttle_flags\":0,\"time_to_next_zone_s\":82.8239974975586,\"undervolt_count\":0,\"zone\":\"Cool\"}",
+  "note": ""
+ },
+ {
+  "method": "POST",
+  "path": "/store/ingest",
+  "body": {
+   "vectors": [
+    [
+     990010,
+     [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8
+     ]
+    ]
+   ]
+  },
+  "auth": false,
+  "status": "500",
+  "note": "after a restart, while the store was in truncated state",
+  "response": "{\"error\":\"store is in truncated state (corrupt entry id=10302729586686596762, offset=48, reason: witness chain corrupted at entry id=10302729586686596762; truncated here to allow agent to boot. Writes are gated until operator confirms via POST /api/v1/store/truncate-confirm. To preserve evidence: back up /var/lib/cognitum/rvf-store/memopt.rvf before confirming.); POST /api/v1/store/truncate-confirm to resume writes and discard the corrupt tail\"}"
+ },
+ {
+  "method": "POST",
+  "path": "/store/truncate-confirm",
+  "body": null,
+  "auth": false,
+  "status": "200",
+  "note": "confirm truncation, re-enable writes",
+  "response": "{\"message\":\"truncation confirmed \u2014 writes re-enabled; corrupt tail will be overwritten on next append\",\"status\":\"ok\"}"
+ },
+ {
+  "method": "POST",
+  "path": "/witness/verify",
+  "body": null,
+  "auth": false,
+  "status": "200",
+  "note": "after truncate-confirm and one ingest: verification fails until the store is compacted",
+  "response": "{\"algorithm\":\"sha256\",\"chain_length\":3,\"error\":\"witness chain broken at entry 0 (id=990010): stored=08d0fb09692f85455d1003832d2fe2ea32ebc54bc1b656c4e418001305b5c569 expected_sha256=1b8f5b326b093deae0c7d1b989dd17ebab92533d618a842fe9e98e12912ef7c6 expected_legacy=bacfa36411205c3bbbfad264633b25ee0a4bf3e8bd11e31d9f4220daab226861\",\"head_hash\":\"3f13d07ec2b953023bf2d832c9aa7b64a38d9808ca8365fcc80b2b0c3bdd0d9e\",\"verified\":false}"
+ }
+]

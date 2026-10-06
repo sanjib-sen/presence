@@ -1,0 +1,1 @@
+{"enabled":true,"has_embedding":true,"hd_gate_threshold":128,"hd_hash_bits":1024,"healthy":true,"last_embedding_us":1953706087,"reflex_hz":10,"store_dimension":8,"total_channels":10,"window_ms":100,"window_overlap":0.5}

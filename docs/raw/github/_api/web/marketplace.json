@@ -1,0 +1,2032 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "cognitum",
+  "description": "Cognitum platform plugins — MCP tools for the cognitum.one stack (Seed catalog, leads, orders, support, fleet, docs) plus one Claude Code plugin per published cog.",
+  "version": "2.0.0",
+  "owner": {
+    "name": "Cognitum",
+    "email": "hello@cognitum.one",
+    "url": "https://cognitum.one"
+  },
+  "plugins": [
+    {
+      "name": "cognitum-mcp",
+      "description": "Adds the Cognitum cloud MCP server (https://api.cognitum.one/v1/mcp/sse) — exposes 8 tools: health_check, catalog_browse, lead_subscribe, order_status, contact_send, security_verify, fleet_status, docs_search.",
+      "version": "1.0.0",
+      "category": "tools",
+      "tags": [
+        "mcp",
+        "cognitum",
+        "cloud",
+        "crm"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin"
+      },
+      "homepage": "https://cognitum.one",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cognitum-seed",
+      "description": "Local Cognitum Seed device plugin — 114 MCP tools, 8 slash commands (pair, status, wifi, ota, thermal, store, snapshot, cluster), guided installer agent, and a troubleshooting skill. Talks to a Seed at https://169.254.42.1:8443 (LAN/HTTPS+bearer) or http://169.254.42.1 (USB-C link-local, no auth).",
+      "version": "0.1.0",
+      "category": "tools",
+      "tags": [
+        "mcp",
+        "cognitum",
+        "seed",
+        "iot",
+        "edge",
+        "device"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "cognitum-seed"
+      },
+      "homepage": "https://cognitum.one",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-dev",
+      "description": "Cog development workflow plugin — 5 slash commands (/cog-new, /cog-test, /cog-deploy, /cog-trace, /cog-config), 5 skills, and 4 subagents for authoring, testing, deploying, and operating cogs against a live seed.",
+      "version": "0.1.0",
+      "category": "tools",
+      "tags": [
+        "mcp",
+        "cognitum",
+        "cog",
+        "dev",
+        "edge"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "cog-dev"
+      },
+      "homepage": "https://cognitum.one/sdks/claude-code",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-sleep-apnea",
+      "description": "Cognitum cog `sleep-apnea` — 🩺 Detects when someone stops breathing during sleep Adds slash command `/sleep-apnea` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "health",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "health"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/sleep-apnea"
+      },
+      "homepage": "https://cognitum.one/store/cogs/sleep-apnea",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-cardiac-arrhythmia",
+      "description": "Cognitum cog `cardiac-arrhythmia` — 🩺 Spots irregular heartbeats and abnormal heart rhythms Adds slash command `/cardiac-arrhythmia` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "health",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "health"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/cardiac-arrhythmia"
+      },
+      "homepage": "https://cognitum.one/store/cogs/cardiac-arrhythmia",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-respiratory-distress",
+      "description": "Cognitum cog `respiratory-distress` — 🩺 Alerts when breathing becomes labored or dangerously fast Adds slash command `/respiratory-distress` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "health",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "health"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/respiratory-distress"
+      },
+      "homepage": "https://cognitum.one/store/cogs/respiratory-distress",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-gait-analysis",
+      "description": "Cognitum cog `gait-analysis` — 🩺 Detects walking problems and scores fall risk Adds slash command `/gait-analysis` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "health",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "health"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/gait-analysis"
+      },
+      "homepage": "https://cognitum.one/store/cogs/gait-analysis",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-seizure-detect",
+      "description": "Cognitum cog `seizure-detect` — 🩺 Recognizes seizures and sends immediate alerts Adds slash command `/seizure-detect` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "health",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "health"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/seizure-detect"
+      },
+      "homepage": "https://cognitum.one/store/cogs/seizure-detect",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-vital-trend",
+      "description": "Cognitum cog `vital-trend` — 🩺 Tracks breathing and heart rate trends over weeks Adds slash command `/vital-trend` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "health",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "health"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/vital-trend"
+      },
+      "homepage": "https://cognitum.one/store/cogs/vital-trend",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-dream-stage",
+      "description": "Cognitum cog `dream-stage` — 🩺 Tracks your sleep stages — light, deep, and dreaming Adds slash command `/dream-stage` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "health",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "health"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/dream-stage"
+      },
+      "homepage": "https://cognitum.one/store/cogs/dream-stage",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-breathing-sync",
+      "description": "Cognitum cog `breathing-sync` — 🩺 Detects when two people breathe in sync Adds slash command `/breathing-sync` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "health",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "health"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/breathing-sync"
+      },
+      "homepage": "https://cognitum.one/store/cogs/breathing-sync",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-intrusion",
+      "description": "Cognitum cog `intrusion` — 🔒 Alerts when an unauthorized person enters a room Adds slash command `/intrusion` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "security",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "security"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/intrusion"
+      },
+      "homepage": "https://cognitum.one/store/cogs/intrusion",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-perimeter-breach",
+      "description": "Cognitum cog `perimeter-breach` — 🔒 Guards multiple zones and shows entry direction Adds slash command `/perimeter-breach` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "security",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "security"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/perimeter-breach"
+      },
+      "homepage": "https://cognitum.one/store/cogs/perimeter-breach",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-weapon-detect",
+      "description": "Cognitum cog `weapon-detect` — 🔒 Detects concealed metal objects on a person Adds slash command `/weapon-detect` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "security",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "security"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/weapon-detect"
+      },
+      "homepage": "https://cognitum.one/store/cogs/weapon-detect",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-tailgating",
+      "description": "Cognitum cog `tailgating` — 🔒 Catches when someone sneaks in behind a badge holder Adds slash command `/tailgating` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "security",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "security"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/tailgating"
+      },
+      "homepage": "https://cognitum.one/store/cogs/tailgating",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-loitering",
+      "description": "Cognitum cog `loitering` — 🔒 Alerts when someone lingers too long in one spot Adds slash command `/loitering` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "security",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "security"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/loitering"
+      },
+      "homepage": "https://cognitum.one/store/cogs/loitering",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-panic-motion",
+      "description": "Cognitum cog `panic-motion` — 🔒 Detects sudden panicked or erratic movement Adds slash command `/panic-motion` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "security",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "security"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/panic-motion"
+      },
+      "homepage": "https://cognitum.one/store/cogs/panic-motion",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-prompt-shield",
+      "description": "Cognitum cog `prompt-shield` — 🔒 Blocks signal replay and injection attacks on the seed Adds slash command `/prompt-shield` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "security",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "security"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/prompt-shield"
+      },
+      "homepage": "https://cognitum.one/store/cogs/prompt-shield",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-behavioral-profiler",
+      "description": "Cognitum cog `behavioral-profiler` — 🔒 Learns normal behavior and flags anything unusual Adds slash command `/behavioral-profiler` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "security",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "security"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/behavioral-profiler"
+      },
+      "homepage": "https://cognitum.one/store/cogs/behavioral-profiler",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-fleet-auth",
+      "description": "Cognitum cog `fleet-auth` — 🔒 Manage device certificates and access across all seeds Adds slash command `/fleet-auth` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "security",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "security"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/fleet-auth"
+      },
+      "homepage": "https://cognitum.one/store/cogs/fleet-auth",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-audit-logger",
+      "description": "Cognitum cog `audit-logger` — 🔒 Record every action for compliance — tamper-proof log Adds slash command `/audit-logger` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "security",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "security"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/audit-logger"
+      },
+      "homepage": "https://cognitum.one/store/cogs/audit-logger",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-network-firewall",
+      "description": "Cognitum cog `network-firewall` — 🔒 Block unauthorized network access per cog Adds slash command `/network-firewall` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "security",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "security"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/network-firewall"
+      },
+      "homepage": "https://cognitum.one/store/cogs/network-firewall",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-intrusion-detect-ml",
+      "description": "Cognitum cog `intrusion-detect-ml` — 🔒 Detect network attacks using machine learning Adds slash command `/intrusion-detect-ml` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "security",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "security"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/intrusion-detect-ml"
+      },
+      "homepage": "https://cognitum.one/store/cogs/intrusion-detect-ml",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-occupancy-zones",
+      "description": "Cognitum cog `occupancy-zones` — 🏢 Counts people in each room through walls Adds slash command `/occupancy-zones` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "building",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "building"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/occupancy-zones"
+      },
+      "homepage": "https://cognitum.one/store/cogs/occupancy-zones",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-hvac-presence",
+      "description": "Cognitum cog `hvac-presence` — 🏢 Turns heating and cooling on when you arrive Adds slash command `/hvac-presence` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "building",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "building"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/hvac-presence"
+      },
+      "homepage": "https://cognitum.one/store/cogs/hvac-presence",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-lighting-zones",
+      "description": "Cognitum cog `lighting-zones` — 🏢 Turns lights on and off as people move between rooms Adds slash command `/lighting-zones` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "building",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "building"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/lighting-zones"
+      },
+      "homepage": "https://cognitum.one/store/cogs/lighting-zones",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-elevator-count",
+      "description": "Cognitum cog `elevator-count` — 🏢 Counts how many people are in an elevator Adds slash command `/elevator-count` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "building",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "building"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/elevator-count"
+      },
+      "homepage": "https://cognitum.one/store/cogs/elevator-count",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-meeting-room",
+      "description": "Cognitum cog `meeting-room` — 🏢 Shows if a meeting room is free or occupied Adds slash command `/meeting-room` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "building",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "building"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/meeting-room"
+      },
+      "homepage": "https://cognitum.one/store/cogs/meeting-room",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-energy-audit",
+      "description": "Cognitum cog `energy-audit` — 🏢 Learns your schedule and cuts wasted energy Adds slash command `/energy-audit` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "building",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "building"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/energy-audit"
+      },
+      "homepage": "https://cognitum.one/store/cogs/energy-audit",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-queue-length",
+      "description": "Cognitum cog `queue-length` — 🛒 Estimates line length and wait time Adds slash command `/queue-length` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "retail",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "retail"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/queue-length"
+      },
+      "homepage": "https://cognitum.one/store/cogs/queue-length",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-dwell-heatmap",
+      "description": "Cognitum cog `dwell-heatmap` — 🛒 Shows where customers spend the most time Adds slash command `/dwell-heatmap` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "retail",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "retail"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/dwell-heatmap"
+      },
+      "homepage": "https://cognitum.one/store/cogs/dwell-heatmap",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-customer-flow",
+      "description": "Cognitum cog `customer-flow` — 🛒 Counts foot traffic in and out of each entrance Adds slash command `/customer-flow` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "retail",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "retail"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/customer-flow"
+      },
+      "homepage": "https://cognitum.one/store/cogs/customer-flow",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-table-turnover",
+      "description": "Cognitum cog `table-turnover` — 🛒 Tracks which restaurant tables are free or occupied Adds slash command `/table-turnover` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "retail",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "retail"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/table-turnover"
+      },
+      "homepage": "https://cognitum.one/store/cogs/table-turnover",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-shelf-engagement",
+      "description": "Cognitum cog `shelf-engagement` — 🛒 Detects when customers interact with products Adds slash command `/shelf-engagement` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "retail",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "retail"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/shelf-engagement"
+      },
+      "homepage": "https://cognitum.one/store/cogs/shelf-engagement",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-forklift-proximity",
+      "description": "Cognitum cog `forklift-proximity` — 🏭 Warns if a forklift gets too close to workers Adds slash command `/forklift-proximity` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "industrial",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "industrial"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/forklift-proximity"
+      },
+      "homepage": "https://cognitum.one/store/cogs/forklift-proximity",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-confined-space",
+      "description": "Cognitum cog `confined-space` — 🏭 Monitors workers in tight spaces for safety Adds slash command `/confined-space` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "industrial",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "industrial"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/confined-space"
+      },
+      "homepage": "https://cognitum.one/store/cogs/confined-space",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-clean-room",
+      "description": "Cognitum cog `clean-room` — 🏭 Enforces max headcount in controlled environments Adds slash command `/clean-room` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "industrial",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "industrial"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/clean-room"
+      },
+      "homepage": "https://cognitum.one/store/cogs/clean-room",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-livestock-monitor",
+      "description": "Cognitum cog `livestock-monitor` — 🏭 Monitors animals for distress, escape, or illness Adds slash command `/livestock-monitor` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "industrial",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "industrial"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/livestock-monitor"
+      },
+      "homepage": "https://cognitum.one/store/cogs/livestock-monitor",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-structural-vibration",
+      "description": "Cognitum cog `structural-vibration` — 🏭 Detects dangerous vibrations in buildings or machines Adds slash command `/structural-vibration` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "industrial",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "industrial"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/structural-vibration"
+      },
+      "homepage": "https://cognitum.one/store/cogs/structural-vibration",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-emotion-detect",
+      "description": "Cognitum cog `emotion-detect` — 🔬 Reads stress and calm from body language and breathing Adds slash command `/emotion-detect` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "research",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "research"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/emotion-detect"
+      },
+      "homepage": "https://cognitum.one/store/cogs/emotion-detect",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-gesture-language",
+      "description": "Cognitum cog `gesture-language` — 🔬 Recognizes sign language gestures in real time Adds slash command `/gesture-language` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "research",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "research"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/gesture-language"
+      },
+      "homepage": "https://cognitum.one/store/cogs/gesture-language",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-music-conductor",
+      "description": "Cognitum cog `music-conductor` — 🔬 Reads a conductor's gestures for tempo and dynamics Adds slash command `/music-conductor` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "research",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "research"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/music-conductor"
+      },
+      "homepage": "https://cognitum.one/store/cogs/music-conductor",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-plant-growth",
+      "description": "Cognitum cog `plant-growth` — 🔬 Tracks plant growth rate and day/night cycles Adds slash command `/plant-growth` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "research",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "research"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/plant-growth"
+      },
+      "homepage": "https://cognitum.one/store/cogs/plant-growth",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-ghost-hunter",
+      "description": "Cognitum cog `ghost-hunter` — 🔬 Finds unexplained environmental anomalies — for fun Adds slash command `/ghost-hunter` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "research",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "research"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/ghost-hunter"
+      },
+      "homepage": "https://cognitum.one/store/cogs/ghost-hunter",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-rain-detect",
+      "description": "Cognitum cog `rain-detect` — 🔬 Detects when rain starts, stops, and how heavy it is Adds slash command `/rain-detect` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "research",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "research"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/rain-detect"
+      },
+      "homepage": "https://cognitum.one/store/cogs/rain-detect",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-time-crystal",
+      "description": "Cognitum cog `time-crystal` — 🔬 Experiments with repeating time-pattern symmetry Adds slash command `/time-crystal` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "research",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "research"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/time-crystal"
+      },
+      "homepage": "https://cognitum.one/store/cogs/time-crystal",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-hyperbolic-space",
+      "description": "Cognitum cog `hyperbolic-space` — 🔬 Maps data into curved space for tree-like structures Adds slash command `/hyperbolic-space` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "research",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "research"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/hyperbolic-space"
+      },
+      "homepage": "https://cognitum.one/store/cogs/hyperbolic-space",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-happiness-score",
+      "description": "Cognitum cog `happiness-score` — 🔬 Estimates well-being from movement and mood signals Adds slash command `/happiness-score` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "research",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "research"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/happiness-score"
+      },
+      "homepage": "https://cognitum.one/store/cogs/happiness-score",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-sound-classifier",
+      "description": "Cognitum cog `sound-classifier` — 🔬 Identify sounds like glass break, alarm, or baby cry Adds slash command `/sound-classifier` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "research",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "research"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/sound-classifier"
+      },
+      "homepage": "https://cognitum.one/store/cogs/sound-classifier",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-flash-attention",
+      "description": "Cognitum cog `flash-attention` — 📡 Focuses sensing on specific areas for better accuracy Adds slash command `/flash-attention` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "signal",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "signal"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/flash-attention"
+      },
+      "homepage": "https://cognitum.one/store/cogs/flash-attention",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-temporal-compress",
+      "description": "Cognitum cog `temporal-compress` — 📡 Shrinks old data to save memory without losing meaning Adds slash command `/temporal-compress` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "signal",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "signal"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/temporal-compress"
+      },
+      "homepage": "https://cognitum.one/store/cogs/temporal-compress",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-coherence-gate",
+      "description": "Cognitum cog `coherence-gate` — 📡 Filters out noisy signals and keeps clean ones Adds slash command `/coherence-gate` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "signal",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "signal"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/coherence-gate"
+      },
+      "homepage": "https://cognitum.one/store/cogs/coherence-gate",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-sparse-recovery",
+      "description": "Cognitum cog `sparse-recovery` — 📡 Recovers missing signal data from partial readings Adds slash command `/sparse-recovery` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "signal",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "signal"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/sparse-recovery"
+      },
+      "homepage": "https://cognitum.one/store/cogs/sparse-recovery",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-person-matching",
+      "description": "Cognitum cog `person-matching` — 📡 Tells apart multiple people in the same room Adds slash command `/person-matching` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "signal",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "signal"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/person-matching"
+      },
+      "homepage": "https://cognitum.one/store/cogs/person-matching",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-optimal-transport",
+      "description": "Cognitum cog `optimal-transport` — 📡 Measures motion using shape-aware signal comparison Adds slash command `/optimal-transport` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "signal",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "signal"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/optimal-transport"
+      },
+      "homepage": "https://cognitum.one/store/cogs/optimal-transport",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-dtw-gesture-learn",
+      "description": "Cognitum cog `dtw-gesture-learn` — 🤖 Teach custom hand gestures by showing examples Adds slash command `/dtw-gesture-learn` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "ai",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "ai"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/dtw-gesture-learn"
+      },
+      "homepage": "https://cognitum.one/store/cogs/dtw-gesture-learn",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-anomaly-attractor",
+      "description": "Cognitum cog `anomaly-attractor` — 🤖 Learns what's normal and catches anything weird Adds slash command `/anomaly-attractor` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "ai",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "ai"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/anomaly-attractor"
+      },
+      "homepage": "https://cognitum.one/store/cogs/anomaly-attractor",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-meta-adapt",
+      "description": "Cognitum cog `meta-adapt` — 🤖 Automatically tunes itself for best performance Adds slash command `/meta-adapt` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "ai",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "ai"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/meta-adapt"
+      },
+      "homepage": "https://cognitum.one/store/cogs/meta-adapt",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-ewc-lifelong",
+      "description": "Cognitum cog `ewc-lifelong` — 🤖 Learns new things without forgetting old lessons Adds slash command `/ewc-lifelong` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "ai",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "ai"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/ewc-lifelong"
+      },
+      "homepage": "https://cognitum.one/store/cogs/ewc-lifelong",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-pagerank-influence",
+      "description": "Cognitum cog `pagerank-influence` — 🤖 Finds the most influential person in a group Adds slash command `/pagerank-influence` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "ai",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "ai"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/pagerank-influence"
+      },
+      "homepage": "https://cognitum.one/store/cogs/pagerank-influence",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-micro-hnsw",
+      "description": "Cognitum cog `micro-hnsw` — 🤖 Fast on-device fingerprinting and classification Adds slash command `/micro-hnsw` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "ai",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "ai"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/micro-hnsw"
+      },
+      "homepage": "https://cognitum.one/store/cogs/micro-hnsw",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-spiking-tracker",
+      "description": "Cognitum cog `spiking-tracker` — 🤖 Brain-inspired tracker that runs on tiny hardware Adds slash command `/spiking-tracker` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "ai",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "ai"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/spiking-tracker"
+      },
+      "homepage": "https://cognitum.one/store/cogs/spiking-tracker",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-pattern-sequence",
+      "description": "Cognitum cog `pattern-sequence` — 🤖 Detects daily routines and repeated habits Adds slash command `/pattern-sequence` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "ai",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "ai"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/pattern-sequence"
+      },
+      "homepage": "https://cognitum.one/store/cogs/pattern-sequence",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-temporal-logic",
+      "description": "Cognitum cog `temporal-logic` — 🤖 Enforces safety rules on live event streams Adds slash command `/temporal-logic` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "ai",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "ai"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/temporal-logic"
+      },
+      "homepage": "https://cognitum.one/store/cogs/temporal-logic",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-goap-autonomy",
+      "description": "Cognitum cog `goap-autonomy` — 🤖 Plans and executes goals on its own Adds slash command `/goap-autonomy` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "ai",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "ai"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/goap-autonomy"
+      },
+      "homepage": "https://cognitum.one/store/cogs/goap-autonomy",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-federated-learning",
+      "description": "Cognitum cog `federated-learning` — 🤖 Train AI across seeds without sharing raw data Adds slash command `/federated-learning` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "ai",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "ai"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/federated-learning"
+      },
+      "homepage": "https://cognitum.one/store/cogs/federated-learning",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-rag-local",
+      "description": "Cognitum cog `rag-local` — 🤖 Search your documents using AI — runs on the seed Adds slash command `/rag-local` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "ai",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "ai"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/rag-local"
+      },
+      "homepage": "https://cognitum.one/store/cogs/rag-local",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-time-series-forecast",
+      "description": "Cognitum cog `time-series-forecast` — 🤖 Predict sensor trends using historical patterns Adds slash command `/time-series-forecast` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "ai",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "ai"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/time-series-forecast"
+      },
+      "homepage": "https://cognitum.one/store/cogs/time-series-forecast",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-gesture",
+      "description": "Cognitum cog `gesture` — 🛠️ Core gesture recognition building block for cogs Adds slash command `/gesture` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "developer",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "developer"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/gesture"
+      },
+      "homepage": "https://cognitum.one/store/cogs/gesture",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-coherence",
+      "description": "Cognitum cog `coherence` — 🛠️ Monitors signal quality across multiple channels Adds slash command `/coherence` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "developer",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "developer"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/coherence"
+      },
+      "homepage": "https://cognitum.one/store/cogs/coherence",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-adversarial",
+      "description": "Cognitum cog `adversarial` — 🛠️ Detects tampered or spoofed sensor signals Adds slash command `/adversarial` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "developer",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "developer"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/adversarial"
+      },
+      "homepage": "https://cognitum.one/store/cogs/adversarial",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-quantum-coherence",
+      "description": "Cognitum cog `quantum-coherence` — 🛠️ Quantum-inspired model for advanced signal states Adds slash command `/quantum-coherence` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "developer",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "developer"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/quantum-coherence"
+      },
+      "homepage": "https://cognitum.one/store/cogs/quantum-coherence",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-interference-search",
+      "description": "Cognitum cog `interference-search` — 🛠️ Searches many possibilities at once for fast answers Adds slash command `/interference-search` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "developer",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "developer"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/interference-search"
+      },
+      "homepage": "https://cognitum.one/store/cogs/interference-search",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-psycho-symbolic",
+      "description": "Cognitum cog `psycho-symbolic` — 🛠️ Reasons over knowledge graphs with multiple styles Adds slash command `/psycho-symbolic` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "developer",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "developer"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/psycho-symbolic"
+      },
+      "homepage": "https://cognitum.one/store/cogs/psycho-symbolic",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-self-healing-mesh",
+      "description": "Cognitum cog `self-healing-mesh` — 🛠️ Keeps sensor mesh running even when nodes drop out Adds slash command `/self-healing-mesh` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "developer",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "developer"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/self-healing-mesh"
+      },
+      "homepage": "https://cognitum.one/store/cogs/self-healing-mesh",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-neural-trader",
+      "description": "Cognitum cog `neural-trader` — 🤖 Spot market patterns and trends from live data Adds slash command `/neural-trader` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "ai",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "ai"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/neural-trader"
+      },
+      "homepage": "https://cognitum.one/store/cogs/neural-trader",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-ruview-densepose",
+      "description": "Cognitum cog `ruview-densepose` — 🔬 Full body pose tracking from WiFi — no cameras needed Adds slash command `/ruview-densepose` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "research",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "research"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/ruview-densepose"
+      },
+      "homepage": "https://cognitum.one/store/cogs/ruview-densepose",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-health-monitor",
+      "description": "Cognitum cog `health-monitor` — 🩺 Contactless heart rate, breathing, sleep, and fall alerts Adds slash command `/health-monitor` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "health",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "health"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/health-monitor"
+      },
+      "homepage": "https://cognitum.one/store/cogs/health-monitor",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-air-quality-index",
+      "description": "Cognitum cog `air-quality-index` — 🩺 Track indoor air quality with CO2 and particle sensors Adds slash command `/air-quality-index` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "health",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "health"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/air-quality-index"
+      },
+      "homepage": "https://cognitum.one/store/cogs/air-quality-index",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-energy-harvester",
+      "description": "Cognitum cog `energy-harvester` — 🔬 Optimize solar and battery for off-grid seed deployment Adds slash command `/energy-harvester` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "research",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "research"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/energy-harvester"
+      },
+      "homepage": "https://cognitum.one/store/cogs/energy-harvester",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-swarm-mesh-manager",
+      "description": "Cognitum cog `swarm-mesh-manager` — 🐝 Find, connect, and monitor all seeds on your network Adds slash command `/swarm-mesh-manager` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "swarm",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "swarm"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/swarm-mesh-manager"
+      },
+      "homepage": "https://cognitum.one/store/cogs/swarm-mesh-manager",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-swarm-delta-sync",
+      "description": "Cognitum cog `swarm-delta-sync` — 🐝 Auto-sync data between seeds — only sends changes Adds slash command `/swarm-delta-sync` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "swarm",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "swarm"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/swarm-delta-sync"
+      },
+      "homepage": "https://cognitum.one/store/cogs/swarm-delta-sync",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-swarm-distributed-store",
+      "description": "Cognitum cog `swarm-distributed-store` — 🐝 Spread data across seeds and search them all at once Adds slash command `/swarm-distributed-store` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "swarm",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "swarm"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/swarm-distributed-store"
+      },
+      "homepage": "https://cognitum.one/store/cogs/swarm-distributed-store",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-swarm-cluster-monitor",
+      "description": "Cognitum cog `swarm-cluster-monitor` — 🐝 Live dashboard of every seed's health and status Adds slash command `/swarm-cluster-monitor` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "swarm",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "swarm"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/swarm-cluster-monitor"
+      },
+      "homepage": "https://cognitum.one/store/cogs/swarm-cluster-monitor",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-swarm-deploy",
+      "description": "Cognitum cog `swarm-deploy` — 🐝 Install or remove cogs on all seeds at once Adds slash command `/swarm-deploy` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "swarm",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "swarm"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/swarm-deploy"
+      },
+      "homepage": "https://cognitum.one/store/cogs/swarm-deploy",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-swarm-witness-federation",
+      "description": "Cognitum cog `swarm-witness-federation` — 🐝 Share tamper-proof audit trails across seeds Adds slash command `/swarm-witness-federation` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "swarm",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "swarm"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/swarm-witness-federation"
+      },
+      "homepage": "https://cognitum.one/store/cogs/swarm-witness-federation",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-swarm-load-balancer",
+      "description": "Cognitum cog `swarm-load-balancer` — 🐝 Spread queries across seeds so no single one overloads Adds slash command `/swarm-load-balancer` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "swarm",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "swarm"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/swarm-load-balancer"
+      },
+      "homepage": "https://cognitum.one/store/cogs/swarm-load-balancer",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-swarm-backup-restore",
+      "description": "Cognitum cog `swarm-backup-restore` — 🐝 Auto-backup data to other seeds — one-click restore Adds slash command `/swarm-backup-restore` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "swarm",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "swarm"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/swarm-backup-restore"
+      },
+      "homepage": "https://cognitum.one/store/cogs/swarm-backup-restore",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-swarm-consensus",
+      "description": "Cognitum cog `swarm-consensus` — 🐝 Seeds vote before making critical changes together Adds slash command `/swarm-consensus` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "swarm",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "swarm"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/swarm-consensus"
+      },
+      "homepage": "https://cognitum.one/store/cogs/swarm-consensus",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-swarm-edge-orchestrator",
+      "description": "Cognitum cog `swarm-edge-orchestrator` — 🐝 Manage all ESP32 sensor nodes from one place Adds slash command `/swarm-edge-orchestrator` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "swarm",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "swarm"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/swarm-edge-orchestrator"
+      },
+      "homepage": "https://cognitum.one/store/cogs/swarm-edge-orchestrator",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-swarm-mqtt-bridge",
+      "description": "Cognitum cog `swarm-mqtt-bridge` — 🐝 Share events between seeds over MQTT messaging Adds slash command `/swarm-mqtt-bridge` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.2.0",
+      "category": "swarm",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "swarm"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/swarm-mqtt-bridge"
+      },
+      "homepage": "https://cognitum.one/store/cogs/swarm-mqtt-bridge",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-fall-detect",
+      "description": "Cognitum cog `fall-detect` — Two-stage impact + stillness fall detector over ambient feature stream (ESP32 motion / mic). Optional ruview-mode for CSI-based pose reinforcement. Adds slash command `/fall-detect` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.0.0",
+      "category": "health",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "health"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/fall-detect"
+      },
+      "homepage": "https://cognitum.one/store/cogs/fall-detect",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-cough-detect",
+      "description": "Cognitum cog `cough-detect` — Acoustic transient + spectral cough detector with 30s cluster aggregation. Early-warning signal for respiratory illness. Adds slash command `/cough-detect` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.0.0",
+      "category": "health",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "health"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/cough-detect"
+      },
+      "homepage": "https://cognitum.one/store/cogs/cough-detect",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-baby-cry",
+      "description": "Cognitum cog `baby-cry` — Sustained mid-band energy detector for nursery / infant monitoring. Audio-only, no camera. Adds slash command `/baby-cry` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.0.0",
+      "category": "health",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "health"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/baby-cry"
+      },
+      "homepage": "https://cognitum.one/store/cogs/baby-cry",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-snore-monitor",
+      "description": "Cognitum cog `snore-monitor` — Periodic low-band energy tracker for sleep-quality / apnea-risk trending. Companion to sleep-apnea cog. Adds slash command `/snore-monitor` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.0.0",
+      "category": "health",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "health"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/snore-monitor"
+      },
+      "homepage": "https://cognitum.one/store/cogs/snore-monitor",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-glass-break",
+      "description": "Cognitum cog `glass-break` — Two-phase bang + shatter acoustic detector. Distinguishes glass break from ordinary impulse noise. Adds slash command `/glass-break` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.0.0",
+      "category": "security",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "security"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/glass-break"
+      },
+      "homepage": "https://cognitum.one/store/cogs/glass-break",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-gunshot-detect",
+      "description": "Cognitum cog `gunshot-detect` — Saturating peak + exponential decay acoustic detector with optional ruview CSI motion-drop reinforcement. Adds slash command `/gunshot-detect` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.0.0",
+      "category": "security",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "security"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/gunshot-detect"
+      },
+      "homepage": "https://cognitum.one/store/cogs/gunshot-detect",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-package-detect",
+      "description": "Cognitum cog `package-detect` — Sustained CSI-shift detector for porch / loading bay package arrivals and departures. Requires ESP32 CSI ruview input. Adds slash command `/package-detect` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.0.0",
+      "category": "retail",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "retail",
+        "ruview"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/package-detect"
+      },
+      "homepage": "https://cognitum.one/store/cogs/package-detect",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-ppe-compliance",
+      "description": "Cognitum cog `ppe-compliance` — Cog-composition layer: alerts when ruview-densepose detects presence in a restricted zone without an accompanying PPE-camera-cog confirmation vector. Adds slash command `/ppe-compliance` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.0.0",
+      "category": "industrial",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "industrial",
+        "ruview"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/ppe-compliance"
+      },
+      "homepage": "https://cognitum.one/store/cogs/ppe-compliance",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-slip-fall-zone",
+      "description": "Cognitum cog `slip-fall-zone` — Pre-fall risk detector. Fires when motion-variance drop, splash audio, and optional cautious-gait CSI all signal elevated slip risk. Adds slash command `/slip-fall-zone` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.0.0",
+      "category": "industrial",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "industrial"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/slip-fall-zone"
+      },
+      "homepage": "https://cognitum.one/store/cogs/slip-fall-zone",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-water-leak",
+      "description": "Cognitum cog `water-leak` — Persistent low-amplitude hiss + periodic drip acoustic detector with multi-minute persistence gate. Two-stage likely → confirmed. Adds slash command `/water-leak` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.0.0",
+      "category": "building",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "building"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/water-leak"
+      },
+      "homepage": "https://cognitum.one/store/cogs/water-leak",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-smoke-fire",
+      "description": "Cognitum cog `smoke-fire` — Multi-signal smoke and fire detector. Fuses acoustic crackle, thermal drift proxy, and optional ruview CSI plume signature. Not a UL-listed replacement for code-required smoke alarms. Adds slash command `/smoke-fire` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.0.0",
+      "category": "building",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "building"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/smoke-fire"
+      },
+      "homepage": "https://cognitum.one/store/cogs/smoke-fire",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-frost-warning",
+      "description": "Cognitum cog `frost-warning` — Predicts frost 6 hours ahead via temperature trend + dewpoint-depression gate. Field/orchard agriculture. Adds slash command `/frost-warning` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.0.0",
+      "category": "building",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "building"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/frost-warning"
+      },
+      "homepage": "https://cognitum.one/store/cogs/frost-warning",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-beehive-monitor",
+      "description": "Cognitum cog `beehive-monitor` — Acoustic hive state classifier. Detects healthy / chaotic / queenless / swarming / robbing via hum-band energy + chaos + piping autocorr. Adds slash command `/beehive-monitor` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.0.0",
+      "category": "building",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "building"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/beehive-monitor"
+      },
+      "homepage": "https://cognitum.one/store/cogs/beehive-monitor",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-predictive-maintenance",
+      "description": "Cognitum cog `predictive-maintenance` — Vibration harmonic analyzer for rotating equipment. Tracks F1 / 2×F1 / high-order / sideband energy to score degradation severity. Adds slash command `/predictive-maintenance` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.0.0",
+      "category": "building",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "building"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/predictive-maintenance"
+      },
+      "homepage": "https://cognitum.one/store/cogs/predictive-maintenance",
+      "license": "Proprietary"
+    },
+    {
+      "name": "cog-parking-occupancy",
+      "description": "Cognitum cog `parking-occupancy` — Per-zone parking occupancy via ESP32 CSI subcarrier-amplitude shift. Tracks utilization and churn-per-hour. Requires ruview. Adds slash command `/parking-occupancy` to install, start, and run the cog on a paired seed (binary auto-fetched from the cog registry on first start).",
+      "version": "1.0.0",
+      "category": "retail",
+      "tags": [
+        "cog",
+        "cognitum",
+        "seed",
+        "retail",
+        "ruview"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "cognitum-one/cognitum-claude-plugin",
+        "path": "plugins/parking-occupancy"
+      },
+      "homepage": "https://cognitum.one/store/cogs/parking-occupancy",
+      "license": "Proprietary"
+    }
+  ]
+}

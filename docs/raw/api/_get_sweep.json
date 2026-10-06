@@ -1,0 +1,337 @@
+[
+ [
+  "/api/v1/status",
+  "200 537 application/json",
+  0.03
+ ],
+ [
+  "/api/v1/identity",
+  "200 237 application/json",
+  0.02
+ ],
+ [
+  "/api/v1/pair/status",
+  "200 86 application/json",
+  0.02
+ ],
+ [
+  "/api/v1/store/status",
+  "200 434 application/json",
+  0.02
+ ],
+ [
+  "/api/v1/store/sync",
+  "200 110235 application/json",
+  0.05
+ ],
+ [
+  "/api/v1/store/deleted",
+  "200 41 application/json",
+  0.02
+ ],
+ [
+  "/api/v1/store/graph/stats",
+  "200 174 application/json",
+  0.02
+ ],
+ [
+  "/api/v1/witness/chain",
+  "200 106 application/json",
+  0.02
+ ],
+ [
+  "/api/v1/custody/epoch",
+  "200 96 application/json",
+  0.02
+ ],
+ [
+  "/api/v1/custody/attestation",
+  "200 590 application/json",
+  0.02
+ ],
+ [
+  "/api/v1/optimize/status",
+  "200 170 application/json",
+  0.02
+ ],
+ [
+  "/api/v1/optimize/metrics",
+  "200 169 application/json",
+  0.02
+ ],
+ [
+  "/api/v1/boundary",
+  "200 1292 application/json",
+  0.02
+ ],
+ [
+  "/api/v1/sensor/list",
+  "200 451 application/json",
+  0.02
+ ],
+ [
+  "/api/v1/sensor/stream",
+  "200 1043 application/json",
+  0.02
+ ],
+ [
+  "/api/v1/sensor/store/status",
+  "200 219 application/json",
+  0.02
+ ],
+ [
+  "/api/v1/sensor/embedding/latest",
+  "200 930 application/json",
+  0.04
+ ],
+ [
+  "/api/v1/sensor/embedding/config",
+  "200 352 application/json",
+  0.03
+ ],
+ [
+  "/api/v1/sensor/drift/status",
+  "200 137 application/json",
+  0.02
+ ],
+ [
+  "/api/v1/sensor/drift/history",
+  "200 13294 application/json",
+  0.03
+ ],
+ [
+  "/api/v1/sensor/actuators",
+  "200 345 application/json",
+  0.04
+ ],
+ [
+  "/api/v1/sensor/reflex/rules",
+  "200 646 application/json",
+  0.02
+ ],
+ [
+  "/api/v1/sensor/coprocessor/status",
+  "200 101 application/json",
+  0.02
+ ],
+ [
+  "/api/v1/sensor/gpio/pins",
+  "200 418 application/json",
+  0.03
+ ],
+ [
+  "/api/v1/coherence/profile",
+  "200 282 application/json",
+  0.02
+ ],
+ [
+  "/api/v1/coherence/profile/history",
+  "200 2032 application/json",
+  0.02
+ ],
+ [
+  "/api/v1/coherence/phases",
+  "200 84 application/json",
+  0.02
+ ],
+ [
+  "/api/v1/coherence/orphans",
+  "200 34426 application/json",
+  0.04
+ ],
+ [
+  "/api/v1/thermal/state",
+  "200 192 application/json",
+  0.02
+ ],
+ [
+  "/api/v1/thermal/governor",
+  "200 216 application/json",
+  0.02
+ ],
+ [
+  "/api/v1/thermal/telemetry",
+  "200 16762 application/json",
+  0.03
+ ],
+ [
+  "/api/v1/thermal/silicon-profile",
+  "200 105 application/json",
+  0.02
+ ],
+ [
+  "/api/v1/thermal/accuracy",
+  "200 80 application/json",
+  0.02
+ ],
+ [
+  "/api/v1/thermal/dvfs-profile",
+  "200 159 application/json",
+  0.02
+ ],
+ [
+  "/api/v1/thermal/turbo",
+  "200 141 application/json",
+  0.02
+ ],
+ [
+  "/api/v1/thermal/coherence",
+  "200 154 application/json",
+  0.02
+ ],
+ [
+  "/api/v1/thermal/config",
+  "200 328 application/json",
+  0.02
+ ],
+ [
+  "/api/v1/thermal/stats",
+  "200 476 application/json",
+  0.02
+ ],
+ [
+  "/api/v1/upgrade/status",
+  "200 123 application/json",
+  0.04
+ ],
+ [
+  "/api/v1/upgrade/check",
+  "200 742 application/json",
+  0.18
+ ],
+ [
+  "/api/v1/ota/config",
+  "200 190 application/json",
+  0.04
+ ],
+ [
+  "/api/v1/ota/log",
+  "200 14 application/json",
+  0.03
+ ],
+ [
+  "/api/v1/delta/stream",
+  "200 364 application/json",
+  0.03
+ ],
+ [
+  "/api/v1/delta/history",
+  "200 149 application/json",
+  0.03
+ ],
+ [
+  "/api/v1/delivery/image",
+  "200 128 application/json",
+  0.03
+ ],
+ [
+  "/api/v1/profiles",
+  "200 44 application/json",
+  0.02
+ ],
+ [
+  "/api/v1/demo/coherence",
+  "200 164 application/json",
+  0.02
+ ],
+ [
+  "/api/v1/cognitive/status",
+  "200 172 application/json",
+  0.02
+ ],
+ [
+  "/api/v1/cognitive/snapshot",
+  "200 159 application/json",
+  0.02
+ ],
+ [
+  "/api/v1/cognitive/witness",
+  "200 552 application/json",
+  0.03
+ ],
+ [
+  "/api/v1/cognitive/witness/chain",
+  "200 14127 application/json",
+  0.03
+ ],
+ [
+  "/api/v1/cognitive/config",
+  "200 98 application/json",
+  0.03
+ ],
+ [
+  "/api/v1/store/import/formats",
+  "200 194 application/json",
+  0.02
+ ],
+ [
+  "/api/v1/security/status",
+  "200 816 application/json",
+  0.03
+ ],
+ [
+  "/api/v1/security/build-key",
+  "200 20 application/json",
+  0.03
+ ],
+ [
+  "/api/v1/firmware/status",
+  "200 458 application/json",
+  0.02
+ ],
+ [
+  "/api/v1/boot/measurements",
+  "200 747 application/json",
+  0.03
+ ],
+ [
+  "/api/v1/store/sync?since_epoch=3640",
+  "200 278 application/json",
+  0.02
+ ],
+ [
+  "/api/v1/swarm/status",
+  "200 145 application/json",
+  0.02
+ ],
+ [
+  "/api/v1/swarm/peers",
+  "200 47 application/json",
+  0.02
+ ],
+ [
+  "/api/v1/wifi/status",
+  "200 113 application/json",
+  0.27
+ ],
+ [
+  "/api/v1/wifi/scan",
+  "200 712 application/json",
+  2.25
+ ],
+ [
+  "/api/v1/mesh/status",
+  "200 318 application/json",
+  0.02
+ ],
+ [
+  "/api/v1/mesh/peers",
+  "200 22 application/json",
+  0.02
+ ],
+ [
+  "/api/v1/mesh/security",
+  "200 678 application/json",
+  0.02
+ ],
+ [
+  "/api/v1/apps",
+  "200 26 application/json",
+  0.02
+ ],
+ [
+  "/api/v1/apps/available",
+  "200 36 application/json",
+  0.08
+ ]
+]

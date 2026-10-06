@@ -1,0 +1,51 @@
+Cognitum Seed — Ready
+=====================
+
+Identity
+  Device ID:      7935e77c-d7dc-4a68-8dad-60cc8eae4682
+  Hostname:       cognitum-cfe3.local
+  CPU Serial:     000000000215cfe3
+  Public Key:     -----BEGIN PUBLIC KEY-----
+  TLS Fingerprint: E4:DD:E4:CC:2E:FA:65:DF:13:5A:BC:34:55:A5:91:AC:D7:AF:8A:23:7F:45:73:37:9F:00:7E:47:A9:3C:12:AA
+
+Network
+  USB Ethernet:   https://169.254.42.1:8443
+  HTTP (USB):     http://169.254.42.1/guide
+  WiFi IP:        none
+  mDNS:           cognitum-cfe3.local
+
+Hardware
+  CPU:            ARMv7 Processor rev 4 (v7l)
+  Architecture:   armv7l
+  Memory:         474 MB
+  Storage:        4.2G (32%) of 14G
+  Kernel:         6.12.47+rpt-rpi-v7
+
+Software
+  Agent:          unknown
+  MCP Tools:      114 (21 groups, 3 scopes)
+  API Endpoints:  98+
+  Provisioned:    2026-05-14 15:12:53 UTC
+
+Quick Start
+  1. Open guide:  http://169.254.42.1/guide
+  2. API status:  curl -sk https://169.254.42.1:8443/api/v1/status
+  3. SSH access:  ssh genesis@169.254.42.1
+  4. MCP connect: See guide.html for Claude Desktop integration
+
+MCP (Model Context Protocol)
+  Endpoint:       https://169.254.42.1:8443/mcp
+  Protocol:       JSON-RPC 2.0 (MCP 2025-03-26)
+  Transport:      HTTP POST (batch JSON-RPC arrays)
+  Scopes:         minimal (18), default (24), full (114 tools)
+  Documentation:  https://cognitum.one/docs/mcp
+
+Security
+  - TLS enabled on port 8443 (self-signed, pin via fingerprint above)
+  - HTTP on port 80 (USB interface only, no WiFi exposure)
+  - Bearer token auth required over WiFi (ADR-048)
+  - USB interface is implicitly trusted (ADR-057)
+
+---
+Cognitum Seed by rUv and Roger
+https://cognitum.one

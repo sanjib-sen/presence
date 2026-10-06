@@ -1,0 +1,1 @@
+{"jsonrpc": "2.0", "result": {"contents": [{"mimeType": "application/json", "text": "{\"deletedVectors\":0,\"dimension\":8,\"epoch\":3651,\"fileSizeBytes\":350572,\"totalVectors\":1753}", "uri": "rvf://7935e77c-d7dc-4a68-8dad-60cc8eae4682/store"}]}, "id": 6}

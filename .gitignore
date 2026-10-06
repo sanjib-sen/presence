@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+
+# macOS and editors
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Third-party repositories cloned for reference (222 MB, each has its own git history).
+# Their URLs and exact commits are listed in docs/raw/github/SOURCES.md.
+docs/raw/github/RuView/
+docs/raw/github/sdks/
+docs/raw/github/support/
+docs/raw/github/cogs/
+docs/raw/github/cognitum-claude-plugin/
+docs/raw/github/.github/
+
+# Captures (*.bin), logs (*.csv, *.jsonl, *.log), firmware images and backups are kept on purpose.

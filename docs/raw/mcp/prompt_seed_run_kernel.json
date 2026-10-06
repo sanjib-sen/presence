@@ -1,0 +1,1 @@
+{"jsonrpc": "2.0", "result": {"description": "Run an RVF optimization kernel", "messages": [{"content": {"text": "Run 'optimize' kernel: check status, verify paired+non-empty, invoke kernel.call, monitor task, interpret results.", "type": "text"}, "role": "user"}]}, "id": 7}

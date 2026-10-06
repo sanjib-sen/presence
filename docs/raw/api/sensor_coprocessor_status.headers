@@ -1,0 +1,9 @@
+HTTP/1.1 200 OK
+Content-Type: application/json
+Content-Length: 101
+Connection: keep-alive
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS
+Access-Control-Allow-Headers: Content-Type, Authorization, X-Signature, X-Signed, Mcp-Session-Id, X-MCP-Session
+Access-Control-Expose-Headers: Mcp-Session-Id, X-MCP-Session
+

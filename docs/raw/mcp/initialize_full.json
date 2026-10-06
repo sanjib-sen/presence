@@ -1,0 +1,1 @@
+{"jsonrpc":"2.0","result":{"capabilities":{"completion":{},"experimental":{"cognitum":{"toolScope":"full"}},"logging":{},"prompts":{"listChanged":false},"resources":{"listChanged":false,"subscribe":true},"tasks":{"cancel":true,"get":true,"list":true},"tools":{"listChanged":false}},"protocolVersion":"2025-11-25","serverInfo":{"name":"cognitum-seed","version":"0.22.5"}},"id":1}

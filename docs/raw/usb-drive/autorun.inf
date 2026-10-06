@@ -1,0 +1,4 @@
+[autorun]
+open=launch.bat
+label=Cognitum Seed
+action=Open Cognitum Guide

@@ -1,0 +1,22 @@
+HTTP/2 200 
+date: Tue, 06 Oct 2026 12:57:24 GMT
+content-type: application/json
+last-modified: Sat, 03 Oct 2026 18:50:10 GMT
+vary: Accept-Encoding
+etag: W/"6ac14e62-12c15"
+content-security-policy: default-src 'self'; script-src 'self' 'unsafe-eval' 'wasm-unsafe-eval' 'unsafe-inline' https://apis.google.com https://www.gstatic.com https://www.googletagmanager.com https://js.stripe.com https://www.google.com https://www.recaptcha.net https://snap.licdn.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://data.processwebsitedata.com/cscripts/TwH9QgGn48-c285c738.js https://fe.sitedataprocessing.com/fewv1/ProcessStats.aspx; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://www.googletagmanager.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https: https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.g.doubleclick.net https://px.ads.linkedin.com; connect-src 'self' https://route-traffic-staging.cognitum.one https://*.firebaseio.com https://*.googleapis.com https://us-central1-cognitum-20260110.cloudfunctions.net https://*.firebaseapp.com wss://*.firebaseio.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.g.doubleclick.net https://ad.doubleclick.net https://*.googlesyndication.com https://api.stripe.com https://api.cognitum.one https://px.ads.linkedin.com https://www.googleadservices.com https://www.google.com https://www.recaptcha.net; frame-src 'self' https://*.firebaseapp.com https://accounts.google.com https://js.stripe.com https://www.google.com https://www.recaptcha.net https://www.googletagmanager.com https://ruvnet.github.io; worker-src 'self' blob:;
+x-frame-options: SAMEORIGIN
+x-content-type-options: nosniff
+x-xss-protection: 1; mode=block
+referrer-policy: strict-origin-when-cross-origin
+permissions-policy: geolocation=(), microphone=(), camera=()
+cross-origin-opener-policy: same-origin-allow-popups
+strict-transport-security: max-age=31536000; includeSubDomains
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+server: cloudflare
+cf-cache-status: DYNAMIC
+speculation-rules: "/cdn-cgi/speculation"
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=ShR7Xgb9Wwl0hgsNWk6k1p627fopfPI2JicVj86ELp7S0ZVk58%2BEHKaWhTL%2FfDMU18ArBjx1bsy%2B3SsKL4m2%2BKH3qjtZcuMW7Z9Wn1WrV945DG5Zx%2BV0b15W7B%2BZ8vE%3D"}]}
+cf-ray: a464d4e97bee06fd-ATL
+alt-svc: h3=":443"; ma=86400
+

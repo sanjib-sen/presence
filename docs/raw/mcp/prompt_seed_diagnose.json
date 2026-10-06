@@ -1,0 +1,1 @@
+{"jsonrpc": "2.0", "result": {"description": "Diagnose seed device health", "messages": [{"content": {"text": "Diagnose this Cognitum seed: 1) status+uptime, 2) witness chain (verify=true), 3) store health, 4) thermal state. Report anomalies.", "type": "text"}, "role": "user"}]}, "id": 7}

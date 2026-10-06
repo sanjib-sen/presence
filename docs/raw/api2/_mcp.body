@@ -1,0 +1,1 @@
+{"endpoint":"/mcp","hint":"POST a JSON-RPC 2.0 'initialize' request to this URL. See /framework for the browser UI.","method":"POST","name":"cognitum-seed","protocolVersion":"2025-11-25","transport":"streamable-http","version":"0.22.5"}

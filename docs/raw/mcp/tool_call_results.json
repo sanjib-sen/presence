@@ -1,0 +1,290 @@
+{
+ "seed.device.status": {
+  "authClass": "public",
+  "response": "{\"deletedVectors\":0,\"deviceId\":\"7935e77c-d7dc-4a68-8dad-60cc8eae4682\",\"dimension\":8,\"epoch\":3665,\"fileSizeBytes\":349439,\"paired\":true,\"roles\":[\"custody\",\"optimizer\",\"delivery\"],\"totalVectors\":1754,\"uptimeSecs\":2321,\"witnessChainLength\":1755}"
+ },
+ "seed.device.identity": {
+  "authClass": "paired",
+  "response": "{\"deviceId\":\"7935e77c-d7dc-4a68-8dad-60cc8eae4682\",\"paired\":true,\"publicKey\":\"-----BEGIN PUBLIC KEY-----\\nMCowBQYDK2VwAyEAkuJmIsZOHg9rUdntYTuSeM8K+LAw5DY6hQ2B0mLxAPU=\\n-----END PUBLIC KEY-----\"}"
+ },
+ "seed.device.security": {
+  "authClass": "paired",
+  "response": "{\"epoch\":3665,\"policy\":{\"allowedGroups\":[\"observe\",\"witness\",\"swarm\",\"custody\",\"rvf\",\"device\",\"sensor\",\"coherence\",\"cogs\",\"store\",\"guide\",\"memory\"],\"allowedTools\":[],\"gpioPins\":[],\"maxCpuMs\":5000,\"maxMemBytes\":67108864,\"policyHash\":\"949e14c6077494766663fd75e0c512fbdc7d8841c5deea508e7e514cef587ec5\"},\"witnessHead\":\"253f560ebedc7f8c6a850cc6943779f739d8039fdf5fd36390ce4bf78771096d\"}"
+ },
+ "seed.device.build_key": {
+  "authClass": "paired",
+  "response": "{\"hasBuildKey\":false}"
+ },
+ "seed.device.cluster_health": {
+  "authClass": "paired",
+  "response": "{\"deviceId\":\"7935e77c-d7dc-4a68-8dad-60cc8eae4682\",\"discoveryActive\":false,\"healthy\":true,\"peerCount\":0}"
+ },
+ "seed.witness.chain": {
+  "authClass": "paired",
+  "response": "{\"depth\":1755,\"epoch\":3665,\"headHash\":\"253f560ebedc7f8c6a850cc6943779f739d8039fdf5fd36390ce4bf78771096d\"}"
+ },
+ "seed.custody.epoch": {
+  "authClass": "paired",
+  "response": "{\"epoch\":3665}"
+ },
+ "seed.custody.attestation": {
+  "authClass": "paired",
+  "response": "{\"deviceId\":\"7935e77c-d7dc-4a68-8dad-60cc8eae4682\",\"epoch\":3665,\"policyHash\":\"949e14c6077494766663fd75e0c512fbdc7d8841c5deea508e7e514cef587ec5\",\"uptimeSecs\":2321,\"witnessHead\":\"253f560ebedc7f8c6a850cc6943779f739d8039fdf5fd36390ce4bf78771096d\"}"
+ },
+ "seed.custody.proof_stats": {
+  "authClass": "paired",
+  "response": "{\"epoch\":3665,\"totalVectors\":1754,\"witnessChainLength\":1755}"
+ },
+ "seed.rvf.container.list": {
+  "authClass": "paired",
+  "response": "{\"containers\":[{\"dimension\":8,\"epoch\":3665,\"fileSizeBytes\":349439,\"id\":\"7935e77c-d7dc-4a68-8dad-60cc8eae4682\",\"name\":\"local-rvf-store\",\"totalVectors\":1754}],\"count\":1}"
+ },
+ "seed.rvf.kernel.list": {
+  "authClass": "paired",
+  "response": "{\"count\":1,\"kernels\":[{\"containerId\":\"7935e77c-d7dc-4a68-8dad-60cc8eae4682\",\"description\":\"Triggers compaction and boundary analysis.\",\"id\":\"optimize\",\"name\":\"Vector Optimization\",\"parameters\":{\"properties\":{},\"type\":\"object\"}}]}"
+ },
+ "seed.store.status": {
+  "authClass": "paired",
+  "response": "{\"deletedVectors\":0,\"dimension\":8,\"epoch\":3665,\"fileSizeBytes\":349439,\"totalVectors\":1754,\"witnessChainLength\":1755}"
+ },
+ "seed.store.graph_stats": {
+  "authClass": "paired",
+  "response": "{\"endpoint\":\"GET /api/v1/store/graph/stats\",\"note\":\"Tool 'seed.store.graph_stats' maps to GET /api/v1/store/graph/stats -- HTTP proxy bridge in progress\",\"status\":\"proxy_pending\",\"tool\":\"seed.store.graph_stats\"}"
+ },
+ "seed.store.sync_pull": {
+  "authClass": "paired",
+  "response": "{\"endpoint\":\"GET /api/v1/store/sync\",\"note\":\"Tool 'seed.store.sync_pull' maps to GET /api/v1/store/sync -- HTTP proxy bridge in progress\",\"status\":\"proxy_pending\",\"tool\":\"seed.store.sync_pull\"}"
+ },
+ "seed.sensor.list": {
+  "authClass": "paired",
+  "response": "{\"note\":\"Tool 'seed.sensor.list' -- subsystem 'sensor' available, handler bridge in progress\",\"status\":\"proxy_pending\",\"subsystem\":\"sensor\",\"tool\":\"seed.sensor.list\"}"
+ },
+ "seed.sensor.gpio_pins": {
+  "authClass": "paired",
+  "response": "{\"note\":\"Tool 'seed.sensor.gpio_pins' -- subsystem 'sensor' available, handler bridge in progress\",\"status\":\"proxy_pending\",\"subsystem\":\"sensor\",\"tool\":\"seed.sensor.gpio_pins\"}"
+ },
+ "seed.sensor.stream": {
+  "authClass": "paired",
+  "response": "{\"note\":\"Tool 'seed.sensor.stream' -- subsystem 'sensor' available, handler bridge in progress\",\"status\":\"proxy_pending\",\"subsystem\":\"sensor\",\"tool\":\"seed.sensor.stream\"}"
+ },
+ "seed.sensor.store_status": {
+  "authClass": "paired",
+  "response": "{\"note\":\"Tool 'seed.sensor.store_status' -- subsystem 'sensor' available, handler bridge in progress\",\"status\":\"proxy_pending\",\"subsystem\":\"sensor\",\"tool\":\"seed.sensor.store_status\"}"
+ },
+ "seed.sensor.embedding_latest": {
+  "authClass": "paired",
+  "response": "{\"note\":\"Tool 'seed.sensor.embedding_latest' -- subsystem 'sensor' available, handler bridge in progress\",\"status\":\"proxy_pending\",\"subsystem\":\"sensor\",\"tool\":\"seed.sensor.embedding_latest\"}"
+ },
+ "seed.sensor.embedding_config_get": {
+  "authClass": "paired",
+  "response": "{\"note\":\"Tool 'seed.sensor.embedding_config_get' -- subsystem 'sensor' available, handler bridge in progress\",\"status\":\"proxy_pending\",\"subsystem\":\"sensor\",\"tool\":\"seed.sensor.embedding_config_get\"}"
+ },
+ "seed.sensor.drift_status": {
+  "authClass": "paired",
+  "response": "{\"note\":\"Tool 'seed.sensor.drift_status' -- subsystem 'sensor' available, handler bridge in progress\",\"status\":\"proxy_pending\",\"subsystem\":\"sensor\",\"tool\":\"seed.sensor.drift_status\"}"
+ },
+ "seed.sensor.drift_history": {
+  "authClass": "paired",
+  "response": "{\"note\":\"Tool 'seed.sensor.drift_history' -- subsystem 'sensor' available, handler bridge in progress\",\"status\":\"proxy_pending\",\"subsystem\":\"sensor\",\"tool\":\"seed.sensor.drift_history\"}"
+ },
+ "seed.sensor.actuators": {
+  "authClass": "paired",
+  "response": "{\"note\":\"Tool 'seed.sensor.actuators' -- subsystem 'sensor' available, handler bridge in progress\",\"status\":\"proxy_pending\",\"subsystem\":\"sensor\",\"tool\":\"seed.sensor.actuators\"}"
+ },
+ "seed.sensor.reflex_rules_get": {
+  "authClass": "paired",
+  "response": "{\"note\":\"Tool 'seed.sensor.reflex_rules_get' -- subsystem 'sensor' available, handler bridge in progress\",\"status\":\"proxy_pending\",\"subsystem\":\"sensor\",\"tool\":\"seed.sensor.reflex_rules_get\"}"
+ },
+ "seed.sensor.coprocessor_status": {
+  "authClass": "paired",
+  "response": "{\"note\":\"Tool 'seed.sensor.coprocessor_status' -- subsystem 'sensor' available, handler bridge in progress\",\"status\":\"proxy_pending\",\"subsystem\":\"sensor\",\"tool\":\"seed.sensor.coprocessor_status\"}"
+ },
+ "seed.sensor.coprocessor_latest": {
+  "authClass": "paired",
+  "response": "{\"note\":\"Tool 'seed.sensor.coprocessor_latest' -- subsystem 'sensor' available, handler bridge in progress\",\"status\":\"proxy_pending\",\"subsystem\":\"sensor\",\"tool\":\"seed.sensor.coprocessor_latest\"}"
+ },
+ "seed.sensor.config": {
+  "authClass": "paired",
+  "response": "{\"actuators\":{\"pwm\":[{\"channel\":0,\"default_duty\":0.0,\"frequency_hz\":1000,\"name\":\"indicator-brightness\"}],\"relays\":[{\"active_high\":true,\"default_state\":false,\"name\":\"fragility-cutoff\",\"pin\":17},{\"active_high\":true,\"default_state\":false,\"name\":\"alarm\",\"pin\":27}]},\"anti_spoofing\":{\"action\":\"warn\",\"enabled\":true,\"min_entropy_bits\":0.5,\"streak_threshold\":3},\"coprocessor\":{\"baud_rate\":115200,\"device\":\"/dev/ttyACM0\",\"enabled\":false,\"expected_channels\":0},\"enabled\":true,\"features\":{\"basic\":true,\"cross_channel\":false,\"spectral\":false,\"temporal\":true},\"gpio_sensors\":[{\"debounce_ms\":50,\"edge\":\"both\",\"invert\":false,\"name\":\"reed-switch\",\"pin\":5},{\"debounce_ms\":200,\"edge\":\"rising\",\"invert\":false,\"name\":\"pir-motion\",\"pin\":6},{\"debounce_ms\":10,\"edge\":\"both\",\"invert\":false,\"name\":\"vibration\",\"pin\":13}],\"hd_gate_threshold\":128,\"hd_hash_bits\":1024,\"i2c_sensors\":[{\"address\":\"0x48\",\"bus\":1,\"channels\":[{\"ch\":0,\"name\":\"current-sense\",\"offset\":0.0,\"physical_max\":5.0,\"physical_min\":-5.0,\"scale\":0.0001875,\"unit\":\"A\"},{\"ch\":1,\"name\":\"voltage-monitor\",\"offset\":0.0,\"physical_max\":5.0,\"physical_min\":0.0,\"scale\":0.0001875,\"unit\":\"V\"},{\"ch\":2,\"name\":\"light-level\",\"offset\":0.0,\"physical_max\":10000.0,\"physical_min\":0.0,\"scale\":0.0001875,\"unit\":\"lux\"},{\"ch\":3,\"name\":\"soil-moisture\",\"offset\":0.0,\"physical_max\":100.0,\"physical_min\":0.0,\"scale\":0.0001875,\"unit\":\"%\"}],\"driver\":\"ads1115\",\"name\":\"adc-main\",\"sample_rate\":128},{\"address\":\"0x76\",\"bus\":1,\"channels\":[{\"ch\":0,\"name\":\"temperature\",\"offset\":0.0,\"physical_max\":85.0,\"physical_min\":-40.0,\"scale\":0.01,\"unit\":\"C\"},{\"ch\":1,\"name\":\"humidity\",\"offset\":0.0,\"physical_max\":100.0,\"physical_min\":0.0,\"scale\":0.01,\"unit\":\"%RH\"},{\"ch\":2,\"name\":\"pressure\",\"offset\":0.0,\"physical_max\":1100.0,\"physical_min\":300.0,\"scale\":0.01,\"unit\":\"hPa\"}],\"driver\":\"bme280\",\"name\":\"env-sensor\",\"sample_rate\":10}],\"normalization\":{\"ema_alpha\":0.1,\"method\":\"ema_zscore\",\"warmup_samples\":50},\"reflex_hz\":10,\"reflex_rules\":[{\"action_type\":\"relay\",\"actuator_name\":\"alarm\",\"cooldown_ms\":5000,\"duty\":null,\"name\":\"fragility_alarm\",\"threshold\":0.3,\"trigger_type\":\"fragility\"},{\"action_type\":\"relay\",\"actuator_name\":\"fragility-cutoff\",\"cooldown_ms\":10000,\"duty\":null,\"name\":\"drift_cutoff\",\"threshold\":1.0,\"trigger_type\":\"drift\"},{\"action_type\":\"pwm\",\"actuator_name\":\"indicator-brightness\",\"cooldown_ms\":1000,\"duty\":0.800000011920929,\"name\":\"hd_anomaly_indicator\",\"threshold\":200.0,\"trigger_type\":\"hd_distance\"}],\"spi_sensors\":[],\"store_dimension\":8,\"total_channels\":10,\"window_ms\":100,\"window_overlap\":0.5}"
+ },
+ "seed.thermal.state": {
+  "authClass": "paired",
+  "response": "{\"jsonrpc\": \"2.0\", \"error\": {\"code\": -32001, \"message\": \"Tool denied by policy\", \"data\": {\"policyHash\": \"949e14c6077494766663fd75e0c512fbdc7d8841c5deea508e7e514cef587ec5\", \"reason\": \"Tool 'seed.thermal.state' requires a scope that is not granted. Use seed.policy.get to inspect permissions.\", \"tool\": \"seed.thermal.state\"}}, \"id\": 9}"
+ },
+ "seed.thermal.governor": {
+  "authClass": "paired",
+  "response": "{\"jsonrpc\": \"2.0\", \"error\": {\"code\": -32001, \"message\": \"Tool denied by policy\", \"data\": {\"policyHash\": \"949e14c6077494766663fd75e0c512fbdc7d8841c5deea508e7e514cef587ec5\", \"reason\": \"Tool 'seed.thermal.governor' requires a scope that is not granted. Use seed.policy.get to inspect permissions.\", \"tool\": \"seed.thermal.governor\"}}, \"id\": 9}"
+ },
+ "seed.thermal.telemetry": {
+  "authClass": "paired",
+  "response": "{\"jsonrpc\": \"2.0\", \"error\": {\"code\": -32001, \"message\": \"Tool denied by policy\", \"data\": {\"policyHash\": \"949e14c6077494766663fd75e0c512fbdc7d8841c5deea508e7e514cef587ec5\", \"reason\": \"Tool 'seed.thermal.telemetry' requires a scope that is not granted. Use seed.policy.get to inspect permissions.\", \"tool\": \"seed.thermal.telemetry\"}}, \"id\": 9}"
+ },
+ "seed.thermal.silicon_profile": {
+  "authClass": "paired",
+  "response": "{\"jsonrpc\": \"2.0\", \"error\": {\"code\": -32001, \"message\": \"Tool denied by policy\", \"data\": {\"policyHash\": \"949e14c6077494766663fd75e0c512fbdc7d8841c5deea508e7e514cef587ec5\", \"reason\": \"Tool 'seed.thermal.silicon_profile' requires a scope that is not granted. Use seed.policy.get to inspect permissions.\", \"tool\": \"seed.thermal.silicon_profile\"}}, \"id\": 9}"
+ },
+ "seed.thermal.accuracy": {
+  "authClass": "paired",
+  "response": "{\"jsonrpc\": \"2.0\", \"error\": {\"code\": -32001, \"message\": \"Tool denied by policy\", \"data\": {\"policyHash\": \"949e14c6077494766663fd75e0c512fbdc7d8841c5deea508e7e514cef587ec5\", \"reason\": \"Tool 'seed.thermal.accuracy' requires a scope that is not granted. Use seed.policy.get to inspect permissions.\", \"tool\": \"seed.thermal.accuracy\"}}, \"id\": 9}"
+ },
+ "seed.thermal.dvfs_profile": {
+  "authClass": "paired",
+  "response": "{\"jsonrpc\": \"2.0\", \"error\": {\"code\": -32001, \"message\": \"Tool denied by policy\", \"data\": {\"policyHash\": \"949e14c6077494766663fd75e0c512fbdc7d8841c5deea508e7e514cef587ec5\", \"reason\": \"Tool 'seed.thermal.dvfs_profile' requires a scope that is not granted. Use seed.policy.get to inspect permissions.\", \"tool\": \"seed.thermal.dvfs_profile\"}}, \"id\": 9}"
+ },
+ "seed.thermal.turbo": {
+  "authClass": "paired",
+  "response": "{\"jsonrpc\": \"2.0\", \"error\": {\"code\": -32001, \"message\": \"Tool denied by policy\", \"data\": {\"policyHash\": \"949e14c6077494766663fd75e0c512fbdc7d8841c5deea508e7e514cef587ec5\", \"reason\": \"Tool 'seed.thermal.turbo' requires a scope that is not granted. Use seed.policy.get to inspect permissions.\", \"tool\": \"seed.thermal.turbo\"}}, \"id\": 9}"
+ },
+ "seed.thermal.coherence": {
+  "authClass": "paired",
+  "response": "{\"jsonrpc\": \"2.0\", \"error\": {\"code\": -32001, \"message\": \"Tool denied by policy\", \"data\": {\"policyHash\": \"949e14c6077494766663fd75e0c512fbdc7d8841c5deea508e7e514cef587ec5\", \"reason\": \"Tool 'seed.thermal.coherence' requires a scope that is not granted. Use seed.policy.get to inspect permissions.\", \"tool\": \"seed.thermal.coherence\"}}, \"id\": 9}"
+ },
+ "seed.thermal.config_get": {
+  "authClass": "paired",
+  "response": "{\"jsonrpc\": \"2.0\", \"error\": {\"code\": -32001, \"message\": \"Tool denied by policy\", \"data\": {\"policyHash\": \"949e14c6077494766663fd75e0c512fbdc7d8841c5deea508e7e514cef587ec5\", \"reason\": \"Tool 'seed.thermal.config_get' requires a scope that is not granted. Use seed.policy.get to inspect permissions.\", \"tool\": \"seed.thermal.config_get\"}}, \"id\": 9}"
+ },
+ "seed.thermal.stats": {
+  "authClass": "paired",
+  "response": "{\"jsonrpc\": \"2.0\", \"error\": {\"code\": -32001, \"message\": \"Tool denied by policy\", \"data\": {\"policyHash\": \"949e14c6077494766663fd75e0c512fbdc7d8841c5deea508e7e514cef587ec5\", \"reason\": \"Tool 'seed.thermal.stats' requires a scope that is not granted. Use seed.policy.get to inspect permissions.\", \"tool\": \"seed.thermal.stats\"}}, \"id\": 9}"
+ },
+ "seed.coherence.profile": {
+  "authClass": "paired",
+  "response": "{\"note\":\"Tool 'seed.coherence.profile' -- subsystem 'temporal' available, handler bridge in progress\",\"status\":\"proxy_pending\",\"subsystem\":\"temporal\",\"tool\":\"seed.coherence.profile\"}"
+ },
+ "seed.coherence.history": {
+  "authClass": "paired",
+  "response": "{\"note\":\"Tool 'seed.coherence.history' -- subsystem 'temporal' available, handler bridge in progress\",\"status\":\"proxy_pending\",\"subsystem\":\"temporal\",\"tool\":\"seed.coherence.history\"}"
+ },
+ "seed.coherence.phases": {
+  "authClass": "paired",
+  "response": "{\"note\":\"Tool 'seed.coherence.phases' -- subsystem 'temporal' available, handler bridge in progress\",\"status\":\"proxy_pending\",\"subsystem\":\"temporal\",\"tool\":\"seed.coherence.phases\"}"
+ },
+ "seed.coherence.orphans": {
+  "authClass": "paired",
+  "response": "{\"note\":\"Tool 'seed.coherence.orphans' -- subsystem 'temporal' available, handler bridge in progress\",\"status\":\"proxy_pending\",\"subsystem\":\"temporal\",\"tool\":\"seed.coherence.orphans\"}"
+ },
+ "seed.cognitive.status": {
+  "authClass": "paired",
+  "response": "{\"jsonrpc\": \"2.0\", \"error\": {\"code\": -32001, \"message\": \"Tool denied by policy\", \"data\": {\"policyHash\": \"949e14c6077494766663fd75e0c512fbdc7d8841c5deea508e7e514cef587ec5\", \"reason\": \"Tool 'seed.cognitive.status' requires a scope that is not granted. Use seed.policy.get to inspect permissions.\", \"tool\": \"seed.cognitive.status\"}}, \"id\": 9}"
+ },
+ "seed.cognitive.snapshot": {
+  "authClass": "paired",
+  "response": "{\"jsonrpc\": \"2.0\", \"error\": {\"code\": -32001, \"message\": \"Tool denied by policy\", \"data\": {\"policyHash\": \"949e14c6077494766663fd75e0c512fbdc7d8841c5deea508e7e514cef587ec5\", \"reason\": \"Tool 'seed.cognitive.snapshot' requires a scope that is not granted. Use seed.policy.get to inspect permissions.\", \"tool\": \"seed.cognitive.snapshot\"}}, \"id\": 9}"
+ },
+ "seed.cognitive.witness_chain": {
+  "authClass": "paired",
+  "response": "{\"jsonrpc\": \"2.0\", \"error\": {\"code\": -32001, \"message\": \"Tool denied by policy\", \"data\": {\"policyHash\": \"949e14c6077494766663fd75e0c512fbdc7d8841c5deea508e7e514cef587ec5\", \"reason\": \"Tool 'seed.cognitive.witness_chain' requires a scope that is not granted. Use seed.policy.get to inspect permissions.\", \"tool\": \"seed.cognitive.witness_chain\"}}, \"id\": 9}"
+ },
+ "seed.cognitive.config_get": {
+  "authClass": "paired",
+  "response": "{\"jsonrpc\": \"2.0\", \"error\": {\"code\": -32001, \"message\": \"Tool denied by policy\", \"data\": {\"policyHash\": \"949e14c6077494766663fd75e0c512fbdc7d8841c5deea508e7e514cef587ec5\", \"reason\": \"Tool 'seed.cognitive.config_get' requires a scope that is not granted. Use seed.policy.get to inspect permissions.\", \"tool\": \"seed.cognitive.config_get\"}}, \"id\": 9}"
+ },
+ "seed.pair.status": {
+  "authClass": "paired",
+  "response": "{\"jsonrpc\": \"2.0\", \"error\": {\"code\": -32001, \"message\": \"Tool denied by policy\", \"data\": {\"policyHash\": \"949e14c6077494766663fd75e0c512fbdc7d8841c5deea508e7e514cef587ec5\", \"reason\": \"Tool 'seed.pair.status' requires a scope that is not granted. Use seed.policy.get to inspect permissions.\", \"tool\": \"seed.pair.status\"}}, \"id\": 9}"
+ },
+ "seed.pair.clients": {
+  "authClass": "paired",
+  "response": "{\"jsonrpc\": \"2.0\", \"error\": {\"code\": -32001, \"message\": \"Tool denied by policy\", \"data\": {\"policyHash\": \"949e14c6077494766663fd75e0c512fbdc7d8841c5deea508e7e514cef587ec5\", \"reason\": \"Tool 'seed.pair.clients' requires a scope that is not granted. Use seed.policy.get to inspect permissions.\", \"tool\": \"seed.pair.clients\"}}, \"id\": 9}"
+ },
+ "seed.firmware.status": {
+  "authClass": "paired",
+  "response": "{\"jsonrpc\": \"2.0\", \"error\": {\"code\": -32001, \"message\": \"Tool denied by policy\", \"data\": {\"policyHash\": \"949e14c6077494766663fd75e0c512fbdc7d8841c5deea508e7e514cef587ec5\", \"reason\": \"Tool 'seed.firmware.status' requires a scope that is not granted. Use seed.policy.get to inspect permissions.\", \"tool\": \"seed.firmware.status\"}}, \"id\": 9}"
+ },
+ "seed.firmware.upgrade_status": {
+  "authClass": "paired",
+  "response": "{\"jsonrpc\": \"2.0\", \"error\": {\"code\": -32001, \"message\": \"Tool denied by policy\", \"data\": {\"policyHash\": \"949e14c6077494766663fd75e0c512fbdc7d8841c5deea508e7e514cef587ec5\", \"reason\": \"Tool 'seed.firmware.upgrade_status' requires a scope that is not granted. Use seed.policy.get to inspect permissions.\", \"tool\": \"seed.firmware.upgrade_status\"}}, \"id\": 9}"
+ },
+ "seed.firmware.boot_measurements": {
+  "authClass": "paired",
+  "response": "{\"jsonrpc\": \"2.0\", \"error\": {\"code\": -32001, \"message\": \"Tool denied by policy\", \"data\": {\"policyHash\": \"949e14c6077494766663fd75e0c512fbdc7d8841c5deea508e7e514cef587ec5\", \"reason\": \"Tool 'seed.firmware.boot_measurements' requires a scope that is not granted. Use seed.policy.get to inspect permissions.\", \"tool\": \"seed.firmware.boot_measurements\"}}, \"id\": 9}"
+ },
+ "seed.wifi.status": {
+  "authClass": "paired",
+  "response": "{\"jsonrpc\": \"2.0\", \"error\": {\"code\": -32001, \"message\": \"Tool denied by policy\", \"data\": {\"policyHash\": \"949e14c6077494766663fd75e0c512fbdc7d8841c5deea508e7e514cef587ec5\", \"reason\": \"Tool 'seed.wifi.status' requires a scope that is not granted. Use seed.policy.get to inspect permissions.\", \"tool\": \"seed.wifi.status\"}}, \"id\": 9}"
+ },
+ "seed.wifi.scan": {
+  "authClass": "privileged",
+  "response": "{\"jsonrpc\": \"2.0\", \"error\": {\"code\": -32001, \"message\": \"Tool denied by policy\", \"data\": {\"policyHash\": \"949e14c6077494766663fd75e0c512fbdc7d8841c5deea508e7e514cef587ec5\", \"reason\": \"Tool 'seed.wifi.scan' requires a scope that is not granted. Use seed.policy.get to inspect permissions.\", \"tool\": \"seed.wifi.scan\"}}, \"id\": 9}"
+ },
+ "seed.swarm.status": {
+  "authClass": "paired",
+  "response": "{\"deviceId\":\"7935e77c-d7dc-4a68-8dad-60cc8eae4682\",\"discoveryActive\":false,\"epoch\":3665,\"peerCount\":0,\"totalVectors\":1754,\"uptimeSecs\":2322}"
+ },
+ "seed.swarm.peers.list": {
+  "authClass": "paired",
+  "response": "{\"count\":0,\"peers\":[]}"
+ },
+ "seed.swarm.peers.detail": {
+  "authClass": "paired",
+  "response": "{\"count\":0,\"peers\":[]}"
+ },
+ "seed.swarm.sync_stats": {
+  "authClass": "paired",
+  "response": "{\"deviceId\":\"7935e77c-d7dc-4a68-8dad-60cc8eae4682\",\"syncEnabled\":true}"
+ },
+ "seed.optimize.status": {
+  "authClass": "paired",
+  "response": "{\"jsonrpc\": \"2.0\", \"error\": {\"code\": -32001, \"message\": \"Tool denied by policy\", \"data\": {\"policyHash\": \"949e14c6077494766663fd75e0c512fbdc7d8841c5deea508e7e514cef587ec5\", \"reason\": \"Tool 'seed.optimize.status' requires a scope that is not granted. Use seed.policy.get to inspect permissions.\", \"tool\": \"seed.optimize.status\"}}, \"id\": 9}"
+ },
+ "seed.optimize.metrics": {
+  "authClass": "paired",
+  "response": "{\"jsonrpc\": \"2.0\", \"error\": {\"code\": -32001, \"message\": \"Tool denied by policy\", \"data\": {\"policyHash\": \"949e14c6077494766663fd75e0c512fbdc7d8841c5deea508e7e514cef587ec5\", \"reason\": \"Tool 'seed.optimize.metrics' requires a scope that is not granted. Use seed.policy.get to inspect permissions.\", \"tool\": \"seed.optimize.metrics\"}}, \"id\": 9}"
+ },
+ "seed.boundary.get": {
+  "authClass": "paired",
+  "response": "{\"jsonrpc\": \"2.0\", \"error\": {\"code\": -32001, \"message\": \"Tool denied by policy\", \"data\": {\"policyHash\": \"949e14c6077494766663fd75e0c512fbdc7d8841c5deea508e7e514cef587ec5\", \"reason\": \"Tool 'seed.boundary.get' requires a scope that is not granted. Use seed.policy.get to inspect permissions.\", \"tool\": \"seed.boundary.get\"}}, \"id\": 9}"
+ },
+ "seed.delta.stream": {
+  "authClass": "paired",
+  "response": "{\"jsonrpc\": \"2.0\", \"error\": {\"code\": -32001, \"message\": \"Tool denied by policy\", \"data\": {\"policyHash\": \"949e14c6077494766663fd75e0c512fbdc7d8841c5deea508e7e514cef587ec5\", \"reason\": \"Tool 'seed.delta.stream' requires a scope that is not granted. Use seed.policy.get to inspect permissions.\", \"tool\": \"seed.delta.stream\"}}, \"id\": 9}"
+ },
+ "seed.delta.history": {
+  "authClass": "paired",
+  "response": "{\"jsonrpc\": \"2.0\", \"error\": {\"code\": -32001, \"message\": \"Tool denied by policy\", \"data\": {\"policyHash\": \"949e14c6077494766663fd75e0c512fbdc7d8841c5deea508e7e514cef587ec5\", \"reason\": \"Tool 'seed.delta.history' requires a scope that is not granted. Use seed.policy.get to inspect permissions.\", \"tool\": \"seed.delta.history\"}}, \"id\": 9}"
+ },
+ "seed.delta.sync_pull": {
+  "authClass": "paired",
+  "response": "{\"jsonrpc\": \"2.0\", \"error\": {\"code\": -32001, \"message\": \"Tool denied by policy\", \"data\": {\"policyHash\": \"949e14c6077494766663fd75e0c512fbdc7d8841c5deea508e7e514cef587ec5\", \"reason\": \"Tool 'seed.delta.sync_pull' requires a scope that is not granted. Use seed.policy.get to inspect permissions.\", \"tool\": \"seed.delta.sync_pull\"}}, \"id\": 9}"
+ },
+ "seed.delivery.image": {
+  "authClass": "paired",
+  "response": "{\"jsonrpc\": \"2.0\", \"error\": {\"code\": -32001, \"message\": \"Tool denied by policy\", \"data\": {\"policyHash\": \"949e14c6077494766663fd75e0c512fbdc7d8841c5deea508e7e514cef587ec5\", \"reason\": \"Tool 'seed.delivery.image' requires a scope that is not granted. Use seed.policy.get to inspect permissions.\", \"tool\": \"seed.delivery.image\"}}, \"id\": 9}"
+ },
+ "seed.admin.profiles_list": {
+  "authClass": "paired",
+  "response": "{\"jsonrpc\": \"2.0\", \"error\": {\"code\": -32001, \"message\": \"Tool denied by policy\", \"data\": {\"policyHash\": \"949e14c6077494766663fd75e0c512fbdc7d8841c5deea508e7e514cef587ec5\", \"reason\": \"Tool 'seed.admin.profiles_list' requires a scope that is not granted. Use seed.policy.get to inspect permissions.\", \"tool\": \"seed.admin.profiles_list\"}}, \"id\": 9}"
+ },
+ "seed.admin.demo_coherence": {
+  "authClass": "paired",
+  "response": "{\"jsonrpc\": \"2.0\", \"error\": {\"code\": -32001, \"message\": \"Tool denied by policy\", \"data\": {\"policyHash\": \"949e14c6077494766663fd75e0c512fbdc7d8841c5deea508e7e514cef587ec5\", \"reason\": \"Tool 'seed.admin.demo_coherence' requires a scope that is not granted. Use seed.policy.get to inspect permissions.\", \"tool\": \"seed.admin.demo_coherence\"}}, \"id\": 9}"
+ },
+ "seed.cogs.list": {
+  "authClass": "public",
+  "response": "{\"count\":0,\"installed\":[]}"
+ },
+ "seed.cogs.available": {
+  "authClass": "public",
+  "response": "{\"error\":\"could not fetch registry\"}"
+ },
+ "seed.sensor.snapshot": {
+  "authClass": "paired",
+  "response": "{\"healthy\":true,\"sample_count\":6,\"sample_rate_hz\":10,\"samples\":[{\"channel\":\"ch0\",\"normalized\":0.6743800044059753,\"quality\":0,\"quality_label\":\"good\",\"sensor\":\"synthetic\",\"timestamp_us\":2322629298,\"value\":0.6743800044059753},{\"channel\":\"ch1\",\"normalized\":0.062284816056489944,\"quality\":0,\"quality_label\":\"good\",\"sensor\":\"synthetic\",\"timestamp_us\":2322629298,\"value\":0.062284816056489944},{\"channel\":\"ch2\",\"normalized\":0.8479098081588745,\"quality\":0,\"quality_label\":\"good\",\"sensor\":\"synthetic\",\"timestamp_us\":2322629298,\"value\":0.8479098081588745},{\"channel\":\"ch3\",\"normalized\":-0.8269124031066895,\"quality\":0,\"quality_label\":\"good\",\"sensor\":\"synthetic\",\"timestamp_us\":2322629298,\"value\":-0.8269124031066895},{\"channel\":\"ch4\",\"normalized\":-0.5698790550231934,\"quality\":0,\"quality_label\":\"good\",\"sensor\":\"synthetic\",\"timestamp_us\":2322629298,\"value\":-0.5698790550231934},{\"channel\":\"ch5\",\"normalized\":0.4031991362571716,\"quality\":0,\"quality_label\":\"good\",\"sensor\":\"synthetic\",\"timestamp_us\":2322629298,\"value\":0.4031991362571716}],\"total_channels\":10}"
+ },
+ "seed.framework.identity": {
+  "authClass": "public",
+  "response": "{\"device_id\":\"7935e77c-d7dc-4a68-8dad-60cc8eae4682\",\"dimension\":8,\"epoch\":3665,\"firmware_version\":\"0.22.5\",\"public_key\":\"-----BEGIN PUBLIC KEY-----\\nMCowBQYDK2VwAyEAkuJmIsZOHg9rUdntYTuSeM8K+LAw5DY6hQ2B0mLxAPU=\\n-----END PUBLIC KEY-----\"}"
+ },
+ "seed.framework.firmware_status": {
+  "authClass": "public",
+  "response": "{\"active_slot\":\"a\",\"boot_cfg_format\":\"json\",\"boot_cfg_present\":true,\"boot_count\":0,\"dm_verity\":false,\"dm_verity_configured\":false,\"firmware_version\":\"0.22.5\",\"inactive_slot\":\"b\",\"last_good_slot\":\"a\",\"max_boot_attempts\":3,\"rollback_pending\":false,\"slot_a_device\":\"/dev/mmcblk0p2\",\"slot_a_exists\":true,\"slot_a_hash\":\"\",\"slot_a_verity_root\":\"\",\"slot_b_device\":\"/dev/mmcblk0p3\",\"slot_b_exists\":false,\"slot_b_hash\":\"\",\"slot_b_verity_root\":\"\",\"squashfs_ota\":false}"
+ },
+ "seed.framework.mesh_status": {
+  "authClass": "public",
+  "response": "{\"ap_active\":false,\"auto_mesh\":false,\"connected_to_seed\":false,\"device_id\":\"7935e77c-d7dc-4a68-8dad-60cc8eae4682\",\"has_mesh_password\":false,\"peer_count\":0,\"peers\":[]}"
+ },
+ "seed.framework.esp32_flash_url": {
+  "authClass": "public",
+  "response": "{\"latest\":\"https://storage.googleapis.com/cognitum-apps/firmware/esp32/cognitum-esp32s3-latest.bin\",\"sha256_url\":\"https://storage.googleapis.com/cognitum-apps/firmware/esp32/v0.6.3/cognitum-esp32s3-v0.6.3.bin.sha256\",\"url\":\"https://storage.googleapis.com/cognitum-apps/firmware/esp32/v0.6.3/cognitum-esp32s3-v0.6.3.bin\",\"version\":\"0.6.3\"}"
+ }
+}

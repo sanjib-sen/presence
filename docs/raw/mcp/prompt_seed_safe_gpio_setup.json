@@ -1,0 +1,1 @@
+{"jsonrpc": "2.0", "result": {"description": "Safely configure a GPIO pin", "messages": [{"content": {"text": "Configure GPIO pin 6 as 'in' on Pi Zero 2 W. Check allowlist, reserved pins, pullup/pulldown, current limits. Verify with seed.gpio.read.", "type": "text"}, "role": "user"}]}, "id": 7}

@@ -1,0 +1,1 @@
+{"changes_since_boundary":9,"dead_space_ratio":0.0,"deleted_vectors":0,"epoch":3651,"event_types":["ingest","delete","compact","witness","tier-promote","sync","optimize"],"file_size_bytes":349683,"optimizations":0,"total_vectors":1753,"uptime_secs":1955,"witness_chain_length":1758,"witness_head":"38884f31127fecba55d3f7a3fc6460a6211e11204aa7faf18a8ed9f98b9251e9"}

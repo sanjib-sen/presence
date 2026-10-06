@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cognitum Seed</title>
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --font:'Segoe UI',system-ui,-apple-system,sans-serif;
+    --mono:'Cascadia Code','Fira Code',Consolas,monospace;
+    --bg-primary:#0a0e1a;
+    --bg-card:#171d30;
+    --border:#252d45;
+    --text-primary:#e0e4f0;
+    --text-secondary:#8890a8;
+    --accent-cyan:#4ecdc4;
+    --accent-cyan-dim:rgba(78,205,196,0.15);
+    --radius:10px;
+  }
+  body{
+    font-family:var(--font);
+    background:var(--bg-primary);
+    color:var(--text-primary);
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .container{max-width:480px;padding:48px 32px;text-align:center}
+  .brand{
+    display:inline-flex;align-items:center;gap:10px;
+    margin-bottom:32px;
+  }
+  .brand-icon{
+    width:40px;height:40px;background:var(--accent-cyan-dim);
+    border-radius:10px;display:flex;align-items:center;justify-content:center;
+  }
+  .brand-icon svg{width:24px;height:24px;stroke:var(--accent-cyan);fill:none;stroke-width:2}
+  .brand-text{font-size:13px;font-weight:500;letter-spacing:0.5px;color:var(--text-secondary)}
+  .brand-text b{color:var(--accent-cyan);font-weight:600}
+  h1{font-size:28px;font-weight:600;color:#fff;margin-bottom:8px}
+  .subtitle{font-size:14px;color:var(--text-secondary);margin-bottom:40px}
+  .connect-btn{
+    display:inline-block;
+    background:var(--accent-cyan);color:#0a0e1a;
+    font-size:16px;font-weight:600;
+    padding:14px 48px;border-radius:var(--radius);
+    text-decoration:none;transition:all 0.2s;
+    margin-bottom:24px;border:none;cursor:pointer;
+  }
+  .connect-btn:hover{background:#3dbdb5;transform:translateY(-1px)}
+  .connect-btn.detected{box-shadow:0 0 20px rgba(78,205,196,0.3)}
+  .status{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:12px;color:var(--text-secondary);margin-bottom:32px;
+  }
+  .status-dot{
+    width:8px;height:8px;border-radius:50%;
+    background:#505872;transition:background 0.3s;
+  }
+  .status-dot.online{background:#6bcb77;box-shadow:0 0 6px rgba(107,203,119,0.5)}
+  .steps{
+    text-align:left;margin:0 0 32px;padding:20px 24px;
+    background:var(--bg-card);border-radius:var(--radius);
+    border:1px solid var(--border);
+  }
+  .steps h2{
+    font-size:11px;color:var(--text-secondary);
+    text-transform:uppercase;letter-spacing:1.5px;margin-bottom:16px;
+  }
+  .step{display:flex;align-items:flex-start;margin-bottom:12px}
+  .step:last-child{margin-bottom:0}
+  .step-num{
+    flex-shrink:0;width:22px;height:22px;
+    background:var(--accent-cyan-dim);color:var(--accent-cyan);
+    border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-size:11px;font-weight:700;margin-right:12px;margin-top:1px;
+  }
+  .step-text{font-size:13px;line-height:1.5;color:var(--text-primary)}
+  .step-text code{
+    font-family:var(--mono);font-size:12px;
+    background:rgba(78,205,196,0.1);color:var(--accent-cyan);
+    padding:1px 6px;border-radius:4px;
+  }
+  .note{font-size:12px;color:#505872;line-height:1.6;max-width:360px;margin:0 auto}
+  .note a{color:var(--accent-cyan);text-decoration:none}
+  .note a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="brand">
+    <div class="brand-icon">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"/></svg>
+    </div>
+    <span class="brand-text"><b>Cognitum</b> Seed</span>
+  </div>
+
+  <h1>Connect to Your Seed</h1>
+  <p class="subtitle">Portable Neural Intelligence by RuVector</p>
+
+  <div class="status">
+    <span class="status-dot" id="statusDot"></span>
+    <span id="statusText">Searching for Seed...</span>
+  </div>
+
+  <div class="steps">
+    <h2>Connect to Your Seed</h2>
+    <p style="font-size:13px;color:var(--text-secondary);margin-bottom:16px">
+      Click the address that matches your connection. Your browser will warn about
+      the self-signed certificate &mdash; click "Advanced" then "Proceed".
+    </p>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px">
+      <a href="https://169.254.42.1:8443/guide" class="connect-btn" style="margin:0;font-size:14px;padding:12px 24px;text-align:center">
+        USB: 169.254.42.1:8443
+      </a>
+      <a href="https://cognitum.local:8443/guide" class="connect-btn" style="margin:0;font-size:14px;padding:12px 24px;text-align:center;background:#3dbdb5">
+        mDNS: cognitum.local:8443
+      </a>
+    </div>
+    <div style="margin-bottom:12px">
+      <label style="font-size:11px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:1px;display:block;margin-bottom:6px">WiFi / Custom IP</label>
+      <div style="display:flex;gap:8px">
+        <input id="customIp" type="text" placeholder="192.168.1.62" value=""
+          style="flex:1;background:var(--bg-primary);border:1px solid var(--border);border-radius:6px;padding:10px 14px;color:var(--text-primary);font-family:var(--mono);font-size:13px;outline:none">
+        <button onclick="goCustom()" class="connect-btn" style="margin:0;padding:10px 20px;font-size:13px">Go</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="steps" style="margin-top:16px">
+    <h2>Quick Start</h2>
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-text">Plug the Seed in via <strong>USB data port</strong> (not the power-only port)</div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-text">Click a connection above. If using WiFi, enter the Pi's IP address.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-text">Accept the self-signed certificate warning in your browser</div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-text">Use the built-in guide to explore all 88 API endpoints</div>
+    </div>
+  </div>
+
+  <p class="note">
+    <a href="guide.html">Open offline guide</a> (API buttons require connection)<br><br>
+    <a href="https://cognitum.one">cognitum.one</a>
+  </p>
+</div>
+<script>
+  // ── Auto-detect Seed ──────────────────────────────────────────
+  // The build script injects the Pi's current IPs into WIFI_ADDRS.
+  // We probe all known addresses; once any responds, redirect to its /guide.
+  // Works from file:// IF the user has already accepted the self-signed cert.
+  var WIFI_ADDRS = [];
+  var CANDIDATES = [
+    'http://169.254.42.1',          // USB HTTP (no cert, highest priority)
+    'https://169.254.42.1:8443',    // USB HTTPS
+    'https://cognitum.local:8443'   // mDNS HTTPS
+  ];
+  // Prepend WiFi HTTPS addresses
+  WIFI_ADDRS.forEach(function(ip) {
+    CANDIDATES.unshift('https://' + ip + ':8443');
+  });
+  // Also try WiFi on HTTP port 80 (if agent binds there too)
+  WIFI_ADDRS.forEach(function(ip) {
+    CANDIDATES.unshift('http://' + ip);
+  });
+
+  var dot = document.getElementById('statusDot');
+  var txt = document.getElementById('statusText');
+  var found = false;
+  var tried = 0;
+
+  CANDIDATES.forEach(function(url) {
+    var xhr = new XMLHttpRequest();
+    xhr.timeout = 4000;
+    xhr.open('GET', url + '/api/v1/status', true);
+    xhr.onload = function() {
+      tried++;
+      if (xhr.status === 200 && !found) {
+        found = true;
+        dot.className = 'status-dot online';
+        txt.textContent = 'Seed detected at ' + url;
+        // Auto-redirect to the built-in guide
+        window.location.href = url + '/guide';
+      }
+    };
+    xhr.onerror = xhr.ontimeout = function() {
+      tried++;
+      if (tried >= CANDIDATES.length && !found) {
+        dot.className = 'status-dot';
+        txt.textContent = 'Not detected — enter IP below or accept cert first';
+      }
+    };
+    xhr.send();
+  });
+
+  // ── Manual entry fallback ─────────────────────────────────────
+  function goCustom() {
+    var ip = document.getElementById('customIp').value.trim();
+    if (!ip) return;
+    if (ip.indexOf('://') === -1) ip = 'https://' + ip;
+    if (ip.match(/^https?:\/\/[^:\/]+$/)) ip += ':8443';
+    window.location.href = ip + '/guide';
+  }
+  document.getElementById('customIp').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') goCustom();
+  });
+</script>
+</body>
+</html>

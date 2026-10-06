@@ -1,0 +1,166 @@
+captured 8671 packets to esp32/capture2.bin
+
+################ node 1 ################
+
+=== esp32/capture2.bin: 4337 packets over 90.0 s, start 10:10:00 ===
+
+Packet types:
+  raw CSI frame               276 bytes   3580 packets   39.8/s
+  raw CSI frame               148 bytes    287 packets    3.2/s
+  sync                         32 bytes    196 packets    2.2/s
+  feature state                60 bytes     90 packets    1.0/s
+  vitals (1/s summary)         32 bytes     88 packets    1.0/s
+  8-number feature vector      48 bytes     88 packets    1.0/s
+  mesh                         48 bytes      6 packets    0.1/s
+  0xc5110005                  228 bytes      1 packets    0.0/s
+  0xc5110005                  264 bytes      1 packets    0.0/s
+
+Frame widths (subcarriers: frames): 128: 3580, 64: 287. Amplitude analysis uses the 128-subcarrier frames.
+Signal strength of analysed frames: commonest -45 dBm; 2647 of 3580 frames within 4 dB of it are kept, the rest (other transmitters) are dropped.
+Raw CSI: 3867 frames in total (43.0/s); 2647 analysed, 128 subcarriers, 2462 MHz
+  sequence numbers 14141..18077: 70 of 3937 not received by the Mac (2%)
+  gap between frames: median 21 ms, 95th pct 109 ms, max 371 ms
+  RSSI: mean -44.4 dBm, min -49, max -41, std 2.10
+  noise floor: mean -96.0 dBm, min -96, max -96
+  subcarriers carrying signal: 108 of 128; mean amplitude 23.3 (range 7.2..52.1, int8 units)
+
+  Per-5s window (variation = std over time of gain-normalised amplitude, averaged over subcarriers):
+    t(s)   frames  rssi   amp_mean  variation  variation_raw
+       0-5       96   -45.0    18.41    0.1020    0.1782
+       5-10     111   -45.2    19.73    0.3672    0.4286
+      10-15     113   -44.5    20.31    0.3384    0.4137
+      15-20     119   -45.4    18.82    0.1472    0.1932
+      20-25     141   -44.5    20.77    0.2061    0.3459
+      25-30     178   -44.1    23.35    0.2335    0.3511
+      30-35     199   -43.2    25.71    0.2164    0.3084
+      35-40     205   -43.0    26.13    0.2137    0.2957
+      40-45     176   -43.8    24.70    0.2404    0.3383
+      45-50     116   -44.3    23.69    0.2881    0.3575
+      50-55     125   -45.0    22.58    0.3359    0.3953
+      55-60     138   -44.8    23.41    0.3297    0.3811
+      60-65     135   -44.7    24.47    0.3386    0.3732
+      65-70     129   -44.1    25.50    0.3439    0.3747
+      70-75     191   -44.2    24.10    0.2591    0.3451
+      75-80     177   -44.6    23.85    0.2577    0.3475
+      80-85     160   -45.7    22.93    0.1747    0.3025
+      85-90     138   -45.3    24.01    0.1974    0.3180
+  variation across windows: min 0.1020, median 0.2491, max 0.3672, max/min 3.6x
+
+Firmware vitals packets: 88
+  presence score: median 5.59, mean 7.56, min 1.33, max 28.39
+  identical to motion energy in 88 of 88 packets
+  flagged present 7%, motion flag 100%, fall flag 0%, person count values [0, 3, 4]
+  breathing 25.0 bpm (median), heart 75.2 bpm (median)
+
+  Per-5s window: firmware presence score
+       0-5    median   7.53  max  10.60  present   0%
+       5-10   median   5.27  max  16.28  present   0%
+      10-15   median   7.37  max  10.03  present   0%
+      15-20   median  13.03  max  16.58  present   0%
+      20-25   median   7.49  max  10.46  present   0%
+      25-30   median   4.52  max  12.95  present   0%
+      30-35   median   5.02  max   7.75  present   0%
+      35-40   median   3.10  max  14.43  present  20%
+      40-45   median   7.45  max  18.93  present   0%
+      45-50   median   7.58  max  17.33  present   0%
+      50-55   median   4.49  max   9.37  present  20%
+      55-60   median   6.78  max  28.39  present  20%
+      60-65   median   3.93  max  11.74  present   0%
+      65-70   median   4.69  max  17.87  present   0%
+      70-75   median  11.21  max  25.84  present  50%
+      75-80   median   4.67  max  14.03  present   0%
+      80-85   median   4.71  max   7.40  present   0%
+      85-90   median   5.39  max  16.31  present  20%
+
+Firmware feature-state packets: 90 (scores are 0..1)
+  motion_score      median   1.000  min   1.000  max   1.000
+  presence_score    median   5.590  min   1.334  max  28.395
+  respiration_bpm   median  25.055  min  15.900  max  38.700
+  respiration_conf  median   5.590  min   1.334  max  28.395
+  heartbeat_bpm     median  75.157  min  45.027  max  93.241
+  heartbeat_conf    median   0.800  min   0.800  max   0.800
+  anomaly_score     median   0.000  min   0.000  max   0.000
+  env_shift_score   median   0.000  min   0.000  max   0.000
+  node_coherence    median   1.000  min   1.000  max   1.000
+  quality flags 0x0007 x90: presence_valid, respiration_valid, heartbeat_valid
+
+################ node 2 ################
+
+=== esp32/capture2.bin: 4334 packets over 90.0 s, start 10:10:00 ===
+
+Packet types:
+  raw CSI frame               276 bytes   3658 packets   40.6/s
+  raw CSI frame               148 bytes    215 packets    2.4/s
+  sync                         32 bytes    197 packets    2.2/s
+  feature state                60 bytes     90 packets    1.0/s
+  vitals (1/s summary)         32 bytes     87 packets    1.0/s
+  8-number feature vector      48 bytes     87 packets    1.0/s
+
+Frame widths (subcarriers: frames): 128: 3658, 64: 215. Amplitude analysis uses the 128-subcarrier frames.
+Signal strength of analysed frames: commonest -41 dBm; 3649 of 3658 frames within 4 dB of it are kept, the rest (other transmitters) are dropped.
+Raw CSI: 3873 frames in total (43.0/s); 3649 analysed, 128 subcarriers, 2462 MHz
+  sequence numbers 13438..17368: 58 of 3931 not received by the Mac (1%)
+  gap between frames: median 21 ms, 95th pct 62 ms, max 159 ms
+  RSSI: mean -40.7 dBm, min -45, max -37, std 1.20
+  noise floor: mean -95.0 dBm, min -95, max -95
+  subcarriers carrying signal: 108 of 128; mean amplitude 25.1 (range 9.6..45.9, int8 units)
+
+  Per-5s window (variation = std over time of gain-normalised amplitude, averaged over subcarriers):
+    t(s)   frames  rssi   amp_mean  variation  variation_raw
+       0-5      203   -40.1    26.03    0.2241    0.3042
+       5-10     204   -40.4    24.27    0.3293    0.3906
+      10-15     206   -40.1    23.29    0.2859    0.3830
+      15-20     206   -39.9    24.16    0.2249    0.3322
+      20-25     198   -40.2    24.71    0.2246    0.3199
+      25-30     203   -40.9    25.82    0.2414    0.3195
+      30-35     213   -41.0    26.42    0.2321    0.2994
+      35-40     208   -41.0    25.93    0.2325    0.3131
+      40-45     195   -40.9    25.88    0.2387    0.3123
+      45-50     183   -41.1    25.55    0.2830    0.3364
+      50-55     188   -41.5    25.42    0.2404    0.3085
+      55-60     194   -41.5    25.65    0.2406    0.3060
+      60-65     197   -41.4    26.17    0.2163    0.2796
+      65-70     199   -40.8    26.65    0.2811    0.3261
+      70-75     215   -41.4    24.27    0.2247    0.3249
+      75-80     213   -40.9    23.43    0.2408    0.3344
+      80-85     212   -39.9    23.11    0.2291    0.3338
+      85-90     212   -39.9    24.78    0.2314    0.3058
+  variation across windows: min 0.2163, median 0.2356, max 0.3293, max/min 1.5x
+
+Firmware vitals packets: 87
+  presence score: median 5.82, mean 7.24, min 1.71, max 29.62
+  identical to motion energy in 87 of 87 packets
+  flagged present 5%, motion flag 100%, fall flag 0%, person count values [0, 2]
+  breathing 25.9 bpm (median), heart 73.4 bpm (median)
+
+  Per-5s window: firmware presence score
+       0-5    median   3.74  max   8.68  present   0%
+       5-10   median   8.61  max  12.85  present   0%
+      10-15   median   8.56  max  29.62  present  20%
+      15-20   median   6.83  max   7.67  present   0%
+      20-25   median   9.00  max  17.36  present   0%
+      25-30   median   4.80  max   6.75  present   0%
+      30-35   median   3.27  max   7.89  present   0%
+      35-40   median   4.88  max  16.96  present   0%
+      40-45   median   4.96  max  17.86  present   0%
+      45-50   median   5.87  max  26.12  present  25%
+      50-55   median   6.88  max  13.01  present  20%
+      55-60   median   3.55  max  11.35  present   0%
+      60-65   median  10.02  max  16.93  present   0%
+      65-70   median   8.87  max  15.08  present   0%
+      70-75   median   4.38  max  10.80  present   0%
+      75-80   median   4.15  max  18.48  present   0%
+      80-85   median   3.93  max   4.68  present   0%
+      85-90   median   7.16  max   8.64  present  20%
+
+Firmware feature-state packets: 90 (scores are 0..1)
+  motion_score      median   1.000  min   1.000  max   1.000
+  presence_score    median   5.850  min   1.710  max  29.625
+  respiration_bpm   median  26.185  min  14.820  max  37.260
+  respiration_conf  median   5.850  min   1.710  max  29.625
+  heartbeat_bpm     median  73.404  min  45.884  max  93.590
+  heartbeat_conf    median   0.800  min   0.800  max   0.800
+  anomaly_score     median   0.000  min   0.000  max   0.000
+  env_shift_score   median   0.000  min   0.000  max   0.000
+  node_coherence    median   1.000  min   1.000  max   1.000
+  quality flags 0x0007 x90: presence_valid, respiration_valid, heartbeat_valid

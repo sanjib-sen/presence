@@ -1,0 +1,2004 @@
+{
+ "cogs": [
+  {
+   "id": "sleep-apnea",
+   "name": "Sleep Apnea Detector",
+   "desc": "Detects obstructive/central sleep apnea via breathing cessation patterns",
+   "cat": "health",
+   "icon": "😴",
+   "ver": "1.2.0",
+   "size": 24,
+   "diff": "Medium",
+   "featured": false,
+   "full": "Monitors breathing patterns during sleep to detect obstructive and central sleep apnea events. Uses CSI amplitude variance to identify cessation periods.",
+   "events": [
+    "apnea_event",
+    "breathing_cessation",
+    "ahi_score"
+   ],
+   "hw": "ESP32-S3",
+   "input": "CSI breathing",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "cardiac-arrhythmia",
+   "name": "Cardiac Arrhythmia",
+   "desc": "Irregular heartbeat, tachycardia, bradycardia detection via micro-motion",
+   "cat": "health",
+   "icon": "💓",
+   "ver": "1.1.0",
+   "size": 28,
+   "diff": "Hard",
+   "featured": false,
+   "full": "Detects cardiac rhythm anomalies through micro-motion analysis of chest wall movements captured via WiFi CSI.",
+   "events": [
+    "arrhythmia_detected",
+    "tachycardia",
+    "bradycardia",
+    "heart_rate"
+   ],
+   "hw": "ESP32-S3",
+   "input": "CSI micro-motion",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "respiratory-distress",
+   "name": "Respiratory Distress",
+   "desc": "Tachypnea, labored breathing, Cheyne-Stokes pattern recognition",
+   "cat": "health",
+   "icon": "💨",
+   "ver": "1.0.1",
+   "size": 22,
+   "diff": "Hard",
+   "featured": false,
+   "full": "Identifies respiratory distress patterns including tachypnea, labored breathing, and Cheyne-Stokes respiration through CSI breathing analysis.",
+   "events": [
+    "respiratory_distress",
+    "tachypnea",
+    "cheyne_stokes",
+    "breathing_rate"
+   ],
+   "hw": "ESP32-S3",
+   "input": "CSI breathing",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "gait-analysis",
+   "name": "Gait Analysis",
+   "desc": "Parkinsonian gait, post-stroke asymmetry, fall-risk scoring",
+   "cat": "health",
+   "icon": "🚶",
+   "ver": "1.3.0",
+   "size": 32,
+   "diff": "Hard",
+   "featured": false,
+   "full": "Analyzes walking patterns to detect Parkinsonian gait, post-stroke asymmetry, and generates fall-risk scores using temporal gait parameters.",
+   "events": [
+    "gait_score",
+    "fall_risk",
+    "asymmetry_detected",
+    "parkinsonian_gait"
+   ],
+   "hw": "ESP32-S3",
+   "input": "CSI motion, presence",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "seizure-detect",
+   "name": "Seizure Detection",
+   "desc": "Tonic-clonic seizure detection via rhythmic involuntary motion",
+   "cat": "health",
+   "icon": "⚡",
+   "ver": "1.0.0",
+   "size": 20,
+   "diff": "Hard",
+   "featured": false,
+   "full": "Detects tonic-clonic seizures through analysis of rhythmic involuntary motion patterns in CSI data. Triggers immediate alerts.",
+   "events": [
+    "seizure_detected",
+    "seizure_ended",
+    "alert"
+   ],
+   "hw": "ESP32-S3",
+   "input": "CSI motion",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "vital-trend",
+   "name": "Vital Trend",
+   "desc": "Long-term breathing/heart rate trending with NEWS2 scoring",
+   "cat": "health",
+   "icon": "📈",
+   "ver": "1.1.0",
+   "size": 18,
+   "diff": "Medium",
+   "featured": false,
+   "full": "Tracks breathing and heart rate over extended periods, computing NEWS2 early warning scores for clinical deterioration prediction.",
+   "events": [
+    "vital_trend",
+    "news2_score",
+    "trend_alert"
+   ],
+   "hw": "ESP32-S3",
+   "input": "CSI vitals",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "dream-stage",
+   "name": "Dream Stage",
+   "desc": "Sleep stage classification (REM/NREM/deep) from motion patterns",
+   "cat": "health",
+   "icon": "🌙",
+   "ver": "0.9.0",
+   "size": 26,
+   "diff": "Hard",
+   "featured": false,
+   "full": "Classifies sleep stages including REM, NREM, and deep sleep using motion density and breathing rate patterns captured through WiFi CSI.",
+   "events": [
+    "sleep_stage",
+    "rem_detected",
+    "deep_sleep",
+    "sleep_quality"
+   ],
+   "hw": "ESP32-S3",
+   "input": "CSI motion, breathing",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "breathing-sync",
+   "name": "Breathing Sync",
+   "desc": "Multi-person breathing synchronization detection",
+   "cat": "health",
+   "icon": "🤲",
+   "ver": "0.8.0",
+   "size": 20,
+   "diff": "Medium",
+   "featured": false,
+   "full": "Detects breathing synchronization between multiple people in a room, useful for meditation groups, therapy sessions, and research.",
+   "events": [
+    "sync_detected",
+    "sync_ratio",
+    "person_count"
+   ],
+   "hw": "ESP32-S3",
+   "input": "CSI breathing",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "intrusion",
+   "name": "Intrusion Detection",
+   "desc": "Unauthorized human entry detection with zone awareness",
+   "cat": "security",
+   "icon": "🚨",
+   "ver": "2.0.0",
+   "size": 16,
+   "diff": "Easy",
+   "featured": false,
+   "full": "Detects unauthorized human entry into monitored zones using CSI presence detection with configurable sensitivity and zone boundaries.",
+   "events": [
+    "intrusion_detected",
+    "zone_breach",
+    "alert"
+   ],
+   "hw": "ESP32-S3",
+   "input": "CSI presence",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "perimeter-breach",
+   "name": "Perimeter Breach",
+   "desc": "Multi-zone perimeter monitoring with directional detection",
+   "cat": "security",
+   "icon": "🛡",
+   "ver": "1.5.0",
+   "size": 22,
+   "diff": "Medium",
+   "featured": false,
+   "full": "Monitors multiple perimeter zones with directional detection to identify approach direction and breach attempts.",
+   "events": [
+    "perimeter_breach",
+    "approach_detected",
+    "direction",
+    "zone_id"
+   ],
+   "hw": "ESP32-S3",
+   "input": "CSI presence, motion",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "weapon-detect",
+   "name": "Weapon Detection",
+   "desc": "Metallic object detection via CSI amplitude anomalies",
+   "cat": "security",
+   "icon": "🔍",
+   "ver": "0.7.0",
+   "size": 30,
+   "diff": "Hard",
+   "featured": false,
+   "full": "Detects metallic objects through CSI amplitude anomaly analysis. Experimental capability for security screening augmentation.",
+   "events": [
+    "metallic_anomaly",
+    "amplitude_spike",
+    "alert"
+   ],
+   "hw": "ESP32-S3",
+   "input": "CSI amplitude",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "tailgating",
+   "name": "Tailgating",
+   "desc": "Multi-person rapid succession passage detection at entry points",
+   "cat": "security",
+   "icon": "🚪",
+   "ver": "1.2.0",
+   "size": 18,
+   "diff": "Medium",
+   "featured": false,
+   "full": "Detects tailgating at access points by identifying multiple persons passing in rapid succession through a monitored doorway.",
+   "events": [
+    "tailgate_detected",
+    "person_count",
+    "passage_interval"
+   ],
+   "hw": "ESP32-S3",
+   "input": "CSI presence, motion",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "loitering",
+   "name": "Loitering",
+   "desc": "Prolonged stationary presence detection with time thresholds",
+   "cat": "security",
+   "icon": "⏱",
+   "ver": "1.0.0",
+   "size": 14,
+   "diff": "Easy",
+   "featured": false,
+   "full": "Detects prolonged stationary presence in monitored zones, triggering alerts when configurable dwell time thresholds are exceeded.",
+   "events": [
+    "loitering_detected",
+    "dwell_time",
+    "zone_id"
+   ],
+   "hw": "ESP32-S3",
+   "input": "CSI presence",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "panic-motion",
+   "name": "Panic Motion",
+   "desc": "High-energy erratic movement detection for emergency response",
+   "cat": "security",
+   "icon": "🏃",
+   "ver": "1.1.0",
+   "size": 16,
+   "diff": "Medium",
+   "featured": false,
+   "full": "Identifies high-energy erratic movement patterns indicative of panic, fights, or emergency situations requiring immediate response.",
+   "events": [
+    "panic_detected",
+    "energy_level",
+    "motion_pattern",
+    "alert"
+   ],
+   "hw": "ESP32-S3",
+   "input": "CSI motion",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "prompt-shield",
+   "name": "Prompt Shield",
+   "desc": "CSI signal integrity verification vs replay/injection attacks",
+   "cat": "security",
+   "icon": "🛡",
+   "ver": "1.0.0",
+   "size": 20,
+   "diff": "Hard",
+   "featured": false,
+   "full": "Verifies CSI signal integrity to detect replay attacks and injection attempts that could fool other cogs into false readings.",
+   "events": [
+    "integrity_violation",
+    "replay_detected",
+    "injection_attempt"
+   ],
+   "hw": "ESP32-S3",
+   "input": "CSI raw",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "behavioral-profiler",
+   "name": "Behavioral Profiler",
+   "desc": "Behavioral anomaly scoring from routine pattern deviation",
+   "cat": "security",
+   "icon": "🧠",
+   "ver": "0.9.0",
+   "size": 26,
+   "diff": "Hard",
+   "featured": false,
+   "full": "Builds behavioral baselines and scores anomalies based on deviation from learned routine patterns over time.",
+   "events": [
+    "anomaly_score",
+    "routine_deviation",
+    "profile_update"
+   ],
+   "hw": "ESP32-S3",
+   "input": "CSI presence, motion",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "occupancy-zones",
+   "name": "Occupancy Zones",
+   "desc": "Zone-level occupancy mapping for space utilization",
+   "cat": "building",
+   "icon": "🏢",
+   "ver": "2.1.0",
+   "size": 18,
+   "diff": "Easy",
+   "featured": false,
+   "full": "Maps occupancy at zone level for space utilization analytics. Supports multiple zones per seed with configurable boundaries.",
+   "events": [
+    "zone_occupancy",
+    "total_count",
+    "utilization_pct"
+   ],
+   "hw": "ESP32-S3",
+   "input": "CSI presence",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "hvac-presence",
+   "name": "HVAC Presence",
+   "desc": "HVAC control integration with arrival/departure prediction",
+   "cat": "building",
+   "icon": "❄",
+   "ver": "1.4.0",
+   "size": 16,
+   "diff": "Easy",
+   "featured": false,
+   "full": "Integrates with HVAC systems to optimize heating/cooling based on presence detection with arrival and departure prediction.",
+   "events": [
+    "presence_changed",
+    "arrival_predicted",
+    "departure_predicted",
+    "hvac_signal"
+   ],
+   "hw": "ESP32-S3",
+   "input": "CSI presence",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "lighting-zones",
+   "name": "Lighting Zones",
+   "desc": "Presence-triggered zone lighting with dimming profiles",
+   "cat": "building",
+   "icon": "💡",
+   "ver": "1.2.0",
+   "size": 14,
+   "diff": "Easy",
+   "featured": false,
+   "full": "Controls zone lighting based on presence with configurable dimming profiles, timeout periods, and ambient light awareness.",
+   "events": [
+    "light_on",
+    "light_off",
+    "dim_level",
+    "zone_id"
+   ],
+   "hw": "ESP32-S3",
+   "input": "CSI presence",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "elevator-count",
+   "name": "Elevator Count",
+   "desc": "Real-time occupant counting in elevator cabs",
+   "cat": "building",
+   "icon": "🛗",
+   "ver": "1.0.0",
+   "size": 16,
+   "diff": "Medium",
+   "featured": false,
+   "full": "Counts occupants in elevator cabs in real-time for capacity management and compliance with load limits.",
+   "events": [
+    "occupant_count",
+    "capacity_warning",
+    "door_event"
+   ],
+   "hw": "ESP32-S3",
+   "input": "CSI presence",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "meeting-room",
+   "name": "Meeting Room",
+   "desc": "Meeting state tracking with room utilization analytics",
+   "cat": "building",
+   "icon": "📋",
+   "ver": "1.3.0",
+   "size": 18,
+   "diff": "Easy",
+   "featured": false,
+   "full": "Tracks meeting room state (empty, occupied, in-meeting) with utilization analytics and no-show detection.",
+   "events": [
+    "room_state",
+    "utilization",
+    "no_show",
+    "meeting_end"
+   ],
+   "hw": "ESP32-S3",
+   "input": "CSI presence",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "energy-audit",
+   "name": "Energy Audit",
+   "desc": "Occupancy schedule learning for building energy optimization",
+   "cat": "building",
+   "icon": "🔋",
+   "ver": "1.0.0",
+   "size": 22,
+   "diff": "Medium",
+   "featured": false,
+   "full": "Learns occupancy schedules over time to generate energy optimization recommendations and integrate with BMS systems.",
+   "events": [
+    "schedule_learned",
+    "energy_recommendation",
+    "occupancy_pattern"
+   ],
+   "hw": "ESP32-S3",
+   "input": "CSI presence",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "queue-length",
+   "name": "Queue Length",
+   "desc": "Queue estimation + wait time prediction via Little's Law",
+   "cat": "retail",
+   "icon": "👥",
+   "ver": "1.1.0",
+   "size": 18,
+   "diff": "Medium",
+   "featured": false,
+   "full": "Estimates queue length and predicts wait times using Little's Law applied to CSI presence and motion data at service points.",
+   "events": [
+    "queue_length",
+    "wait_time",
+    "service_rate",
+    "alert"
+   ],
+   "hw": "ESP32-S3",
+   "input": "CSI presence, motion",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "dwell-heatmap",
+   "name": "Dwell Heatmap",
+   "desc": "Dwell time per zone for customer engagement analysis",
+   "cat": "retail",
+   "icon": "🗺",
+   "ver": "1.0.0",
+   "size": 20,
+   "diff": "Medium",
+   "featured": false,
+   "full": "Generates dwell time heatmaps per zone to analyze customer engagement patterns and optimize store layouts.",
+   "events": [
+    "dwell_time",
+    "zone_heatmap",
+    "engagement_score"
+   ],
+   "hw": "ESP32-S3",
+   "input": "CSI presence",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "customer-flow",
+   "name": "Customer Flow",
+   "desc": "Bidirectional foot traffic counting with entry/exit tracking",
+   "cat": "retail",
+   "icon": "🚶",
+   "ver": "1.5.0",
+   "size": 16,
+   "diff": "Easy",
+   "featured": false,
+   "full": "Counts foot traffic bidirectionally at entry/exit points with time-series data for peak analysis and conversion tracking.",
+   "events": [
+    "entry_count",
+    "exit_count",
+    "net_occupancy",
+    "peak_detected"
+   ],
+   "hw": "ESP32-S3",
+   "input": "CSI presence, motion",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "table-turnover",
+   "name": "Table Turnover",
+   "desc": "Restaurant table occupancy state tracking and analytics",
+   "cat": "retail",
+   "icon": "🍽",
+   "ver": "1.0.0",
+   "size": 14,
+   "diff": "Easy",
+   "featured": false,
+   "full": "Tracks restaurant table states (empty, seated, eating, waiting for check) with turnover rate analytics.",
+   "events": [
+    "table_state",
+    "turnover_rate",
+    "occupancy_pct",
+    "avg_duration"
+   ],
+   "hw": "ESP32-S3",
+   "input": "CSI presence",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "shelf-engagement",
+   "name": "Shelf Engagement",
+   "desc": "Customer product interaction and browsing detection",
+   "cat": "retail",
+   "icon": "🛒",
+   "ver": "0.8.0",
+   "size": 22,
+   "diff": "Medium",
+   "featured": false,
+   "full": "Detects customer interaction with product shelves including browsing duration, reach events, and engagement scoring.",
+   "events": [
+    "shelf_interaction",
+    "browse_time",
+    "reach_event",
+    "engagement_score"
+   ],
+   "hw": "ESP32-S3",
+   "input": "CSI presence, motion",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "forklift-proximity",
+   "name": "Forklift Proximity",
+   "desc": "Pedestrian-forklift proximity alerts (LIFE SAFETY)",
+   "cat": "industrial",
+   "icon": "⚠",
+   "ver": "2.0.0",
+   "size": 18,
+   "diff": "Medium",
+   "featured": false,
+   "full": "LIFE SAFETY system: Alerts when pedestrians enter proximity zones around forklifts. Configurable warning and danger zones.",
+   "events": [
+    "proximity_warning",
+    "danger_zone",
+    "alert",
+    "distance"
+   ],
+   "hw": "ESP32-S3",
+   "input": "CSI presence, motion",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "confined-space",
+   "name": "Confined Space",
+   "desc": "Worker presence/vital monitoring per OSHA requirements",
+   "cat": "industrial",
+   "icon": "👷",
+   "ver": "1.2.0",
+   "size": 24,
+   "diff": "Hard",
+   "featured": false,
+   "full": "Monitors worker presence and vital signs in confined spaces per OSHA requirements. Tracks entry/exit and breathing patterns.",
+   "events": [
+    "worker_present",
+    "vital_alert",
+    "entry",
+    "exit",
+    "breathing_rate"
+   ],
+   "hw": "ESP32-S3",
+   "input": "CSI presence, breathing",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "clean-room",
+   "name": "Clean Room",
+   "desc": "Personnel count for ISO 14644 cleanroom compliance",
+   "cat": "industrial",
+   "icon": "🧪",
+   "ver": "1.0.0",
+   "size": 14,
+   "diff": "Easy",
+   "featured": false,
+   "full": "Counts personnel in cleanroom environments for ISO 14644 compliance. Alerts when maximum occupancy limits are approached.",
+   "events": [
+    "personnel_count",
+    "limit_warning",
+    "compliance_status"
+   ],
+   "hw": "ESP32-S3",
+   "input": "CSI presence",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "livestock-monitor",
+   "name": "Livestock Monitor",
+   "desc": "Animal presence, breathing patterns, and escape detection",
+   "cat": "industrial",
+   "icon": "🐄",
+   "ver": "0.9.0",
+   "size": 20,
+   "diff": "Medium",
+   "featured": false,
+   "full": "Monitors livestock presence, breathing patterns for health, and detects escape events in agricultural settings.",
+   "events": [
+    "animal_present",
+    "breathing_anomaly",
+    "escape_detected",
+    "count"
+   ],
+   "hw": "ESP32-S3",
+   "input": "CSI presence, breathing",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "structural-vibration",
+   "name": "Structural Vibration",
+   "desc": "Seismic activity, mechanical resonance detection",
+   "cat": "industrial",
+   "icon": "🏗",
+   "ver": "0.7.0",
+   "size": 26,
+   "diff": "Hard",
+   "featured": false,
+   "full": "Detects structural vibrations including seismic activity and mechanical resonance using CSI phase variance analysis.",
+   "events": [
+    "vibration_detected",
+    "resonance_alert",
+    "magnitude",
+    "frequency"
+   ],
+   "hw": "ESP32-S3",
+   "input": "CSI phase",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "emotion-detect",
+   "name": "Emotion Detection",
+   "desc": "Arousal, stress, calm inference from gait + breathing",
+   "cat": "research",
+   "icon": "😊",
+   "ver": "0.6.0",
+   "size": 30,
+   "diff": "Hard",
+   "featured": false,
+   "full": "Infers emotional states (arousal, stress, calm) from combined gait analysis and breathing pattern features. Experimental.",
+   "events": [
+    "emotion_state",
+    "arousal_level",
+    "stress_score",
+    "valence"
+   ],
+   "hw": "ESP32-S3",
+   "input": "CSI motion, breathing",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "gesture-language",
+   "name": "Gesture Language",
+   "desc": "Sign language recognition via Dynamic Time Warping",
+   "cat": "research",
+   "icon": "🤟",
+   "ver": "0.5.0",
+   "size": 28,
+   "diff": "Hard",
+   "featured": false,
+   "full": "Recognizes sign language gestures using DTW template matching against WiFi CSI motion signatures.",
+   "events": [
+    "gesture_recognized",
+    "confidence",
+    "template_id"
+   ],
+   "hw": "ESP32-S3",
+   "input": "CSI motion",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "music-conductor",
+   "name": "Music Conductor",
+   "desc": "Conductor gesture recognition for BPM, dynamics control",
+   "cat": "research",
+   "icon": "🎵",
+   "ver": "0.4.0",
+   "size": 24,
+   "diff": "Hard",
+   "featured": false,
+   "full": "Recognizes conductor gestures to extract BPM, dynamics (forte/piano), and beat patterns for music performance applications.",
+   "events": [
+    "bpm",
+    "dynamics",
+    "beat",
+    "gesture_type"
+   ],
+   "hw": "ESP32-S3",
+   "input": "CSI motion",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "plant-growth",
+   "name": "Plant Growth",
+   "desc": "Plant presence + growth rate + circadian phase tracking",
+   "cat": "research",
+   "icon": "🌱",
+   "ver": "0.5.0",
+   "size": 18,
+   "diff": "Medium",
+   "featured": false,
+   "full": "Monitors plant presence and estimates growth rate through CSI signal changes. Tracks circadian rhythm phases.",
+   "events": [
+    "growth_rate",
+    "circadian_phase",
+    "presence",
+    "height_estimate"
+   ],
+   "hw": "ESP32-S3",
+   "input": "CSI amplitude",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "ghost-hunter",
+   "name": "Ghost Hunter",
+   "desc": "Anomaly detection via attractor-based environmental baseline",
+   "cat": "research",
+   "icon": "👻",
+   "ver": "0.3.0",
+   "size": 22,
+   "diff": "Medium",
+   "featured": false,
+   "full": "Detects environmental anomalies by building attractor-based baselines and flagging deviations. Entertainment/research use.",
+   "events": [
+    "anomaly_detected",
+    "deviation_score",
+    "baseline_shift"
+   ],
+   "hw": "ESP32-S3",
+   "input": "CSI raw",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "rain-detect",
+   "name": "Rain Detection",
+   "desc": "Rainfall onset, intensity classification, cessation detection",
+   "cat": "research",
+   "icon": "🌧",
+   "ver": "0.6.0",
+   "size": 16,
+   "diff": "Medium",
+   "featured": false,
+   "full": "Detects rainfall through CSI signal analysis of environmental reflections. Classifies intensity and detects cessation.",
+   "events": [
+    "rain_onset",
+    "rain_intensity",
+    "rain_cessation"
+   ],
+   "hw": "ESP32-S3",
+   "input": "CSI amplitude",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "time-crystal",
+   "name": "Time Crystal",
+   "desc": "Period-doubling temporal symmetry breaking detection",
+   "cat": "research",
+   "icon": "💎",
+   "ver": "0.2.0",
+   "size": 32,
+   "diff": "Hard",
+   "featured": false,
+   "full": "Detects period-doubling phenomena and temporal symmetry breaking patterns in CSI time series. Theoretical physics research tool.",
+   "events": [
+    "period_doubling",
+    "symmetry_break",
+    "temporal_pattern"
+   ],
+   "hw": "ESP32-S3",
+   "input": "CSI raw",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "hyperbolic-space",
+   "name": "Hyperbolic Space",
+   "desc": "Poincare ball hierarchical embeddings for spatial data",
+   "cat": "research",
+   "icon": "🌌",
+   "ver": "0.4.0",
+   "size": 28,
+   "diff": "Hard",
+   "featured": false,
+   "full": "Maps spatial relationships into hyperbolic (Poincare ball) space for hierarchical embedding of room topology and motion paths.",
+   "events": [
+    "embedding_updated",
+    "hierarchy_detected",
+    "curvature"
+   ],
+   "hw": "ESP32-S3",
+   "input": "CSI spatial",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "happiness-score",
+   "name": "Happiness Score",
+   "desc": "Composite well-being from gait energy + affect inference",
+   "cat": "research",
+   "icon": "🌟",
+   "ver": "0.3.0",
+   "size": 24,
+   "diff": "Hard",
+   "featured": false,
+   "full": "Computes a composite happiness/well-being score from gait energy, movement fluidity, and breathing-based affect inference.",
+   "events": [
+    "happiness_score",
+    "gait_energy",
+    "affect_state",
+    "wellbeing"
+   ],
+   "hw": "ESP32-S3",
+   "input": "CSI motion, breathing",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "flash-attention",
+   "name": "Flash Attention",
+   "desc": "Spatial focus via attention on subcarrier groups",
+   "cat": "signal",
+   "icon": "⚡",
+   "ver": "1.0.0",
+   "size": 20,
+   "diff": "Hard",
+   "featured": false,
+   "full": "Applies flash attention mechanisms to subcarrier groups for spatial focusing, improving signal-to-noise ratio in dense environments.",
+   "events": [
+    "attention_map",
+    "focus_zone",
+    "snr_improvement"
+   ],
+   "hw": "ESP32-S3",
+   "input": "CSI subcarriers",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "temporal-compress",
+   "name": "Temporal Compress",
+   "desc": "Multi-tier history compression for efficient storage",
+   "cat": "signal",
+   "icon": "💾",
+   "ver": "1.1.0",
+   "size": 16,
+   "diff": "Medium",
+   "featured": false,
+   "full": "Compresses temporal CSI history using multi-tier storage: raw (recent), summarized (medium), statistical (long-term).",
+   "events": [
+    "compression_event",
+    "tier_promotion",
+    "storage_saved"
+   ],
+   "hw": "ESP32-S3",
+   "input": "CSI raw",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "coherence-gate",
+   "name": "Coherence Gate",
+   "desc": "Adaptive gating based on subcarrier coherence scores",
+   "cat": "signal",
+   "icon": "🔏",
+   "ver": "1.0.0",
+   "size": 18,
+   "diff": "Hard",
+   "featured": false,
+   "full": "Gates CSI data through coherence scoring, filtering unreliable subcarriers and adapting thresholds to environmental conditions.",
+   "events": [
+    "coherence_score",
+    "gate_state",
+    "filtered_pct"
+   ],
+   "hw": "ESP32-S3",
+   "input": "CSI phase",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "sparse-recovery",
+   "name": "Sparse Recovery",
+   "desc": "Compressed sensing recovery of lost/corrupted subcarriers",
+   "cat": "signal",
+   "icon": "🧩",
+   "ver": "0.8.0",
+   "size": 24,
+   "diff": "Hard",
+   "featured": false,
+   "full": "Recovers lost or corrupted subcarrier data using compressed sensing techniques for improved signal reliability.",
+   "events": [
+    "recovery_complete",
+    "subcarriers_recovered",
+    "quality_score"
+   ],
+   "hw": "ESP32-S3",
+   "input": "CSI raw",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "person-matching",
+   "name": "Person Matching",
+   "desc": "Multi-person identity matching via minimum-cut graph",
+   "cat": "signal",
+   "icon": "👥",
+   "ver": "0.9.0",
+   "size": 26,
+   "diff": "Hard",
+   "featured": false,
+   "full": "Matches person identities across sessions using minimum-cut graph partitioning of CSI motion signatures.",
+   "events": [
+    "person_matched",
+    "identity_score",
+    "graph_partition"
+   ],
+   "hw": "ESP32-S3",
+   "input": "CSI motion",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "optimal-transport",
+   "name": "Optimal Transport",
+   "desc": "Wasserstein distance for geometric motion comparison",
+   "cat": "signal",
+   "icon": "📐",
+   "ver": "0.7.0",
+   "size": 22,
+   "diff": "Hard",
+   "featured": false,
+   "full": "Uses Wasserstein (Earth Mover) distance for geometric comparison of motion distributions across time windows.",
+   "events": [
+    "wasserstein_distance",
+    "distribution_shift",
+    "motion_similarity"
+   ],
+   "hw": "ESP32-S3",
+   "input": "CSI motion",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "dtw-gesture-learn",
+   "name": "DTW Gesture Learn",
+   "desc": "Online gesture template learning with user enrollment",
+   "cat": "ai",
+   "icon": "✋",
+   "ver": "1.2.0",
+   "size": 20,
+   "diff": "Medium",
+   "featured": false,
+   "full": "Learns custom gesture templates online through user enrollment. Uses DTW for template matching and adaptation.",
+   "events": [
+    "gesture_learned",
+    "template_updated",
+    "recognition_event"
+   ],
+   "hw": "ESP32-S3",
+   "input": "CSI motion",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "anomaly-attractor",
+   "name": "Anomaly Attractor",
+   "desc": "Attractor-based anomaly detection with Lyapunov exponents",
+   "cat": "ai",
+   "icon": "🌀",
+   "ver": "0.9.0",
+   "size": 28,
+   "diff": "Hard",
+   "featured": false,
+   "full": "Builds attractor models of normal behavior and detects anomalies using Lyapunov exponent analysis for chaos quantification.",
+   "events": [
+    "anomaly_detected",
+    "lyapunov_exponent",
+    "attractor_state"
+   ],
+   "hw": "ESP32-S3",
+   "input": "CSI raw",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "meta-adapt",
+   "name": "Meta Adapt",
+   "desc": "Self-adjusting algorithm parameters via meta-learning",
+   "cat": "ai",
+   "icon": "🧬",
+   "ver": "0.8.0",
+   "size": 22,
+   "diff": "Hard",
+   "featured": false,
+   "full": "Meta-learning system that automatically adjusts algorithm parameters based on environment changes and performance feedback.",
+   "events": [
+    "param_adjusted",
+    "performance_score",
+    "adaptation_event"
+   ],
+   "hw": "ESP32-S3",
+   "input": "CSI raw",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "ewc-lifelong",
+   "name": "EWC Lifelong",
+   "desc": "Elastic Weight Consolidation for lifelong learning",
+   "cat": "ai",
+   "icon": "🧠",
+   "ver": "0.7.0",
+   "size": 24,
+   "diff": "Hard",
+   "featured": false,
+   "full": "Implements Elastic Weight Consolidation to prevent catastrophic forgetting when learning new tasks on-device.",
+   "events": [
+    "weight_consolidated",
+    "task_learned",
+    "fisher_updated"
+   ],
+   "hw": "ESP32-S3",
+   "input": "CSI raw",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "pagerank-influence",
+   "name": "PageRank Influence",
+   "desc": "Social dominance scoring in multi-person scenarios",
+   "cat": "ai",
+   "icon": "👑",
+   "ver": "0.6.0",
+   "size": 18,
+   "diff": "Medium",
+   "featured": false,
+   "full": "Applies PageRank-style influence scoring to multi-person interaction graphs derived from CSI motion patterns.",
+   "events": [
+    "influence_score",
+    "rank_changed",
+    "interaction_graph"
+   ],
+   "hw": "ESP32-S3",
+   "input": "CSI motion",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "micro-hnsw",
+   "name": "Micro HNSW",
+   "desc": "On-device WiFi fingerprinting index (11.8 KB footprint)",
+   "cat": "ai",
+   "icon": "📍",
+   "ver": "1.0.0",
+   "size": 12,
+   "diff": "Medium",
+   "featured": false,
+   "full": "Hierarchical Navigable Small World graph for on-device WiFi fingerprinting. Only 11.8 KB memory footprint.",
+   "events": [
+    "fingerprint_matched",
+    "location_estimate",
+    "index_updated"
+   ],
+   "hw": "ESP32-S3",
+   "input": "CSI fingerprint",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "spiking-tracker",
+   "name": "Spiking Tracker",
+   "desc": "Spiking neural network tracking with temporal coding",
+   "cat": "ai",
+   "icon": "🔌",
+   "ver": "0.5.0",
+   "size": 26,
+   "diff": "Hard",
+   "featured": false,
+   "full": "Implements spiking neural network for energy-efficient person tracking using temporal spike coding of CSI events.",
+   "events": [
+    "spike_event",
+    "track_updated",
+    "person_id",
+    "energy_saved"
+   ],
+   "hw": "ESP32-S3",
+   "input": "CSI motion",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "pattern-sequence",
+   "name": "Pattern Sequence",
+   "desc": "Routine/pattern detection via Longest Common Subsequence",
+   "cat": "ai",
+   "icon": "🔄",
+   "ver": "0.8.0",
+   "size": 18,
+   "diff": "Medium",
+   "featured": false,
+   "full": "Detects recurring routines and behavioral patterns using Longest Common Subsequence analysis on event streams.",
+   "events": [
+    "pattern_detected",
+    "routine_match",
+    "sequence_score"
+   ],
+   "hw": "ESP32-S3",
+   "input": "CSI events",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "temporal-logic",
+   "name": "Temporal Logic Guard",
+   "desc": "LTL verification on continuous event streams",
+   "cat": "ai",
+   "icon": "🛡",
+   "ver": "0.6.0",
+   "size": 20,
+   "diff": "Hard",
+   "featured": false,
+   "full": "Applies Linear Temporal Logic verification on event streams to enforce safety and liveness properties.",
+   "events": [
+    "property_violated",
+    "property_satisfied",
+    "guard_state"
+   ],
+   "hw": "ESP32-S3",
+   "input": "CSI events",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "goap-autonomy",
+   "name": "GOAP Autonomy",
+   "desc": "Goal-Oriented Action Planning for autonomous decisions",
+   "cat": "ai",
+   "icon": "🎯",
+   "ver": "0.5.0",
+   "size": 30,
+   "diff": "Hard",
+   "featured": false,
+   "full": "Implements Goal-Oriented Action Planning for autonomous decision-making based on environmental state from CSI.",
+   "events": [
+    "goal_set",
+    "plan_generated",
+    "action_executed",
+    "goal_achieved"
+   ],
+   "hw": "ESP32-S3",
+   "input": "CSI state",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "gesture",
+   "name": "Gesture",
+   "desc": "Core DTW gesture recognition engine with template management",
+   "cat": "developer",
+   "icon": "🔨",
+   "ver": "2.0.0",
+   "size": 16,
+   "diff": "Easy",
+   "featured": false,
+   "full": "Core gesture recognition engine using Dynamic Time Warping. Provides template management, matching, and confidence scoring.",
+   "events": [
+    "gesture_match",
+    "confidence",
+    "template_id"
+   ],
+   "hw": "ESP32-S3",
+   "input": "CSI motion",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "coherence",
+   "name": "Coherence",
+   "desc": "Multi-subcarrier phase coherence analysis library",
+   "cat": "developer",
+   "icon": "🔗",
+   "ver": "1.5.0",
+   "size": 14,
+   "diff": "Medium",
+   "featured": false,
+   "full": "Library for computing multi-subcarrier phase coherence. Foundation for environment quality assessment and signal gating.",
+   "events": [
+    "coherence_score",
+    "quality_report"
+   ],
+   "hw": "ESP32-S3",
+   "input": "CSI phase",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "adversarial",
+   "name": "Adversarial",
+   "desc": "Signal consistency and anomaly detection for CSI integrity",
+   "cat": "developer",
+   "icon": "🔍",
+   "ver": "1.0.0",
+   "size": 18,
+   "diff": "Medium",
+   "featured": false,
+   "full": "Detects signal consistency anomalies that may indicate adversarial interference, replay attacks, or hardware faults.",
+   "events": [
+    "anomaly_detected",
+    "consistency_score",
+    "integrity_alert"
+   ],
+   "hw": "ESP32-S3",
+   "input": "CSI raw",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "rag-local",
+   "name": "RVF",
+   "desc": "RVF container format utilities for data packaging",
+   "cat": "developer",
+   "icon": "📦",
+   "ver": "1.3.0",
+   "size": 12,
+   "diff": "Easy",
+   "featured": false,
+   "full": "Utilities for working with the RVF (RuVector Format) container format. Pack, unpack, validate, and stream RVF data.",
+   "events": [
+    "rvf_packed",
+    "rvf_unpacked",
+    "validation_result"
+   ],
+   "hw": "ESP32-S3",
+   "input": "RVF data",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "occupancy-zones",
+   "name": "Occupancy",
+   "desc": "Room occupancy estimation from presence and motion fusion",
+   "cat": "developer",
+   "icon": "🏠",
+   "ver": "1.8.0",
+   "size": 14,
+   "diff": "Easy",
+   "featured": false,
+   "full": "Estimates room occupancy count by fusing presence detection and motion analysis data from CSI.",
+   "events": [
+    "occupancy_count",
+    "room_state",
+    "confidence"
+   ],
+   "hw": "ESP32-S3",
+   "input": "CSI presence, motion",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "quantum-coherence",
+   "name": "Quantum Coherence",
+   "desc": "Quantum state model with Bloch sphere visualization",
+   "cat": "developer",
+   "icon": "⚛",
+   "ver": "0.4.0",
+   "size": 24,
+   "diff": "Hard",
+   "featured": false,
+   "full": "Models CSI signal states as quantum states on the Bloch sphere for novel analysis approaches. Research/experimental.",
+   "events": [
+    "state_vector",
+    "bloch_coords",
+    "coherence_length"
+   ],
+   "hw": "ESP32-S3",
+   "input": "CSI phase",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "interference-search",
+   "name": "Interference Search",
+   "desc": "Grover-inspired multi-hypothesis parallel search",
+   "cat": "developer",
+   "icon": "🔎",
+   "ver": "0.3.0",
+   "size": 20,
+   "diff": "Hard",
+   "featured": false,
+   "full": "Applies Grover-inspired amplitude amplification for parallel hypothesis testing on CSI feature spaces.",
+   "events": [
+    "hypothesis_found",
+    "search_iterations",
+    "amplitude"
+   ],
+   "hw": "ESP32-S3",
+   "input": "CSI features",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "psycho-symbolic",
+   "name": "Psycho-Symbolic",
+   "desc": "Knowledge graph reasoning with 14+ inference styles",
+   "cat": "developer",
+   "icon": "🧩",
+   "ver": "0.5.0",
+   "size": 32,
+   "diff": "Hard",
+   "featured": false,
+   "full": "Knowledge graph reasoning engine supporting 14+ inference styles for complex environmental understanding.",
+   "events": [
+    "inference_result",
+    "graph_updated",
+    "reasoning_path"
+   ],
+   "hw": "ESP32-S3",
+   "input": "CSI events",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "self-healing-mesh",
+   "name": "Self-Healing Mesh",
+   "desc": "Multi-node ESP32 mesh resilience and auto-recovery",
+   "cat": "developer",
+   "icon": "🌐",
+   "ver": "1.0.0",
+   "size": 22,
+   "diff": "Medium",
+   "featured": false,
+   "full": "Provides mesh networking resilience for multi-ESP32 deployments with automatic node recovery and route repair.",
+   "events": [
+    "node_joined",
+    "node_lost",
+    "route_repaired",
+    "mesh_health"
+   ],
+   "hw": "ESP32-S3 (multiple)",
+   "input": "CSI + mesh",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "swarm-mesh-manager",
+   "name": "Swarm Mesh Manager",
+   "desc": "Discover, configure, and monitor seed mesh peers",
+   "cat": "swarm",
+   "icon": "🌐",
+   "ver": "1.0.0",
+   "size": 12,
+   "diff": "Easy",
+   "featured": true,
+   "full": "Complete mesh management: auto-discover peers on the network, configure mesh passwords, monitor peer health, view sync status. Dashboard shows all seeds in your swarm.",
+   "events": [
+    "peer_discovered",
+    "peer_online",
+    "peer_offline",
+    "mesh_configured"
+   ],
+   "hw": "None (WiFi only)",
+   "input": "Network",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "swarm-delta-sync",
+   "name": "Swarm Delta Sync",
+   "desc": "Automatic bi-directional vector store sync across peers",
+   "cat": "swarm",
+   "icon": "🔄",
+   "ver": "1.0.0",
+   "size": 8,
+   "diff": "Medium",
+   "featured": false,
+   "full": "Continuous delta sync between mesh peers. Only sends changed vectors since last sync epoch. Conflict resolution, bandwidth optimization, configurable sync interval.",
+   "events": [
+    "sync_started",
+    "sync_complete",
+    "conflict_resolved",
+    "vectors_synced"
+   ],
+   "hw": "None (WiFi only)",
+   "input": "Vector store",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "swarm-distributed-store",
+   "name": "Distributed Vector Store",
+   "desc": "Shard vectors across seeds with consistent hashing",
+   "cat": "swarm",
+   "icon": "📊",
+   "ver": "1.0.0",
+   "size": 14,
+   "diff": "Hard",
+   "featured": false,
+   "full": "Distributed vector store using consistent hashing. Query any seed, get results from all peers. Automatic shard rebalancing when seeds join/leave.",
+   "events": [
+    "shard_assigned",
+    "query_distributed",
+    "rebalance_started",
+    "rebalance_complete"
+   ],
+   "hw": "None (WiFi only)",
+   "input": "Vector store",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "swarm-cluster-monitor",
+   "name": "Cluster Health Monitor",
+   "desc": "Real-time dashboard of all seeds in the swarm",
+   "cat": "swarm",
+   "icon": "📟",
+   "ver": "1.0.0",
+   "size": 6,
+   "diff": "Easy",
+   "featured": false,
+   "full": "Monitor all seeds: uptime, vector count, CPU temperature, WiFi signal, disk usage, installed cogs. Alerts when a seed goes offline or exceeds thresholds.",
+   "events": [
+    "seed_online",
+    "seed_offline",
+    "threshold_exceeded",
+    "health_report"
+   ],
+   "hw": "None (WiFi only)",
+   "input": "Network",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "swarm-deploy",
+   "name": "Swarm Deploy",
+   "desc": "Install/uninstall cogs across all peers simultaneously",
+   "cat": "swarm",
+   "icon": "🚀",
+   "ver": "1.0.0",
+   "size": 10,
+   "diff": "Medium",
+   "featured": false,
+   "full": "Deploy cogs to the entire swarm with one click. Staged rollout with health checks between batches. Rollback if any seed fails.",
+   "events": [
+    "deploy_started",
+    "seed_updated",
+    "deploy_complete",
+    "rollback_triggered"
+   ],
+   "hw": "None (WiFi only)",
+   "input": "Cog Store API",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "swarm-witness-federation",
+   "name": "Witness Chain Federation",
+   "desc": "Federate witness chains across seeds for distributed audit",
+   "cat": "swarm",
+   "icon": "🔒",
+   "ver": "1.0.0",
+   "size": 12,
+   "diff": "Hard",
+   "featured": false,
+   "full": "Cross-seed witness chain attestation. Every mutation on any seed is witnessed by peers. Tamper detection across the entire swarm. Distributed audit trail.",
+   "events": [
+    "witness_federated",
+    "tamper_detected",
+    "chain_verified",
+    "attestation_complete"
+   ],
+   "hw": "None (WiFi only)",
+   "input": "Witness chain",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "swarm-load-balancer",
+   "name": "Swarm Load Balancer",
+   "desc": "Distribute queries across mesh peers by load and latency",
+   "cat": "swarm",
+   "icon": "⚖",
+   "ver": "1.0.0",
+   "size": 10,
+   "diff": "Medium",
+   "featured": false,
+   "full": "Smart query routing across mesh peers. Routes based on current CPU load, network latency, and vector count. Automatic failover if a seed goes down.",
+   "events": [
+    "query_routed",
+    "failover_triggered",
+    "load_rebalanced"
+   ],
+   "hw": "None (WiFi only)",
+   "input": "API queries",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "swarm-backup-restore",
+   "name": "Swarm Backup & Restore",
+   "desc": "Automatic redundant backup across 2+ seeds",
+   "cat": "swarm",
+   "icon": "💾",
+   "ver": "1.0.0",
+   "size": 8,
+   "diff": "Easy",
+   "featured": false,
+   "full": "Continuous backup of vector store to peer seeds. Configurable redundancy (2x, 3x). One-click restore from any peer. Never lose data even if a seed dies.",
+   "events": [
+    "backup_started",
+    "backup_complete",
+    "restore_initiated",
+    "restore_complete"
+   ],
+   "hw": "None (WiFi only)",
+   "input": "Vector store",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "swarm-consensus",
+   "name": "Swarm Consensus",
+   "desc": "Byzantine fault-tolerant consensus for critical operations",
+   "cat": "swarm",
+   "icon": "🤝",
+   "ver": "1.0.0",
+   "size": 16,
+   "diff": "Hard",
+   "featured": false,
+   "full": "Raft-based leader election with Byzantine fault tolerance. Quorum-based writes ensure consistency across the swarm. Split-brain protection.",
+   "events": [
+    "leader_elected",
+    "quorum_reached",
+    "write_committed",
+    "split_brain_detected"
+   ],
+   "hw": "None (WiFi only)",
+   "input": "Consensus protocol",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "swarm-edge-orchestrator",
+   "name": "Edge Orchestrator",
+   "desc": "Coordinate ESP32 nodes across the mesh",
+   "cat": "swarm",
+   "icon": "🎯",
+   "ver": "1.0.0",
+   "size": 14,
+   "diff": "Hard",
+   "featured": false,
+   "full": "Assign ESP32 CSI nodes to seeds, balance CSI processing load, manage ESP32 firmware updates over-the-air across the entire mesh.",
+   "events": [
+    "node_assigned",
+    "load_balanced",
+    "firmware_updated",
+    "coverage_optimized"
+   ],
+   "hw": "ESP32-S3 (multiple)",
+   "input": "CSI nodes",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "swarm-mqtt-bridge",
+   "name": "MQTT Bridge",
+   "desc": "Bridge events between seeds via MQTT topic routing",
+   "cat": "swarm",
+   "icon": "📨",
+   "ver": "1.0.0",
+   "size": 6,
+   "diff": "Easy",
+   "featured": false,
+   "full": "Subscribe to events from any seed in the mesh. Topic-based routing and filtering. Bridge to external MQTT brokers for smart home integration.",
+   "events": [
+    "message_bridged",
+    "topic_subscribed",
+    "broker_connected"
+   ],
+   "hw": "None (WiFi only)",
+   "input": "Events",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "ruview-densepose",
+   "name": "RuView WiFi DensePose",
+   "desc": "See through walls with WiFi. 17-keypoint pose estimation, vital signs, no cameras.",
+   "cat": "research",
+   "icon": "📡",
+   "ver": "2.0.0",
+   "size": 48,
+   "diff": "Hard",
+   "featured": true,
+   "full": "Full-body 17-keypoint pose estimation through walls using WiFi CSI. Includes vital signs monitoring, activity recognition, and multi-person tracking. No cameras, no wearables, complete privacy preservation.",
+   "events": [
+    "pose_keypoints",
+    "vital_signs",
+    "activity",
+    "person_count",
+    "fall_detected"
+   ],
+   "hw": "ESP32-S3 (2+ recommended)",
+   "input": "CSI dense",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "neural-trader",
+   "name": "Neural Trader",
+   "desc": "Edge market analysis with temporal pattern recognition and signal fusion.",
+   "cat": "ai",
+   "icon": "📈",
+   "ver": "1.5.0",
+   "size": 36,
+   "diff": "Hard",
+   "featured": true,
+   "full": "On-device market analysis using temporal pattern recognition, multi-timeframe signal fusion, and anomaly-based trade signal generation.",
+   "events": [
+    "signal_generated",
+    "pattern_detected",
+    "anomaly_score",
+    "trade_recommendation"
+   ],
+   "hw": "ESP32-S3",
+   "input": "Market data stream",
+   "repo": "cognitum-one/cogs"
+  },
+  {
+   "id": "health-monitor",
+   "name": "Health Monitor",
+   "desc": "Contactless vital signs: breathing, heart rate, sleep apnea, fall detection.",
+   "cat": "health",
+   "icon": "💚",
+   "ver": "2.2.0",
+   "size": 32,
+   "diff": "Medium",
+   "featured": true,
+   "full": "Comprehensive contactless health monitoring suite. Tracks breathing rate, heart rate, detects sleep apnea events, and provides fall detection with automatic alerting.",
+   "events": [
+    "breathing_rate",
+    "heart_rate",
+    "apnea_event",
+    "fall_detected",
+    "vital_alert"
+   ],
+   "hw": "ESP32-S3",
+   "input": "CSI vitals",
+   "repo": "cognitum-one/cogs"
+  }
+ ],
+ "CAT_META": {
+  "health": {
+   "label": "Health",
+   "cls": "cat-health",
+   "iconCls": "icon-health"
+  },
+  "security": {
+   "label": "Security",
+   "cls": "cat-security",
+   "iconCls": "icon-security"
+  },
+  "building": {
+   "label": "Building",
+   "cls": "cat-building",
+   "iconCls": "icon-building"
+  },
+  "retail": {
+   "label": "Retail",
+   "cls": "cat-retail",
+   "iconCls": "icon-retail"
+  },
+  "industrial": {
+   "label": "Industrial",
+   "cls": "cat-industrial",
+   "iconCls": "icon-industrial"
+  },
+  "research": {
+   "label": "Research",
+   "cls": "cat-research",
+   "iconCls": "icon-research"
+  },
+  "signal": {
+   "label": "Signal",
+   "cls": "cat-signal",
+   "iconCls": "icon-signal"
+  },
+  "ai": {
+   "label": "AI",
+   "cls": "cat-ai",
+   "iconCls": "icon-ai"
+  },
+  "developer": {
+   "label": "Developer",
+   "cls": "cat-developer",
+   "iconCls": "icon-developer"
+  },
+  "swarm": {
+   "label": "Swarm",
+   "cls": "cat-swarm",
+   "iconCls": "icon-swarm",
+   "color": "rgba(167,139,250,0.15)",
+   "text": "#a78bfa"
+  },
+  "network": {
+   "label": "Network",
+   "cls": "cat-network",
+   "iconCls": "icon-network",
+   "color": "rgba(34,211,238,0.15)",
+   "text": "#22d3ee"
+  }
+ },
+ "CAT_TAB_LABELS": {
+  "health": "Health & Medical",
+  "security": "Security & Safety",
+  "building": "Smart Building",
+  "retail": "Retail & Hospitality",
+  "industrial": "Industrial",
+  "research": "Research & Exotic",
+  "signal": "Signal Intelligence",
+  "ai": "AI & Learning",
+  "developer": "Developer Tools",
+  "swarm": "Swarm",
+  "network": "Network"
+ },
+ "CONFIG_FIELDS": {
+  "health": [
+   {
+    "key": "sensitivity",
+    "label": "Sensitivity",
+    "type": "select",
+    "options": [
+     "low",
+     "medium",
+     "high"
+    ],
+    "def": "medium"
+   },
+   {
+    "key": "alert_enabled",
+    "label": "Alerts Enabled",
+    "type": "toggle",
+    "def": true
+   },
+   {
+    "key": "threshold",
+    "label": "Threshold",
+    "type": "range",
+    "min": 1,
+    "max": 100,
+    "step": 1,
+    "def": 50
+   },
+   {
+    "key": "report_interval",
+    "label": "Report Interval (sec)",
+    "type": "range",
+    "min": 10,
+    "max": 600,
+    "step": 10,
+    "def": 60
+   }
+  ],
+  "security": [
+   {
+    "key": "alert_level",
+    "label": "Alert Level",
+    "type": "range",
+    "min": 1,
+    "max": 5,
+    "step": 1,
+    "def": 3
+   },
+   {
+    "key": "zone_count",
+    "label": "Zone Count",
+    "type": "range",
+    "min": 1,
+    "max": 8,
+    "step": 1,
+    "def": 4
+   },
+   {
+    "key": "cooldown_seconds",
+    "label": "Cooldown (sec)",
+    "type": "range",
+    "min": 10,
+    "max": 300,
+    "step": 10,
+    "def": 60
+   },
+   {
+    "key": "armed",
+    "label": "Armed",
+    "type": "toggle",
+    "def": true
+   }
+  ],
+  "building": [
+   {
+    "key": "occupancy_threshold",
+    "label": "Occupancy Threshold",
+    "type": "range",
+    "min": 1,
+    "max": 50,
+    "step": 1,
+    "def": 20
+   },
+   {
+    "key": "hvac_delay_minutes",
+    "label": "HVAC Delay (min)",
+    "type": "range",
+    "min": 1,
+    "max": 30,
+    "step": 1,
+    "def": 5
+   },
+   {
+    "key": "lighting_fade_seconds",
+    "label": "Lighting Fade (sec)",
+    "type": "range",
+    "min": 5,
+    "max": 60,
+    "step": 5,
+    "def": 15
+   }
+  ],
+  "retail": [
+   {
+    "key": "queue_alert_threshold",
+    "label": "Queue Alert Threshold",
+    "type": "range",
+    "min": 1,
+    "max": 20,
+    "step": 1,
+    "def": 8
+   },
+   {
+    "key": "dwell_zone_grid",
+    "label": "Dwell Zone Grid",
+    "type": "select",
+    "options": [
+     "2x2",
+     "3x3",
+     "4x4"
+    ],
+    "def": "3x3"
+   },
+   {
+    "key": "flow_direction",
+    "label": "Flow Direction",
+    "type": "select",
+    "options": [
+     "in",
+     "out",
+     "both"
+    ],
+    "def": "both"
+   }
+  ],
+  "industrial": [
+   {
+    "key": "proximity_meters",
+    "label": "Proximity (meters)",
+    "type": "range",
+    "min": 1,
+    "max": 10,
+    "step": 1,
+    "def": 3
+   },
+   {
+    "key": "compliance_mode",
+    "label": "Compliance Mode",
+    "type": "select",
+    "options": [
+     "osha",
+     "iso",
+     "custom"
+    ],
+    "def": "osha"
+   },
+   {
+    "key": "shift_hours",
+    "label": "Shift Hours",
+    "type": "select",
+    "options": [
+     "8",
+     "10",
+     "12"
+    ],
+    "def": "8"
+   }
+  ],
+  "research": [
+   {
+    "key": "learning_rate",
+    "label": "Learning Rate",
+    "type": "range",
+    "min": 0.001,
+    "max": 0.1,
+    "step": 0.001,
+    "def": 0.01
+   },
+   {
+    "key": "export_interval",
+    "label": "Export Interval (sec)",
+    "type": "range",
+    "min": 60,
+    "max": 3600,
+    "step": 60,
+    "def": 300
+   },
+   {
+    "key": "model_complexity",
+    "label": "Model Complexity",
+    "type": "select",
+    "options": [
+     "simple",
+     "standard",
+     "complex"
+    ],
+    "def": "standard"
+   }
+  ],
+  "signal": [
+   {
+    "key": "attention_heads",
+    "label": "Attention Heads",
+    "type": "select",
+    "options": [
+     "2",
+     "4",
+     "8"
+    ],
+    "def": "4"
+   },
+   {
+    "key": "compression_tiers",
+    "label": "Compression Tiers",
+    "type": "select",
+    "options": [
+     "2",
+     "3",
+     "4"
+    ],
+    "def": "3"
+   },
+   {
+    "key": "gate_threshold",
+    "label": "Gate Threshold",
+    "type": "range",
+    "min": 0.1,
+    "max": 0.9,
+    "step": 0.05,
+    "def": 0.5
+   }
+  ],
+  "ai": [
+   {
+    "key": "learning_rate",
+    "label": "Learning Rate",
+    "type": "range",
+    "min": 0.001,
+    "max": 0.1,
+    "step": 0.001,
+    "def": 0.01
+   },
+   {
+    "key": "ewc_lambda",
+    "label": "EWC Lambda",
+    "type": "range",
+    "min": 0.1,
+    "max": 100,
+    "step": 0.1,
+    "def": 5
+   },
+   {
+    "key": "max_templates",
+    "label": "Max Templates",
+    "type": "range",
+    "min": 10,
+    "max": 1000,
+    "step": 10,
+    "def": 100
+   }
+  ],
+  "developer": [
+   {
+    "key": "log_level",
+    "label": "Log Level",
+    "type": "select",
+    "options": [
+     "debug",
+     "info",
+     "warn",
+     "error"
+    ],
+    "def": "info"
+   },
+   {
+    "key": "benchmark_mode",
+    "label": "Benchmark Mode",
+    "type": "toggle",
+    "def": false
+   },
+   {
+    "key": "profiling",
+    "label": "Profiling",
+    "type": "toggle",
+    "def": false
+   }
+  ]
+ }
+}

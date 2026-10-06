@@ -1,0 +1,1 @@
+{"characterize_on_first_boot":true,"cool_holdoff_secs":5.0,"cooldown_ticks":30,"demand_holdoff_ticks":3,"enable_turbo_burst":true,"max_turbo_duration_ticks":120,"telemetry_capacity":3600,"temporal_coherence_capacity":120,"thermal_alpha":0.30000001192092896,"tick_ms":1000,"track_accuracy":true,"undervolt_downgrade_threshold":3}

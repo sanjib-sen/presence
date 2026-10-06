@@ -1,0 +1,1848 @@
+[
+ {
+  "cat": "System",
+  "id": "ep_status",
+  "method": "GET",
+  "path": "/api/v1/status",
+  "short": "Device status overview",
+  "desc": [
+   "Returns device ID, uptime, vector count, store size, dimension, witness chain length, and pairing state. This is the primary health-check endpoint."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_status','/api/v1/status','GET'"
+  ],
+  "other": [
+   "GET"
+  ]
+ },
+ {
+  "cat": "System",
+  "id": "ep_identity",
+  "method": "GET",
+  "path": "/api/v1/identity",
+  "short": "Device UUID, public key, firmware version",
+  "desc": [
+   "Returns the device's unique identity: UUID, Ed25519 public key (hex), current epoch, firmware version, and vector dimension. Used for pairing verification and attestation."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_identity','/api/v1/identity','GET'"
+  ],
+  "other": [
+   "GET"
+  ]
+ },
+ {
+  "cat": "Pairing - Required for write operations",
+  "id": "ep_pair_status",
+  "method": "GET",
+  "path": "/api/v1/pair/status",
+  "short": "Check if device is paired and window state",
+  "desc": [
+   "Returns whether the device is currently paired, whether the pairing window is open, and how many seconds remain. Open a window via POST /pair/window (below) or press the physical button."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_pair_status','/api/v1/pair/status','GET'"
+  ],
+  "other": [
+   "GET"
+  ]
+ },
+ {
+  "cat": "Pairing - Required for write operations",
+  "id": "ep_pair_window",
+  "method": "POST",
+  "path": "/api/v1/pair/window",
+  "short": "Open 30-second pairing window (step 1 of 2)",
+  "desc": [
+   "Opens a 30-second pairing window \u2014 the explicit consent step. Accessible from USB (169.254.x.x), localhost, or Setup WiFi AP (192.168.4.x). After this returns window_open:true, click Send on POST /pair (below) within 30s to complete pairing."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_pair_window','/api/v1/pair/window','POST'"
+  ],
+  "other": [
+   "POST"
+  ]
+ },
+ {
+  "cat": "Pairing - Required for write operations",
+  "id": "ep_pair",
+  "method": "POST",
+  "path": "/api/v1/pair",
+  "short": "Pair this client to the device (step 2 of 2)",
+  "desc": [
+   "Pairs your client with the Seed and returns a bearer token. Requires the pairing window to be open \u2014 click Send on POST /pair/window (above) first, then click this within 30 seconds. Send client_name to identify this client."
+  ],
+  "body": [
+   "{\"client_name\":\"api-explorer\"}"
+  ],
+  "inputs": [],
+  "fire": [
+   "'ep_pair','/api/v1/pair','POST',document.getElementById('b_ep_pair'"
+  ],
+  "other": [
+   "POST",
+   "AUTH"
+  ]
+ },
+ {
+  "cat": "Vector Store - RVF-compatible vector storage",
+  "id": "ep_store",
+  "method": "GET",
+  "path": "/api/v1/store/status",
+  "short": "Store statistics: vector count, size, epoch",
+  "desc": [
+   "Returns total vectors (live + deleted), file size on disk, current epoch, dimension, and witness chain length. The epoch increments on every write operation."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_store','/api/v1/store/status','GET'"
+  ],
+  "other": [
+   "GET"
+  ]
+ },
+ {
+  "cat": "Vector Store - RVF-compatible vector storage",
+  "id": "ep_ingest",
+  "method": "POST",
+  "path": "/api/v1/store/ingest",
+  "short": "Write vectors to the store",
+  "desc": [
+   "Append vectors to the RVF store. Each entry is [id, [f32...]] where id is a u64 and the array must match the store dimension (default 8). Duplicate IDs overwrite. Triggers a witness chain entry and increments the epoch."
+  ],
+  "body": [
+   "{\"vectors\":[[9999,[0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8]]]}"
+  ],
+  "inputs": [],
+  "fire": [
+   "'ep_ingest','/api/v1/store/ingest','POST',document.getElementById('b_ep_ingest'"
+  ],
+  "other": [
+   "POST",
+   "AUTH"
+  ]
+ },
+ {
+  "cat": "Vector Store - RVF-compatible vector storage",
+  "id": "ep_query",
+  "method": "POST",
+  "path": "/api/v1/store/query",
+  "short": "k-nearest-neighbor similarity search",
+  "desc": [
+   "Find the k most similar vectors using cosine similarity. Returns ranked results with IDs, distances, and the query vector. Uses BinaryHeap with O(n log k) complexity and pre-computed L2 norms for fast dot-product scoring."
+  ],
+  "body": [
+   "{\"vector\":[0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8],\"k\":5}"
+  ],
+  "inputs": [],
+  "fire": [
+   "'ep_query','/api/v1/store/query','POST',document.getElementById('b_ep_query'"
+  ],
+  "other": [
+   "POST"
+  ]
+ },
+ {
+  "cat": "Vector Store - RVF-compatible vector storage",
+  "id": "ep_delete",
+  "method": "POST",
+  "path": "/api/v1/store/delete",
+  "short": "Soft-delete vectors by ID",
+  "desc": [
+   "Mark vectors as deleted by ID. Deleted vectors are excluded from queries but remain on disk until compaction. Increments epoch and adds a witness entry."
+  ],
+  "body": [
+   "{\"ids\":[0]}"
+  ],
+  "inputs": [],
+  "fire": [
+   "'ep_delete','/api/v1/store/delete','POST',document.getElementById('b_ep_delete'"
+  ],
+  "other": [
+   "POST",
+   "AUTH"
+  ]
+ },
+ {
+  "cat": "Vector Store - RVF-compatible vector storage",
+  "id": "ep_sync_pull",
+  "method": "GET",
+  "path": "/api/v1/store/sync",
+  "short": "Pull all live vectors for replication",
+  "desc": [
+   "Returns all live (non-deleted) vectors with their IDs and data. Used for seed-to-host replication. Response includes the current epoch for conflict detection."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_sync_pull','/api/v1/store/sync','GET'"
+  ],
+  "other": [
+   "GET"
+  ]
+ },
+ {
+  "cat": "Vector Store - RVF-compatible vector storage",
+  "id": "ep_get_vec",
+  "method": "GET",
+  "path": "/api/v1/store/vectors/{id}",
+  "short": "Get single vector by ID",
+  "desc": [
+   "O(1) lookup of a single vector by its u64 ID. Returns the vector data, metadata, slot position, and deletion status. Returns 404 if ID not found."
+  ],
+  "body": [],
+  "inputs": [
+   "<input id=\"i_ep_get_vec\" value=\"1\" onkeydown=\"if(event.key==='Enter'){fire('ep_get_vec','/api/v1/store/vectors/'+this.value,'GET')}\">"
+  ],
+  "fire": [
+   "'ep_get_vec','/api/v1/store/vectors/1','GET'",
+   "'ep_get_vec','/api/v1/store/vectors/'+this.value,'GET'"
+  ],
+  "other": [
+   "GET"
+  ]
+ },
+ {
+  "cat": "Vector Store - RVF-compatible vector storage",
+  "id": "ep_upd_meta",
+  "method": "PUT",
+  "path": "/api/v1/store/vectors/{id}/metadata",
+  "short": "Update metadata without re-ingest",
+  "desc": [
+   "Update metadata for an existing vector without re-ingesting the vector data. Appends a META_ONLY entry to the RVF file. Requires pairing."
+  ],
+  "body": [
+   "{\"metadata\":[{\"field_id\":0,\"value\":{\"String\":\"my-label\"}}]}"
+  ],
+  "inputs": [],
+  "fire": [
+   "'ep_upd_meta','/api/v1/store/vectors/1/metadata','PUT',document.getElementById('b_ep_upd_meta'"
+  ],
+  "other": [
+   "PUT",
+   "AUTH"
+  ]
+ },
+ {
+  "cat": "Vector Store - RVF-compatible vector storage",
+  "id": "ep_compact",
+  "method": "POST",
+  "path": "/api/v1/store/compact",
+  "short": "Trigger manual compaction",
+  "desc": [
+   "Triggers immediate compaction: rewrites the RVF file excluding deleted vectors. Returns bytes reclaimed, vectors surviving, and new epoch. Runs synchronously (< 5s for 20k vectors)."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_compact','/api/v1/store/compact','POST'"
+  ],
+  "other": [
+   "POST",
+   "AUTH"
+  ]
+ },
+ {
+  "cat": "Vector Store - RVF-compatible vector storage",
+  "id": "ep_deleted",
+  "method": "GET",
+  "path": "/api/v1/store/deleted",
+  "short": "List tombstoned vector IDs",
+  "desc": [
+   "Returns the set of soft-deleted vector IDs that have not yet been compacted. Useful for sync clients to detect deletions."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_deleted','/api/v1/store/deleted','GET'"
+  ],
+  "other": [
+   "GET"
+  ]
+ },
+ {
+  "cat": "Vector Store - RVF-compatible vector storage",
+  "id": "ep_graph_stats",
+  "method": "GET",
+  "path": "/api/v1/store/graph/stats",
+  "short": "kNN graph health metrics",
+  "desc": [
+   "Returns kNN graph statistics: node count, edge count, average degree, orphan/boundary/core classification, mean max similarity, and pending inserts."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_graph_stats','/api/v1/store/graph/stats','GET'"
+  ],
+  "other": [
+   "GET"
+  ]
+ },
+ {
+  "cat": "Vector Store - RVF-compatible vector storage",
+  "id": "ep_graph_nbr",
+  "method": "GET",
+  "path": "/api/v1/store/graph/neighbors/{id}",
+  "short": "kNN neighbors of a specific vector",
+  "desc": [
+   "Returns the k=16 nearest neighbors of a vector from the kNN graph. Each neighbor includes its ID and quantized similarity score."
+  ],
+  "body": [],
+  "inputs": [
+   "<input id=\"i_ep_graph_nbr\" value=\"1\" onkeydown=\"if(event.key==='Enter'){fire('ep_graph_nbr','/api/v1/store/graph/neighbors/'+this.value,'GET')}\">"
+  ],
+  "fire": [
+   "'ep_graph_nbr','/api/v1/store/graph/neighbors/1','GET'",
+   "'ep_graph_nbr','/api/v1/store/graph/neighbors/'+this.value,'GET'"
+  ],
+  "other": [
+   "GET"
+  ]
+ },
+ {
+  "cat": "Witness Chain - Tamper-evident provenance log",
+  "id": "ep_witness",
+  "method": "GET",
+  "path": "/api/v1/witness/chain",
+  "short": "View the witness hash chain",
+  "desc": [
+   "Returns the append-only witness hash chain. Each entry links to the previous via SHA-256, creating a tamper-evident log of all write operations (ingest, delete, compact)."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_witness','/api/v1/witness/chain','GET'"
+  ],
+  "other": [
+   "GET"
+  ]
+ },
+ {
+  "cat": "Witness Chain - Tamper-evident provenance log",
+  "id": "ep_witness_v",
+  "method": "POST",
+  "path": "/api/v1/witness/verify",
+  "short": "Verify chain integrity end-to-end",
+  "desc": [
+   "Walks the entire witness chain and verifies every hash link. Returns valid: true if the chain is intact, or the index of the first broken link."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_witness_v','/api/v1/witness/verify','POST'"
+  ],
+  "other": [
+   "POST"
+  ]
+ },
+ {
+  "cat": "Custody - Ed25519 signing and attestation",
+  "id": "ep_cust_epoch",
+  "method": "GET",
+  "path": "/api/v1/custody/epoch",
+  "short": "Current custody epoch counter",
+  "desc": [
+   "Returns the monotonic epoch counter. The epoch increments on every write operation and is included in witness entries for ordering."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_cust_epoch','/api/v1/custody/epoch','GET'"
+  ],
+  "other": [
+   "GET"
+  ]
+ },
+ {
+  "cat": "Custody - Ed25519 signing and attestation",
+  "id": "ep_cust_att",
+  "method": "GET",
+  "path": "/api/v1/custody/attestation",
+  "short": "Boot attestation and device provenance",
+  "desc": [
+   "Returns the boot attestation chain: device ID, public key, boot timestamp, firmware version, and a signed attestation proving the device booted with its identity key."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_cust_att','/api/v1/custody/attestation','GET'"
+  ],
+  "other": [
+   "GET"
+  ]
+ },
+ {
+  "cat": "Custody - Ed25519 signing and attestation",
+  "id": "ep_cust_wit",
+  "method": "POST",
+  "path": "/api/v1/custody/witness",
+  "short": "Create a signed witness entry",
+  "desc": [
+   "Appends a new entry to the witness chain. The entry is hashed with the previous chain head, creating a tamper-evident link. Use event to describe the witnessed action."
+  ],
+  "body": [
+   "{\"event\":\"manual-witness\"}"
+  ],
+  "inputs": [],
+  "fire": [
+   "'ep_cust_wit','/api/v1/custody/witness','POST',document.getElementById('b_ep_cust_wit'"
+  ],
+  "other": [
+   "POST",
+   "AUTH"
+  ]
+ },
+ {
+  "cat": "Custody - Ed25519 signing and attestation",
+  "id": "ep_cust_sign",
+  "method": "POST",
+  "path": "/api/v1/custody/sign",
+  "short": "Sign arbitrary data with device key",
+  "desc": [
+   "Signs the provided data using the device's Ed25519 private key. Returns the hex-encoded signature. Verify with /custody/verify using the device's public key from /identity."
+  ],
+  "body": [
+   "{\"data\":\"test data\"}"
+  ],
+  "inputs": [],
+  "fire": [
+   "'ep_cust_sign','/api/v1/custody/sign','POST',document.getElementById('b_ep_cust_sign'"
+  ],
+  "other": [
+   "POST",
+   "AUTH"
+  ]
+ },
+ {
+  "cat": "Custody - Ed25519 signing and attestation",
+  "id": "ep_cust_verify",
+  "method": "POST",
+  "path": "/api/v1/custody/verify",
+  "short": "Verify an Ed25519 signature",
+  "desc": [
+   "Verifies that the given signature matches the data using the device's public key. Returns valid: true/false. Use a signature obtained from /custody/sign."
+  ],
+  "body": [
+   "{\"data\":\"test data\",\"signature\":\"...\"}"
+  ],
+  "inputs": [],
+  "fire": [
+   "'ep_cust_verify','/api/v1/custody/verify','POST',document.getElementById('b_ep_cust_verify'"
+  ],
+  "other": [
+   "POST"
+  ]
+ },
+ {
+  "cat": "Optimizer - Background compaction and kNN rebuild",
+  "id": "ep_opt_status",
+  "method": "GET",
+  "path": "/api/v1/optimize/status",
+  "short": "Background optimizer loop state",
+  "desc": [
+   "Returns the optimizer's current state: last run timestamp, total optimizations performed, whether a run is in progress, and store metrics. The optimizer runs every 10s in the background, performing compaction and kNN graph rebuilds when changes are detected."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_opt_status','/api/v1/optimize/status','GET'"
+  ],
+  "other": [
+   "GET"
+  ]
+ },
+ {
+  "cat": "Optimizer - Background compaction and kNN rebuild",
+  "id": "ep_opt_metrics",
+  "method": "GET",
+  "path": "/api/v1/optimize/metrics",
+  "short": "Compaction and rebuild statistics",
+  "desc": [
+   "Detailed metrics from the last optimization cycle: vectors compacted, bytes reclaimed, kNN graph nodes rebuilt, total run time, and cumulative statistics."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_opt_metrics','/api/v1/optimize/metrics','GET'"
+  ],
+  "other": [
+   "GET"
+  ]
+ },
+ {
+  "cat": "Optimizer - Background compaction and kNN rebuild",
+  "id": "ep_opt_trigger",
+  "method": "POST",
+  "path": "/api/v1/optimize/trigger",
+  "short": "Force an immediate optimization cycle",
+  "desc": [
+   "Requests an immediate optimization run (compaction + kNN rebuild) outside the normal 10s schedule. Useful after bulk ingestion or deletion. The run happens asynchronously."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_opt_trigger','/api/v1/optimize/trigger','POST'"
+  ],
+  "other": [
+   "POST",
+   "AUTH"
+  ]
+ },
+ {
+  "cat": "Boundary Analysis - Structural fragility via Stoer-Wagner min-cut",
+  "id": "ep_boundary",
+  "method": "GET",
+  "path": "/api/v1/boundary",
+  "short": "Latest boundary report: fragility, min-cut, partitions",
+  "desc": [
+   "Returns the structural fragility analysis of the vector store's kNN graph. Includes fragility score (0.0=solid, 1.0=fragile), min-cut value, partition sizes, and SHA-256 boundary hash. Fragility drives the thermal governor's demand level for DVFS decisions."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_boundary','/api/v1/boundary','GET'"
+  ],
+  "other": [
+   "GET"
+  ]
+ },
+ {
+  "cat": "Boundary Analysis - Structural fragility via Stoer-Wagner min-cut",
+  "id": "ep_boundary_r",
+  "method": "POST",
+  "path": "/api/v1/boundary/recompute",
+  "short": "Request fresh boundary analysis",
+  "desc": [
+   "Flags the boundary for recomputation on the next optimizer cycle. Boundary analysis is event-gated (only runs when changes_since_boundary exceeds threshold), so this forces a fresh run regardless."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_boundary_r','/api/v1/boundary/recompute','POST'"
+  ],
+  "other": [
+   "POST",
+   "AUTH"
+  ]
+ },
+ {
+  "cat": "Sensors (ADR-041) - 6-channel synthetic sensor pipeline",
+  "id": "ep_sens_list",
+  "method": "GET",
+  "path": "/api/v1/sensor/list",
+  "short": "Active sensor channels and driver info",
+  "desc": [
+   "Lists all active sensor channels with their names, driver types, sample rates, and health status. Default configuration: 6 synthetic channels at 10 Hz (temperature, humidity, pressure, vibration, power, compound)."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_sens_list','/api/v1/sensor/list','GET'"
+  ],
+  "other": [
+   "GET"
+  ]
+ },
+ {
+  "cat": "Sensors (ADR-041) - 6-channel synthetic sensor pipeline",
+  "id": "ep_sens_stream",
+  "method": "GET",
+  "path": "/api/v1/sensor/stream",
+  "short": "Latest raw sensor readings per channel",
+  "desc": [
+   "Returns the most recent sensor samples from each channel: raw value, quality code (0=good, 1=saturated, 2=timeout, 3=error), and timestamp. Updated at the driver's sample rate (default 10 Hz)."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_sens_stream','/api/v1/sensor/stream','GET'"
+  ],
+  "other": [
+   "GET"
+  ]
+ },
+ {
+  "cat": "Sensors (ADR-041) - 6-channel synthetic sensor pipeline",
+  "id": "ep_sens_store",
+  "method": "GET",
+  "path": "/api/v1/sensor/store/status",
+  "short": "Sensor embedding store metrics",
+  "desc": [
+   "Returns statistics about the sensor embedding store: total embeddings ingested, window buffer depth, and embedding dimension (5C + C*(C-1)/2 = 45-dim for 6 channels)."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_sens_store','/api/v1/sensor/store/status','GET'"
+  ],
+  "other": [
+   "GET"
+  ]
+ },
+ {
+  "cat": "Sensors (ADR-041) - 6-channel synthetic sensor pipeline",
+  "id": "ep_emb_latest",
+  "method": "GET",
+  "path": "/api/v1/sensor/embedding/latest",
+  "short": "Latest 45-dim sensor embedding vector",
+  "desc": [
+   "Returns the most recent sensor embedding: a 45-dimensional vector computed from the sliding window of raw samples. Components: 5 statistics per channel (mean, std, min, max, slope) + all pairwise cross-correlations."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_emb_latest','/api/v1/sensor/embedding/latest','GET'"
+  ],
+  "other": [
+   "GET"
+  ]
+ },
+ {
+  "cat": "Sensors (ADR-041) - 6-channel synthetic sensor pipeline",
+  "id": "ep_emb_cfg",
+  "method": "GET",
+  "path": "/api/v1/sensor/embedding/config",
+  "short": "Embedding pipeline configuration",
+  "desc": [
+   "Returns the embedding pipeline config: window size, hop size, normalization method (EMA), and feature extraction parameters."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_emb_cfg','/api/v1/sensor/embedding/config','GET'"
+  ],
+  "other": [
+   "GET"
+  ]
+ },
+ {
+  "cat": "Sensors (ADR-041) - 6-channel synthetic sensor pipeline",
+  "id": "ep_drift",
+  "method": "GET",
+  "path": "/api/v1/sensor/drift/status",
+  "short": "Real-time concept drift detection",
+  "desc": [
+   "Returns drift detection status from three detectors: Page-Hinkley (mean shift), ADWIN (distribution change), and Reservoir ESN (64-neuron echo state network for nonlinear drift). Reports drift_detected, severity, and per-detector state."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_drift','/api/v1/sensor/drift/status','GET'"
+  ],
+  "other": [
+   "GET"
+  ]
+ },
+ {
+  "cat": "Sensors (ADR-041) - 6-channel synthetic sensor pipeline",
+  "id": "ep_drift_h",
+  "method": "GET",
+  "path": "/api/v1/sensor/drift/history",
+  "short": "Recent drift events with timestamps",
+  "desc": [
+   "Returns the ring buffer of recent drift events: which detector fired, when, severity, and affected channels. Useful for diagnosing sensor degradation over time."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_drift_h','/api/v1/sensor/drift/history','GET'"
+  ],
+  "other": [
+   "GET"
+  ]
+ },
+ {
+  "cat": "Sensors (ADR-041) - 6-channel synthetic sensor pipeline",
+  "id": "ep_actuators",
+  "method": "GET",
+  "path": "/api/v1/sensor/actuators",
+  "short": "Available actuator outputs and state",
+  "desc": [
+   "Lists all configured actuator outputs (GPIO, PWM) with their current state (active/inactive), duty cycle, and recent event history. Actuators are fired by reflex rules in response to sensor conditions."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_actuators','/api/v1/sensor/actuators','GET'"
+  ],
+  "other": [
+   "GET"
+  ]
+ },
+ {
+  "cat": "Sensors (ADR-041) - 6-channel synthetic sensor pipeline",
+  "id": "ep_reflex",
+  "method": "GET",
+  "path": "/api/v1/sensor/reflex/rules",
+  "short": "Reflex arc rules: sensor-to-actuator mappings",
+  "desc": [
+   "Returns the reflex arc rules that map sensor conditions to actuator actions. Rules have triggers (threshold, drift, fragility), actions (fire, release, PWM), cooldown periods, and priority ordering. Safety-first: fragility checks run before boundary analysis."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_reflex','/api/v1/sensor/reflex/rules','GET'"
+  ],
+  "other": [
+   "GET"
+  ]
+ },
+ {
+  "cat": "Sensors (ADR-041) - 6-channel synthetic sensor pipeline",
+  "id": "ep_coproc",
+  "method": "GET",
+  "path": "/api/v1/sensor/coprocessor/status",
+  "short": "Hyperdimensional coprocessor state",
+  "desc": [
+   "Returns the HD gate coprocessor status: 1024-bit hyperdimensional hash baseline, popcount-based anomaly threshold, and gate pass/fail statistics. The HD gate screens sensor embeddings before they reach the main store."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_coproc','/api/v1/sensor/coprocessor/status','GET'"
+  ],
+  "other": [
+   "GET"
+  ]
+ },
+ {
+  "cat": "Sensors (ADR-041) - 6-channel synthetic sensor pipeline",
+  "id": "ep_gpio",
+  "method": "GET",
+  "path": "/api/v1/sensor/gpio/pins",
+  "short": "GPIO pin layout and assignments",
+  "desc": [
+   "Returns the GPIO pin map: which pins are assigned to sensors (input) vs actuators (output), their current direction, pull-up/down state, and driver association."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_gpio','/api/v1/sensor/gpio/pins','GET'"
+  ],
+  "other": [
+   "GET"
+  ]
+ },
+ {
+  "cat": "Temporal Coherence (ADR-042) - Phase detection and structural stability",
+  "id": "ep_coh_profile",
+  "method": "GET",
+  "path": "/api/v1/coherence/profile",
+  "short": "Current temporal coherence profile",
+  "desc": [
+   "Returns the temporal coherence score (0.0=incoherent, 1.0=perfectly coherent), computed from time-slice similarity across the kNN graph. Includes slice count, profile age, and cold-start status (partial profile from 3+ slices, full at 60)."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_coh_profile','/api/v1/coherence/profile','GET'"
+  ],
+  "other": [
+   "GET"
+  ]
+ },
+ {
+  "cat": "Temporal Coherence (ADR-042) - Phase detection and structural stability",
+  "id": "ep_coh_hist",
+  "method": "GET",
+  "path": "/api/v1/coherence/profile/history",
+  "short": "Last 10 temporal profiles (ring buffer)",
+  "desc": [
+   "Returns the profile history ring buffer (max 10 entries). Each entry has a coherence score and timestamp, enabling trend analysis. Profiles are recomputed every 5 time slices (configurable)."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_coh_hist','/api/v1/coherence/profile/history','GET'"
+  ],
+  "other": [
+   "GET"
+  ]
+ },
+ {
+  "cat": "Temporal Coherence (ADR-042) - Phase detection and structural stability",
+  "id": "ep_coh_phases",
+  "method": "GET",
+  "path": "/api/v1/coherence/phases",
+  "short": "Detected phase boundaries with persistence",
+  "desc": [
+   "Returns detected phase boundaries in the temporal profile. Boundaries must persist across N consecutive recomputes to be reported (prevents false positives). Each boundary includes its time index, magnitude, and persistence count."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_coh_phases','/api/v1/coherence/phases','GET'"
+  ],
+  "other": [
+   "GET"
+  ]
+ },
+ {
+  "cat": "Temporal Coherence (ADR-042) - Phase detection and structural stability",
+  "id": "ep_coh_orphans",
+  "method": "GET",
+  "path": "/api/v1/coherence/orphans",
+  "short": "Vectors with no kNN connections",
+  "desc": [
+   "Lists vectors that have no connections in the kNN graph (orphans). These vectors are structurally isolated and may indicate data quality issues or the need for compaction."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_coh_orphans','/api/v1/coherence/orphans','GET'"
+  ],
+  "other": [
+   "GET"
+  ]
+ },
+ {
+  "cat": "Temporal Coherence (ADR-042) - Phase detection and structural stability",
+  "id": "ep_coh_cfg",
+  "method": "PUT",
+  "path": "/api/v1/coherence/config",
+  "short": "Update temporal coherence parameters",
+  "desc": [
+   "Updates the coherence subsystem config. slices_per_recompute controls how often the profile is rebuilt (lower = more responsive, higher = more stable)."
+  ],
+  "body": [
+   "{\"slices_per_recompute\":5}"
+  ],
+  "inputs": [],
+  "fire": [
+   "'ep_coh_cfg','/api/v1/coherence/config','PUT',document.getElementById('b_ep_coh_cfg'"
+  ],
+  "other": [
+   "PUT",
+   "AUTH"
+  ]
+ },
+ {
+  "cat": "Thermal / Overclock (ADR-043) - DVFS governor with demand-aware frequency scaling",
+  "id": "ep_th_state",
+  "method": "GET",
+  "path": "/api/v1/thermal/state",
+  "short": "SoC temperature, thermal zone, CPU frequency",
+  "desc": [
+   "Returns real-time thermal state: SoC temperature (millidegrees on Linux, simulated on other platforms), thermal zone (Cool/Warm/Hot/Critical), current CPU frequency in MHz, temperature derivative (heating/cooling rate), and firmware throttle flags."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_th_state','/api/v1/thermal/state','GET'"
+  ],
+  "other": [
+   "GET"
+  ]
+ },
+ {
+  "cat": "Thermal / Overclock (ADR-043) - DVFS governor with demand-aware frequency scaling",
+  "id": "ep_th_gov",
+  "method": "GET",
+  "path": "/api/v1/thermal/governor",
+  "short": "Governor decision: demand level, target, ceiling",
+  "desc": [
+   "Returns the governor's last decision: current demand level (Idle/Background/Boost/TurboBurst/QueryActive), target frequency step, thermal ceiling, and whether a turbo burst is active. The governor runs at 1 Hz and makes 5-step decisions: firmware veto, thermal ceiling, predictive preemption, demand target, turbo management."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_th_gov','/api/v1/thermal/governor','GET'"
+  ],
+  "other": [
+   "GET"
+  ]
+ },
+ {
+  "cat": "Thermal / Overclock (ADR-043) - DVFS governor with demand-aware frequency scaling",
+  "id": "ep_th_telem",
+  "method": "GET",
+  "path": "/api/v1/thermal/telemetry",
+  "short": "Per-tick telemetry ring buffer",
+  "desc": [
+   "Returns the last N governor ticks with full state at each tick: temperature, zone, frequency, demand level, and decision reason. Useful for diagnosing thermal behavior and frequency transitions over time."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_th_telem','/api/v1/thermal/telemetry','GET'"
+  ],
+  "other": [
+   "GET"
+  ]
+ },
+ {
+  "cat": "Thermal / Overclock (ADR-043) - DVFS governor with demand-aware frequency scaling",
+  "id": "ep_th_silicon",
+  "method": "GET",
+  "path": "/api/v1/thermal/silicon-profile",
+  "short": "Per-chip stability test results",
+  "desc": [
+   "Returns the silicon characterization profile: for each frequency step [600, 1000, 1200, 1300 MHz], the number of test runs, pass/fail results, and the maximum stable frequency for this specific chip. Characterization runs 10x boundary analysis at each step and compares SHA-256 hashes."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_th_silicon','/api/v1/thermal/silicon-profile','GET'"
+  ],
+  "other": [
+   "GET"
+  ]
+ },
+ {
+  "cat": "Thermal / Overclock (ADR-043) - DVFS governor with demand-aware frequency scaling",
+  "id": "ep_th_acc",
+  "method": "GET",
+  "path": "/api/v1/thermal/accuracy",
+  "short": "Boosted vs baseline accuracy comparison",
+  "desc": [
+   "Compares boundary analysis results at stock frequency vs boosted frequency. If mismatch exceeds 1%, recommends downgrading max frequency. Tracks baseline and boosted min-cut values in rolling windows."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_th_acc','/api/v1/thermal/accuracy','GET'"
+  ],
+  "other": [
+   "GET"
+  ]
+ },
+ {
+  "cat": "Thermal / Overclock (ADR-043) - DVFS governor with demand-aware frequency scaling",
+  "id": "ep_th_dvfs",
+  "method": "GET",
+  "path": "/api/v1/thermal/dvfs-profile",
+  "short": "Learned DVFS voltage/stability profile",
+  "desc": [
+   "Returns the learned DVFS profile: voltage map per frequency step, recommended over-voltage settings, stable boot count, and whether the profile suggests voltage reduction is safe. Persisted to /var/lib/cognitum/dvfs-profile.json."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_th_dvfs','/api/v1/thermal/dvfs-profile','GET'"
+  ],
+  "other": [
+   "GET"
+  ]
+ },
+ {
+  "cat": "Thermal / Overclock (ADR-043) - DVFS governor with demand-aware frequency scaling",
+  "id": "ep_th_turbo",
+  "method": "GET",
+  "path": "/api/v1/thermal/turbo",
+  "short": "Turbo burst scheduler: active/cooldown/ready",
+  "desc": [
+   "Returns the turbo burst scheduler state: whether a burst is active, remaining ticks, cooldown status, and queued work items. Turbo bursts temporarily overclock for intensive operations (kNN rebuild, characterization) with automatic cooldown."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_th_turbo','/api/v1/thermal/turbo','GET'"
+  ],
+  "other": [
+   "GET"
+  ]
+ },
+ {
+  "cat": "Thermal / Overclock (ADR-043) - DVFS governor with demand-aware frequency scaling",
+  "id": "ep_th_coh",
+  "method": "GET",
+  "path": "/api/v1/thermal/coherence",
+  "short": "Frequency-phase correlation analysis",
+  "desc": [
+   "Returns the temporal-overclock coherence analysis: permutation test results checking whether CPU frequency changes correlate with phase boundary detection artifacts. Helps distinguish real phase transitions from overclock-induced noise."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_th_coh','/api/v1/thermal/coherence','GET'"
+  ],
+  "other": [
+   "GET"
+  ]
+ },
+ {
+  "cat": "Thermal / Overclock (ADR-043) - DVFS governor with demand-aware frequency scaling",
+  "id": "ep_th_cfg_g",
+  "method": "GET",
+  "path": "/api/v1/thermal/config",
+  "short": "Current governor configuration",
+  "desc": [
+   "Returns all governor config parameters: tick interval (ms), thermal EMA alpha, cool holdoff (seconds), max turbo duration (ticks), cooldown duration (ticks), demand holdoff thresholds, and hysteresis settings."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_th_cfg_g','/api/v1/thermal/config','GET'"
+  ],
+  "other": [
+   "GET"
+  ]
+ },
+ {
+  "cat": "Thermal / Overclock (ADR-043) - DVFS governor with demand-aware frequency scaling",
+  "id": "ep_th_stats",
+  "method": "GET",
+  "path": "/api/v1/thermal/stats",
+  "short": "Session statistics: zone/freq distribution",
+  "desc": [
+   "Cumulative session statistics: time spent in each thermal zone, frequency step distribution, total transitions, peak/min temperatures, turbo burst count and total turbo ticks. Resets on restart."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_th_stats','/api/v1/thermal/stats','GET'"
+  ],
+  "other": [
+   "GET"
+  ]
+ },
+ {
+  "cat": "Thermal / Overclock (ADR-043) - DVFS governor with demand-aware frequency scaling",
+  "id": "ep_th_char",
+  "method": "POST",
+  "path": "/api/v1/thermal/characterize",
+  "short": "Run silicon characterization test suite",
+  "desc": [
+   "Triggers a full silicon characterization: runs 10x boundary analysis at each of the 4 frequency steps [600, 1000, 1200, 1300 MHz], comparing SHA-256 partition hashes to determine the maximum stable overclock for this specific chip. Takes ~30s. Results are persisted."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_th_char','/api/v1/thermal/characterize','POST'"
+  ],
+  "other": [
+   "POST",
+   "AUTH"
+  ]
+ },
+ {
+  "cat": "Thermal / Overclock (ADR-043) - DVFS governor with demand-aware frequency scaling",
+  "id": "ep_th_boost",
+  "method": "POST",
+  "path": "/api/v1/thermal/boost",
+  "short": "Request a manual turbo burst",
+  "desc": [
+   "Requests a manual turbo burst for the specified number of ticks (1 tick = 1 second). The governor will boost to max stable frequency if thermal conditions allow. Automatically enters cooldown afterward. Max burst: 120 ticks."
+  ],
+  "body": [
+   "{\"ticks\":30}"
+  ],
+  "inputs": [],
+  "fire": [
+   "'ep_th_boost','/api/v1/thermal/boost','POST',document.getElementById('b_ep_th_boost'"
+  ],
+  "other": [
+   "POST",
+   "AUTH"
+  ]
+ },
+ {
+  "cat": "Thermal / Overclock (ADR-043) - DVFS governor with demand-aware frequency scaling",
+  "id": "ep_th_cfg_p",
+  "method": "PUT",
+  "path": "/api/v1/thermal/config",
+  "short": "Update governor config parameters",
+  "desc": [
+   "Updates governor configuration. Supports: tick_ms (governor tick interval), thermal_alpha (EMA smoothing), max_turbo_ticks, cooldown_ticks, and demand holdoff thresholds. Changes take effect on the next tick."
+  ],
+  "body": [
+   "{\"tick_ms\":1000}"
+  ],
+  "inputs": [],
+  "fire": [
+   "'ep_th_cfg_p','/api/v1/thermal/config','PUT',document.getElementById('b_ep_th_cfg_p'"
+  ],
+  "other": [
+   "PUT",
+   "AUTH"
+  ]
+ },
+ {
+  "cat": "Upgrade - Browser-mediated firmware updates",
+  "id": "ep_upg_status",
+  "method": "GET",
+  "path": "/api/v1/upgrade/status",
+  "short": "Current firmware version and build target",
+  "desc": [
+   "Returns the running firmware version, build target (e.g. arm-unknown-linux-gnueabihf), binary path on disk, and whether browser-mediated upgrade is supported on this platform (Linux only)."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_upg_status','/api/v1/upgrade/status','GET'"
+  ],
+  "other": [
+   "GET"
+  ]
+ },
+ {
+  "cat": "Upgrade - Browser-mediated firmware updates",
+  "id": "ep_upg_apply",
+  "method": "POST",
+  "path": "/api/v1/upgrade/apply",
+  "short": "Upload new binary to replace firmware",
+  "desc": [
+   "Accepts a raw binary upload (Content-Type: application/octet-stream, up to 16 MB). On Linux: validates ELF header, verifies Ed25519 signature if build key is provisioned, stages the binary at /var/lib/cognitum/staging/cognitum-agent.new, and triggers a transient root unit (cognitum-agent-swap-transient.service) via systemd-run that performs the atomic swap into /opt/cognitum/ outside the agent's ProtectSystem=strict sandbox, then restarts the service after 2 seconds."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_upg_apply','/api/v1/upgrade/apply','POST'"
+  ],
+  "other": [
+   "POST",
+   "AUTH"
+  ]
+ },
+ {
+  "cat": "Upgrade - Browser-mediated firmware updates",
+  "id": "ep_upg_check",
+  "method": "GET",
+  "path": "/api/v1/upgrade/check",
+  "short": "Check for available firmware updates",
+  "desc": [
+   "Returns current firmware version, build target, network connectivity, build key status, auto-update config, and available OTA methods."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_upg_check','/api/v1/upgrade/check','GET'"
+  ],
+  "other": [
+   "GET"
+  ]
+ },
+ {
+  "cat": "Upgrade - Browser-mediated firmware updates",
+  "id": "ep_ota_cfg",
+  "method": "GET",
+  "path": "/api/v1/ota/config",
+  "short": "Auto-update configuration",
+  "desc": [
+   "Returns OTA auto-update settings: enabled/disabled, check interval, update channel, last check time. POST to change settings (requires auth)."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_ota_cfg','/api/v1/ota/config','GET'"
+  ],
+  "other": [
+   "GET"
+  ]
+ },
+ {
+  "cat": "Upgrade - Browser-mediated firmware updates",
+  "id": "ep_ota_checknow",
+  "method": "POST",
+  "path": "/api/v1/ota/check-now",
+  "short": "Force an immediate auto-update check",
+  "desc": [
+   "Wakes the auto-update loop to fetch the GCS manifest, compare versions, and apply the update if newer. Returns 200 immediately; update runs asynchronously and will restart the service if applied. Requires enabled:true in OTA config."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_ota_checknow','/api/v1/ota/check-now','POST'"
+  ],
+  "other": [
+   "POST",
+   "AUTH"
+  ]
+ },
+ {
+  "cat": "Upgrade - Browser-mediated firmware updates",
+  "id": "ep_ota_log",
+  "method": "GET",
+  "path": "/api/v1/ota/log",
+  "short": "OTA update history",
+  "desc": [
+   "Returns the history of OTA updates applied to this device, including timestamps, versions, and SHA256 hashes."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_ota_log','/api/v1/ota/log','GET'"
+  ],
+  "other": [
+   "GET"
+  ]
+ },
+ {
+  "cat": "Delta / Delivery - Change stream and image export",
+  "id": "ep_delta_s",
+  "method": "GET",
+  "path": "/api/v1/delta/stream",
+  "short": "Recent change events (ingest/delete/compact)",
+  "desc": [
+   "Returns recent delta events: each ingest, delete, or compaction operation with timestamp, affected IDs, and epoch. Useful for building incremental sync clients that only fetch changes since a known epoch."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_delta_s','/api/v1/delta/stream','GET'"
+  ],
+  "other": [
+   "GET"
+  ]
+ },
+ {
+  "cat": "Delta / Delivery - Change stream and image export",
+  "id": "ep_delta_h",
+  "method": "GET",
+  "path": "/api/v1/delta/history",
+  "short": "Full delta history since boot",
+  "desc": [
+   "Returns the complete delta history since the agent started. Each entry includes the operation type, affected vector count, epoch before and after, and wall-clock timestamp."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_delta_h','/api/v1/delta/history','GET'"
+  ],
+  "other": [
+   "GET"
+  ]
+ },
+ {
+  "cat": "Delta / Delivery - Change stream and image export",
+  "id": "ep_delivery",
+  "method": "GET",
+  "path": "/api/v1/delivery/image",
+  "short": "Delivery image metadata for export",
+  "desc": [
+   "Returns metadata about the current store as a deliverable image: total vectors, dimension, file size, content hash, and epoch. Used by the delivery pipeline to package the store for distribution."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_delivery','/api/v1/delivery/image','GET'"
+  ],
+  "other": [
+   "GET"
+  ]
+ },
+ {
+  "cat": "Profiles",
+  "id": "ep_profiles",
+  "method": "GET",
+  "path": "/api/v1/profiles",
+  "short": "Named optimization profiles",
+  "desc": [
+   "Lists available optimization profiles. Profiles define different compaction strategies and kNN parameters for different workload types."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_profiles','/api/v1/profiles','GET'"
+  ],
+  "other": [
+   "GET"
+  ]
+ },
+ {
+  "cat": "Demo - Quick-start helpers",
+  "id": "ep_demo_coh",
+  "method": "GET",
+  "path": "/api/v1/demo/coherence",
+  "short": "Quick coherence health check",
+  "desc": [
+   "Lightweight coherence check: returns a simple ratio of live vectors to total capacity, vector count, and a pass/fail health indicator. Faster than the full temporal profile."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_demo_coh','/api/v1/demo/coherence','GET'"
+  ],
+  "other": [
+   "GET"
+  ]
+ },
+ {
+  "cat": "Demo - Quick-start helpers",
+  "id": "ep_demo_ingest",
+  "method": "POST",
+  "path": "/api/v1/demo/ingest-sample",
+  "short": "Ingest 100 random sample vectors",
+  "desc": [
+   "Generates and ingests 100 random vectors for testing. Useful for quickly populating the store to test queries, boundary analysis, and temporal coherence without writing a client."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_demo_ingest','/api/v1/demo/ingest-sample','POST'"
+  ],
+  "other": [
+   "POST"
+  ]
+ },
+ {
+  "cat": "Cognitive Container - Spectral graph analysis with tamper-evident receipts",
+  "id": "ep_cog_status",
+  "method": "GET",
+  "path": "/api/v1/cognitive/status",
+  "short": "Epoch, tick count, SCS score, chain validity",
+  "desc": [
+   "Returns the cognitive container's current state: epoch number, total ticks completed, latest spectral coherence score (SCS), and whether the receipt chain is valid. The container runs a cognitive tick every 30 seconds."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_cog_status','/api/v1/cognitive/status','GET'"
+  ],
+  "other": [
+   "GET"
+  ]
+ },
+ {
+  "cat": "Cognitive Container - Spectral graph analysis with tamper-evident receipts",
+  "id": "ep_cog_snapshot",
+  "method": "GET",
+  "path": "/api/v1/cognitive/snapshot",
+  "short": "Full container snapshot (graph edges, evidence)",
+  "desc": [
+   "Returns a complete snapshot of the cognitive container: spectral graph edges, accumulated evidence vectors, current SCS scores, slab memory usage, and configuration. Useful for debugging and offline analysis."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_cog_snapshot','/api/v1/cognitive/snapshot','GET'"
+  ],
+  "other": [
+   "GET"
+  ]
+ },
+ {
+  "cat": "Cognitive Container - Spectral graph analysis with tamper-evident receipts",
+  "id": "ep_cog_witness",
+  "method": "GET",
+  "path": "/api/v1/cognitive/witness",
+  "short": "Latest cognitive receipt + chain verification",
+  "desc": [
+   "Returns the most recent cognitive receipt from the secondary witness chain (SipHash-2-4). Includes the receipt hash, parent hash, tick number, SCS at that tick, and chain verification status."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_cog_witness','/api/v1/cognitive/witness','GET'"
+  ],
+  "other": [
+   "GET"
+  ]
+ },
+ {
+  "cat": "Cognitive Container - Spectral graph analysis with tamper-evident receipts",
+  "id": "ep_cog_chain",
+  "method": "GET",
+  "path": "/api/v1/cognitive/witness/chain",
+  "short": "All retained cognitive receipts",
+  "desc": [
+   "Returns all retained cognitive receipts (up to max_receipts, default 1000). Each receipt links to the previous via SipHash-2-4, forming a tamper-evident chain independent of the RVF store's XOR/add chain."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_cog_chain','/api/v1/cognitive/witness/chain','GET'"
+  ],
+  "other": [
+   "GET"
+  ]
+ },
+ {
+  "cat": "Cognitive Container - Spectral graph analysis with tamper-evident receipts",
+  "id": "ep_cog_tick",
+  "method": "POST",
+  "path": "/api/v1/cognitive/tick",
+  "short": "Force immediate cognitive tick",
+  "desc": [
+   "Forces an immediate cognitive tick outside the normal 30-second schedule. Computes spectral coherence on the current kNN graph, accumulates evidence, and appends a new receipt to the cognitive witness chain. Useful for testing or after bulk operations."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_cog_tick','/api/v1/cognitive/tick','POST'"
+  ],
+  "other": [
+   "POST",
+   "AUTH"
+  ]
+ },
+ {
+  "cat": "Cognitive Container - Spectral graph analysis with tamper-evident receipts",
+  "id": "ep_cog_config_g",
+  "method": "GET",
+  "path": "/api/v1/cognitive/config",
+  "short": "Current cognitive container configuration",
+  "desc": [
+   "Returns the cognitive container's configuration: whether it is enabled, tick interval (in optimizer cycles), slab size in bytes, and maximum retained receipts."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_cog_config_g','/api/v1/cognitive/config','GET'"
+  ],
+  "other": [
+   "GET"
+  ]
+ },
+ {
+  "cat": "Cognitive Container - Spectral graph analysis with tamper-evident receipts",
+  "id": "ep_cog_config_p",
+  "method": "PUT",
+  "path": "/api/v1/cognitive/config",
+  "short": "Update cognitive container configuration",
+  "desc": [
+   "Updates the cognitive container configuration. Supports: enabled (bool), tick_every_n_cycles (how often to tick relative to the optimizer loop), slab_size (memory slab in bytes), and max_receipts (receipt chain cap)."
+  ],
+  "body": [
+   "{\"enabled\":true,\"tick_every_n_cycles\":3,\"slab_size\":524288,\"max_receipts\":1000}"
+  ],
+  "inputs": [],
+  "fire": [
+   "'ep_cog_config_p','/api/v1/cognitive/config','PUT',document.getElementById('b_ep_cog_config_p'"
+  ],
+  "other": [
+   "PUT",
+   "AUTH"
+  ]
+ },
+ {
+  "cat": "Import / Export - RVF file import and store export",
+  "id": "ep_import",
+  "method": "POST",
+  "path": "/api/v1/store/import",
+  "short": "Import .rvf file from filesystem path",
+  "desc": [
+   "Imports vectors from an .rvf file on the filesystem. The file must be placed on the Pi first (via SCP or USB drive). Validates dimension match (rejects with 409 on mismatch) and deduplicates by content hash. Returns imported/rejected counts."
+  ],
+  "body": [
+   "{\"path\":\"/var/lib/cognitum/incoming/data.rvf\"}"
+  ],
+  "inputs": [],
+  "fire": [
+   "'ep_import','/api/v1/store/import','POST',document.getElementById('b_ep_import'"
+  ],
+  "other": [
+   "POST",
+   "AUTH"
+  ]
+ },
+ {
+  "cat": "Import / Export - RVF file import and store export",
+  "id": "ep_export",
+  "method": "POST",
+  "path": "/api/v1/store/export",
+  "short": "Export current store as .rvf file",
+  "desc": [
+   "Exports the current vector store as a new .rvf file at the specified path. Only live (non-deleted) vectors are included. The exported file can be imported by another Cognitum Seed or used for backup."
+  ],
+  "body": [
+   "{\"path\":\"/tmp/export.rvf\"}"
+  ],
+  "inputs": [],
+  "fire": [
+   "'ep_export','/api/v1/store/export','POST',document.getElementById('b_ep_export'"
+  ],
+  "other": [
+   "POST",
+   "AUTH"
+  ]
+ },
+ {
+  "cat": "Import / Export - RVF file import and store export",
+  "id": "ep_import_fmt",
+  "method": "GET",
+  "path": "/api/v1/store/import/formats",
+  "short": "Supported import formats and dimension info",
+  "desc": [
+   "Returns the list of supported import formats (currently .rvf only), the store's current dimension, and total vector count. Use this to verify compatibility before importing."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_import_fmt','/api/v1/store/import/formats','GET'"
+  ],
+  "other": [
+   "GET"
+  ]
+ },
+ {
+  "cat": "Security - SHA-256 witness, Ed25519 OTA, mTLS, rate limiting",
+  "id": "ep_sec_status",
+  "method": "GET",
+  "path": "/api/v1/security/status",
+  "short": "Auth method, protections, witness algorithm, build key",
+  "desc": [
+   "Returns comprehensive security status: authentication method (pairing/mTLS), witness hash algorithm (sha256), build key presence, rate limiter state, path validation, and boot integrity overview."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_sec_status','/api/v1/security/status','GET'"
+  ],
+  "other": [
+   "GET"
+  ]
+ },
+ {
+  "cat": "Security - SHA-256 witness, Ed25519 OTA, mTLS, rate limiting",
+  "id": "ep_sec_buildkey",
+  "method": "GET",
+  "path": "/api/v1/security/build-key",
+  "short": "Build key configuration and public key hex",
+  "desc": [
+   "Returns whether a build key is configured and the hex-encoded public key. When configured, firmware updates require a valid Ed25519 signature matching this key."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_sec_buildkey','/api/v1/security/build-key','GET'"
+  ],
+  "other": [
+   "GET"
+  ]
+ },
+ {
+  "cat": "Security - SHA-256 witness, Ed25519 OTA, mTLS, rate limiting",
+  "id": "ep_sec_buildkey_prov",
+  "method": "POST",
+  "path": "/api/v1/security/build-key",
+  "short": "Provision Ed25519 build key for OTA signing",
+  "desc": [
+   "Provision the Ed25519 public key used to verify firmware signatures. Requires both bearer token auth AND localhost access (physical USB). Body: {\"public_key_hex\":\"...64 hex chars...\"}. Once set, all OTA updates must be signed with the matching private key."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_sec_buildkey_prov','/api/v1/security/build-key','POST'"
+  ],
+  "other": [
+   "POST",
+   "AUTH+LOCAL"
+  ]
+ },
+ {
+  "cat": "Security - SHA-256 witness, Ed25519 OTA, mTLS, rate limiting",
+  "id": "ep_fw_status",
+  "method": "GET",
+  "path": "/api/v1/firmware/status",
+  "short": "A/B slot info, boot count, rollback state",
+  "desc": [
+   "Returns firmware slot layout (A/B), current active slot, boot count, and whether automatic rollback is available. Part of the sealed appliance (ADR-045) firmware management."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_fw_status','/api/v1/firmware/status','GET'"
+  ],
+  "other": [
+   "GET"
+  ]
+ },
+ {
+  "cat": "Security - SHA-256 witness, Ed25519 OTA, mTLS, rate limiting",
+  "id": "ep_fw_update",
+  "method": "POST",
+  "path": "/api/v1/firmware/update",
+  "short": "Ed25519-verified OTA firmware update",
+  "desc": [
+   "Upload new firmware binary with Ed25519 signature verification. Two modes: (1) detached signature via X-Signature header (hex-encoded), or (2) inline with X-Signed: true header where last 64 bytes are the signature. Writes to inactive slot and reboots."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_fw_update','/api/v1/firmware/update','POST'"
+  ],
+  "other": [
+   "POST",
+   "AUTH"
+  ]
+ },
+ {
+  "cat": "Security - SHA-256 witness, Ed25519 OTA, mTLS, rate limiting",
+  "id": "ep_boot",
+  "method": "GET",
+  "path": "/api/v1/boot/measurements",
+  "short": "Measured boot hashes and integrity",
+  "desc": [
+   "Returns SHA-256 measurements of boot components (kernel, rootfs, agent binary) for software-based measured boot. Allows verification that the running system matches expected hashes."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_boot','/api/v1/boot/measurements','GET'"
+  ],
+  "other": [
+   "GET"
+  ]
+ },
+ {
+  "cat": "Sync & Swarm - Epoch-based delta sync and peer discovery",
+  "id": "ep_sync_pull",
+  "method": "GET",
+  "path": "/api/v1/store/sync?since_epoch=N",
+  "short": "Delta pull \u2014 only changes since epoch N",
+  "desc": [
+   "Returns vectors added and IDs deleted since the given epoch. Omit since_epoch for a full sync (backward compatible). Response includes is_delta: true, vectors, deletions, and current_epoch."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_sync_pull','/api/v1/store/sync?since_epoch=0','GET'"
+  ],
+  "other": [
+   "GET"
+  ]
+ },
+ {
+  "cat": "Sync & Swarm - Epoch-based delta sync and peer discovery",
+  "id": "ep_sync_push",
+  "method": "POST",
+  "path": "/api/v1/store/sync",
+  "short": "Delta push \u2014 ingest vectors and deletions from peer",
+  "desc": [
+   "Push vectors and deletions from a peer device. Accepts vectors, deletions, source_device_id, and source_epoch. Ingests via batch, applies deletions, records peer sync state."
+  ],
+  "body": [
+   "{\"vectors\":[],\"deletions\":[],\"source_device_id\":\"peer-uuid\",\"source_epoch\":0}"
+  ],
+  "inputs": [],
+  "fire": [
+   "'ep_sync_push','/api/v1/store/sync','POST',document.getElementById('b_ep_sync_push'"
+  ],
+  "other": [
+   "POST",
+   "AUTH"
+  ]
+ },
+ {
+  "cat": "Sync & Swarm - Epoch-based delta sync and peer discovery",
+  "id": "ep_swarm_status",
+  "method": "GET",
+  "path": "/api/v1/swarm/status",
+  "short": "Peer count, discovery state, current epoch",
+  "desc": [
+   "Returns the swarm status: device ID, number of known peers, whether discovery is active, current epoch, total vectors, and uptime."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_swarm_status','/api/v1/swarm/status','GET'"
+  ],
+  "other": [
+   "GET"
+  ]
+ },
+ {
+  "cat": "Sync & Swarm - Epoch-based delta sync and peer discovery",
+  "id": "ep_swarm_peers",
+  "method": "GET",
+  "path": "/api/v1/swarm/peers",
+  "short": "List known peers",
+  "desc": [
+   "Returns all known peers with their addresses, last-seen timestamps, and sync state. Alias for /api/v1/peers."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_swarm_peers','/api/v1/swarm/peers','GET'"
+  ],
+  "other": [
+   "GET"
+  ]
+ },
+ {
+  "cat": "WiFi - Wireless network management",
+  "id": "ep_wifi_status",
+  "method": "GET",
+  "path": "/api/v1/wifi/status",
+  "short": "WiFi connection state",
+  "desc": [
+   "Returns current WiFi connection status, SSID, signal strength, and IP address if connected."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_wifi_status','/api/v1/wifi/status','GET'"
+  ],
+  "other": [
+   "GET"
+  ]
+ },
+ {
+  "cat": "WiFi - Wireless network management",
+  "id": "ep_wifi_scan",
+  "method": "GET",
+  "path": "/api/v1/wifi/scan",
+  "short": "Scan for available networks",
+  "desc": [
+   "Scans for visible WiFi networks and returns SSIDs, signal strength, and security type. Returns empty list in virtual mode."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_wifi_scan','/api/v1/wifi/scan','GET'"
+  ],
+  "other": [
+   "GET"
+  ]
+ },
+ {
+  "cat": "WiFi - Wireless network management",
+  "id": "ep_wifi_connect",
+  "method": "POST",
+  "path": "/api/v1/wifi/connect",
+  "short": "Connect to a WiFi network",
+  "desc": [
+   "Connect to a WiFi network by SSID and password. Requires pairing. On success, the device will be reachable at cognitum.local via mDNS."
+  ],
+  "body": [
+   "{\"ssid\":\"MyNetwork\",\"password\":\"secret\"}"
+  ],
+  "inputs": [],
+  "fire": [
+   "'ep_wifi_connect','/api/v1/wifi/connect','POST',document.getElementById('b_ep_wifi_connect'"
+  ],
+  "other": [
+   "POST",
+   "AUTH"
+  ]
+ },
+ {
+  "cat": "Mesh Overlay - Secure peer-to-peer connectivity (ADR-084)",
+  "id": "ep_mesh_status",
+  "method": "GET",
+  "path": "/api/v1/mesh/status",
+  "short": "Overlay status: registration, NAT type, connected peers",
+  "desc": [
+   "Returns mesh overlay status: registration state with control plane, overlay IP (100.64.x.x), public endpoint from STUN, NAT type classification, connected peer count, bytes sent/received, binary hash for attestation, and uptime."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_mesh_status','/api/v1/mesh/status','GET'"
+  ],
+  "other": [
+   "GET"
+  ]
+ },
+ {
+  "cat": "Mesh Overlay - Secure peer-to-peer connectivity (ADR-084)",
+  "id": "ep_mesh_peers",
+  "method": "GET",
+  "path": "/api/v1/mesh/peers",
+  "short": "List connected mesh peers with overlay IPs and state",
+  "desc": [
+   "Returns all mesh peers discovered via the control plane. Each peer includes device_id, hostname, overlay IP, connection state (IDLE/PROBING/DIRECT/RELAYED), latency, and bytes transferred. Peers are added from control plane heartbeat responses."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_mesh_peers','/api/v1/mesh/peers','GET'"
+  ],
+  "other": [
+   "GET"
+  ]
+ },
+ {
+  "cat": "Mesh Overlay - Secure peer-to-peer connectivity (ADR-084)",
+  "id": "ep_mesh_security",
+  "method": "GET",
+  "path": "/api/v1/mesh/security",
+  "short": "Security config, feature flags, and all 7 disable methods",
+  "desc": [
+   "Shows mesh security posture: enabled state, remote access flag, 0-RTT setting, control plane connectivity, relay config, max peers, connected count, and all 7 methods to disable mesh (CLI flags, config file, runtime API, systemd)."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_mesh_security','/api/v1/mesh/security','GET'"
+  ],
+  "other": [
+   "GET"
+  ]
+ },
+ {
+  "cat": "Mesh Overlay - Secure peer-to-peer connectivity (ADR-084)",
+  "id": "ep_mesh_disable",
+  "method": "POST",
+  "path": "/api/v1/mesh/disable",
+  "short": "Disable mesh at runtime (localhost only)",
+  "desc": [
+   "Immediately disables the mesh overlay without restarting the agent. Only accessible from localhost (127.0.0.1) or USB (169.254.42.x). Re-enable with POST /api/v1/mesh/enable."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_mesh_disable','/api/v1/mesh/disable','POST'"
+  ],
+  "other": [
+   "POST"
+  ]
+ },
+ {
+  "cat": "Cog Store - Application modules (88 cogs available) \u2022 Open Store \u2192",
+  "id": "ep_apps",
+  "method": "GET",
+  "path": "/api/v1/apps",
+  "short": "List installed cogs with status and PID",
+  "desc": [
+   "Returns all installed cogs in /var/lib/cognitum/apps/. Each entry includes cog ID, installed status, running state, PID (if active), and binary path. Max 3 concurrent cogs enforced."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_apps','/api/v1/apps','GET'"
+  ],
+  "other": [
+   "GET"
+  ]
+ },
+ {
+  "cat": "Cog Store - Application modules (88 cogs available) \u2022 Open Store \u2192",
+  "id": "ep_apps_available",
+  "method": "GET",
+  "path": "/api/v1/apps/available",
+  "short": "Browse 88 cogs from cloud registry",
+  "desc": [
+   "Fetches the live cog registry from storage.googleapis.com/cognitum-apps/app-registry.json. Returns 88 cogs across categories: health, security, industrial, smart home, AI/ML, trading. Each includes name, description, version, size, and difficulty. Requires internet (WiFi)."
+  ],
+  "body": [],
+  "inputs": [],
+  "fire": [
+   "'ep_apps_available','/api/v1/apps/available','GET'"
+  ],
+  "other": [
+   "GET"
+  ]
+ },
+ {
+  "cat": "Cog Store - Application modules (88 cogs available) \u2022 Open Store \u2192",
+  "id": "ep_apps_install",
+  "method": "POST",
+  "path": "/api/v1/apps/install",
+  "short": "Install a cog from cloud",
+  "desc": [
+   "Downloads and installs a cog binary from the cloud registry. Requires pairing. The cog is saved to /var/lib/cognitum/apps/{id}/ and can be started with POST /api/v1/apps/{id}/start."
+  ],
+  "body": [
+   "{\"id\":\"presence\"}"
+  ],
+  "inputs": [],
+  "fire": [
+   "'ep_apps_install','/api/v1/apps/install','POST',document.getElementById('b_ep_apps_install'"
+  ],
+  "other": [
+   "POST",
+   "AUTH"
+  ]
+ }
+]
