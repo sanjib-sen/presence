@@ -18,6 +18,17 @@ so the log can be verified later.
 
 No accuracy figures exist yet. The latest research update is in [`Research/`](Research/).
 
+## Research scope
+
+| Direction | Question |
+|---|---|
+| A. Provable, camera-free occupancy | Can occupancy evidence be produced that a third party can verify, with the Seed signing what was actually measured? |
+| B. The Seed's analytics as a change detector | Do the Seed's built-in structure and drift measures track real changes in a room? |
+| C. An agent that wakes on anomalies | Can a small on-device detector decide when a large language model is worth calling? |
+| D. Locating a person by zone | With 4 to 6 boards, can comparison with the empty room tell which part of the room a person is in? |
+
+Details, status and next steps for each are in the latest file under [`Research/`](Research/).
+
 ## Hardware
 
 | Item | Detail |

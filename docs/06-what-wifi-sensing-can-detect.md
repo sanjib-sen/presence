@@ -82,6 +82,15 @@ Two cautions on going higher:
 Boards must be ESP32-S3 with 8 MB flash. The two here are Seeed XIAO ESP32-S3, which need their external antenna
 attached.
 
+### Locating a person, not just detecting one
+
+Telling which part of the room a person is in needs more than coverage. If every board measures only its link to one
+router, all the lines start at the router like the spokes of a wheel: that shows which spoke a person is near, but not
+how far along it. To locate someone, the lines have to cross, which means either boards that also measure each other
+or a second access point on the opposite side of the room. With 4 to 6 boards and crossing lines, a realistic target
+is telling apart roughly 4 to 9 zones for one person. This is proposed work and has not been tested here; see
+direction D in `Research/2026-10-06-update.md`.
+
 ## 6. Setting up the room for the best result
 
 ### Hardware
