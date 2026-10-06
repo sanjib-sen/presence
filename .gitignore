@@ -23,3 +23,8 @@ docs/raw/github/cognitum-claude-plugin/
 docs/raw/github/.github/
 
 # Captures (*.bin), logs (*.csv, *.jsonl, *.log), firmware images and backups are kept on purpose.
+
+# Bundled third-party search library from the vendor website. Not documentation, and it
+# trips GitHub's secret scanner (a 32-character string near the word "mistral").
+docs/raw/website/chunks/team-search.worker-*.js
+docs/raw/website/extracted/team-search.worker-*.txt
