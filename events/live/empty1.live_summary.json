@@ -1,0 +1,164 @@
+{
+ "name": "empty1",
+ "records": 177,
+ "records_verified": true,
+ "fast_sampling": {
+  "1": {
+   "windows": 40,
+   "router_frames_per_window_fast": 79.22,
+   "router_frames_per_window_normal": 32.46,
+   "packets": 3572,
+   "packets_marked_fast": 3572,
+   "one_second_readings": 80,
+   "usable_one_second_readings": 80
+  },
+  "2": {
+   "windows": 40,
+   "router_frames_per_window_fast": 73.65,
+   "router_frames_per_window_normal": 32.43,
+   "packets": 3675,
+   "packets_marked_fast": 3675,
+   "one_second_readings": 80,
+   "usable_one_second_readings": 80
+  },
+  "3": {
+   "windows": 40,
+   "router_frames_per_window_fast": 72.88,
+   "router_frames_per_window_normal": 34.09,
+   "packets": 3656,
+   "packets_marked_fast": 3656,
+   "one_second_readings": 80,
+   "usable_one_second_readings": 80
+  },
+  "4": {
+   "windows": 37,
+   "router_frames_per_window_fast": 30.16,
+   "router_frames_per_window_normal": 29.63,
+   "packets": 1459,
+   "packets_marked_fast": 1459,
+   "one_second_readings": 80,
+   "usable_one_second_readings": 7
+  }
+ },
+ "investigations": 23,
+ "scored": 19,
+ "not_scored": {
+  "flag 'silent' with label 'empty' has no defined truth": 4
+ },
+ "methods": {
+  "rule": {
+   "right": 12,
+   "of": 19,
+   "unknown": 0,
+   "by_cause": {
+    "transient_noise": [
+     9,
+     16
+    ],
+    "faulty_hardware": [
+     3,
+     3
+    ]
+   },
+   "faults_found": [
+    3,
+    3
+   ],
+   "fine_boards_blamed": [
+    0,
+    16
+   ],
+   "tool_calls_mean": 4.37,
+   "seconds_mean": 5.05
+  },
+  "policy": {
+   "right": 17,
+   "of": 19,
+   "unknown": 0,
+   "by_cause": {
+    "transient_noise": [
+     15,
+     16
+    ],
+    "faulty_hardware": [
+     2,
+     3
+    ]
+   },
+   "faults_found": [
+    2,
+    3
+   ],
+   "fine_boards_blamed": [
+    0,
+    16
+   ],
+   "tool_calls_mean": 3.11,
+   "seconds_mean": 1.58
+  },
+  "agent": {
+   "right": 19,
+   "of": 19,
+   "unknown": 0,
+   "by_cause": {
+    "transient_noise": [
+     16,
+     16
+    ],
+    "faulty_hardware": [
+     3,
+     3
+    ]
+   },
+   "faults_found": [
+    3,
+    3
+   ],
+   "fine_boards_blamed": [
+    0,
+    16
+   ],
+   "tool_calls_mean": 4.89,
+   "seconds_mean": 16.21
+  }
+ },
+ "agent_all_investigations": {
+  "n": 23,
+  "seconds_mean": 17.0,
+  "seconds_max": 31.3,
+  "tool_calls_mean": 4.96,
+  "tools": {
+   "compare_sensors": 38,
+   "get_recent_evidence": 47,
+   "request_observation_window": 14,
+   "request_fast_sampling": 14,
+   "check_sensor_health": 1
+  },
+  "waited": 14,
+  "used_fast_sampling": 12,
+  "unsupported_conclusions": 0,
+  "answered_unknown": 2,
+  "cost_total": 0.48
+ },
+ "rule_and_agent_same_answer": [
+  14,
+  23
+ ],
+ "mcnemar": {
+  "policy vs rule": [
+   6,
+   1,
+   0.125
+  ],
+  "agent vs rule": [
+   7,
+   0,
+   0.0156
+  ],
+  "agent vs policy": [
+   2,
+   0,
+   0.5
+  ]
+ }
+}

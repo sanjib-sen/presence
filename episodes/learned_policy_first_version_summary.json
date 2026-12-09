@@ -1,0 +1,166 @@
+{
+ "n": 146,
+ "loso": {
+  "right": 70,
+  "calls_mean": 2.952054794520548,
+  "cost_per_fold": {
+   "interleave1": 0.05,
+   "live1": 0.05,
+   "placement1": 0.02,
+   "seed1": 0.0
+  },
+  "by_session": {
+   "interleave1": [
+    26,
+    46
+   ],
+   "live1": [
+    17,
+    25
+   ],
+   "placement1": [
+    27,
+    43
+   ],
+   "seed1": [
+    0,
+    32
+   ]
+  },
+  "by_cause": {
+   "real_person": [
+    8,
+    28
+   ],
+   "not_in_view": [
+    23,
+    29
+   ],
+   "transient_noise": [
+    0,
+    16
+   ],
+   "faulty_hardware": [
+    16,
+    43
+   ],
+   "stuck_or_replayed": [
+    18,
+    18
+   ],
+   "false_report": [
+    5,
+    12
+   ]
+  },
+  "calls_dist": {
+   "1": 13,
+   "2": 22,
+   "3": 82,
+   "4": 17,
+   "5": 12
+  },
+  "waited": 53,
+  "confusion": {
+   "false_report": {
+    "not_in_view": 4,
+    "real_person": 2,
+    "false_report": 5,
+    "faulty_hardware": 1
+   },
+   "faulty_hardware": {
+    "real_person": 10,
+    "faulty_hardware": 16,
+    "transient_noise": 4,
+    "not_in_view": 1,
+    "false_report": 12
+   },
+   "not_in_view": {
+    "not_in_view": 23,
+    "false_report": 6
+   },
+   "real_person": {
+    "real_person": 8,
+    "faulty_hardware": 6,
+    "transient_noise": 8,
+    "false_report": 6
+   },
+   "stuck_or_replayed": {
+    "stuck_or_replayed": 18
+   },
+   "transient_noise": {
+    "real_person": 14,
+    "faulty_hardware": 2
+   }
+  },
+  "blame": {
+   "faults_found": 52,
+   "fine_blamed": 20,
+   "real_person_blamed": 6,
+   "blocked_blamed": 6
+  }
+ },
+ "tradeoff": [
+  {
+   "cost": 0.0,
+   "right": 70,
+   "calls_mean": 3.3904109589041096
+  },
+  {
+   "cost": 0.005,
+   "right": 71,
+   "calls_mean": 3.232876712328767
+  },
+  {
+   "cost": 0.01,
+   "right": 71,
+   "calls_mean": 3.1027397260273974
+  },
+  {
+   "cost": 0.02,
+   "right": 71,
+   "calls_mean": 3.1027397260273974
+  },
+  {
+   "cost": 0.03,
+   "right": 69,
+   "calls_mean": 2.787671232876712
+  },
+  {
+   "cost": 0.05,
+   "right": 71,
+   "calls_mean": 2.5684931506849313
+  }
+ ],
+ "tenfold": {
+  "right_mean": 115.6,
+  "right_min": 107,
+  "right_max": 124,
+  "calls_mean": 3.4585616438356164
+ },
+ "compare": {
+  "rule": [
+   103,
+   44,
+   11,
+   8.699371704778969e-06
+  ],
+  "llm": [
+   80,
+   41,
+   31,
+   0.28878428041410487
+  ],
+  "agent": [
+   97,
+   37,
+   10,
+   9.848878492846325e-05
+  ]
+ },
+ "final": {
+  "cost": 0.05,
+  "fit": 136,
+  "calls_mean": 2.6095890410958904
+ }
+}

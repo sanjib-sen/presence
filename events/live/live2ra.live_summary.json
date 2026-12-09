@@ -1,0 +1,188 @@
+{
+ "name": "live2ra",
+ "records": 231,
+ "records_verified": true,
+ "fast_sampling": {
+  "1": {
+   "windows": 3,
+   "router_frames_per_window_fast": 89.0,
+   "router_frames_per_window_normal": 53.13,
+   "packets": 291,
+   "packets_marked_fast": 291,
+   "one_second_readings": 6,
+   "usable_one_second_readings": 6
+  },
+  "2": {
+   "windows": 3,
+   "router_frames_per_window_fast": 93.67,
+   "router_frames_per_window_normal": 61.04,
+   "packets": 281,
+   "packets_marked_fast": 281,
+   "one_second_readings": 6,
+   "usable_one_second_readings": 6
+  },
+  "3": {
+   "windows": 6,
+   "router_frames_per_window_fast": 85.5,
+   "router_frames_per_window_normal": 58.55,
+   "packets": 583,
+   "packets_marked_fast": 583,
+   "one_second_readings": 12,
+   "usable_one_second_readings": 12
+  },
+  "4": {
+   "windows": 3,
+   "router_frames_per_window_fast": 63.33,
+   "router_frames_per_window_normal": 54.06,
+   "packets": 191,
+   "packets_marked_fast": 191,
+   "one_second_readings": 6,
+   "usable_one_second_readings": 6
+  }
+ },
+ "investigations": 28,
+ "scored": 17,
+ "not_scored": {
+  "no steady label over the six readings": 10,
+  "the next readings did not arrive": 1
+ },
+ "methods": {
+  "rule": {
+   "right": 17,
+   "of": 17,
+   "unknown": 0,
+   "by_cause": {
+    "real_person": [
+     2,
+     2
+    ],
+    "not_in_view": [
+     10,
+     10
+    ],
+    "transient_noise": [
+     1,
+     1
+    ],
+    "faulty_hardware": [
+     4,
+     4
+    ]
+   },
+   "faults_found": [
+    4,
+    4
+   ],
+   "fine_boards_blamed": [
+    0,
+    13
+   ],
+   "tool_calls_mean": 4.06,
+   "seconds_mean": 4.59
+  },
+  "policy": {
+   "right": 10,
+   "of": 17,
+   "unknown": 0,
+   "by_cause": {
+    "real_person": [
+     0,
+     2
+    ],
+    "not_in_view": [
+     7,
+     10
+    ],
+    "transient_noise": [
+     1,
+     1
+    ],
+    "faulty_hardware": [
+     2,
+     4
+    ]
+   },
+   "faults_found": [
+    2,
+    4
+   ],
+   "fine_boards_blamed": [
+    3,
+    13
+   ],
+   "tool_calls_mean": 3.0,
+   "seconds_mean": 4.94
+  },
+  "agent": {
+   "right": 16,
+   "of": 17,
+   "unknown": 0,
+   "by_cause": {
+    "real_person": [
+     2,
+     2
+    ],
+    "not_in_view": [
+     9,
+     10
+    ],
+    "transient_noise": [
+     1,
+     1
+    ],
+    "faulty_hardware": [
+     4,
+     4
+    ]
+   },
+   "faults_found": [
+    4,
+    4
+   ],
+   "fine_boards_blamed": [
+    0,
+    13
+   ],
+   "tool_calls_mean": 4.71,
+   "seconds_mean": 11.24
+  }
+ },
+ "agent_all_investigations": {
+  "n": 28,
+  "seconds_mean": 12.48,
+  "seconds_max": 31.5,
+  "tool_calls_mean": 4.82,
+  "tools": {
+   "compare_sensors": 50,
+   "get_recent_evidence": 56,
+   "request_observation_window": 26,
+   "request_fast_sampling": 3
+  },
+  "waited": 25,
+  "used_fast_sampling": 2,
+  "unsupported_conclusions": 0,
+  "answered_unknown": 1,
+  "cost_total": 0.5
+ },
+ "rule_and_agent_same_answer": [
+  24,
+  27
+ ],
+ "mcnemar": {
+  "policy vs rule": [
+   0,
+   7,
+   0.0156
+  ],
+  "agent vs rule": [
+   0,
+   1,
+   1.0
+  ],
+  "agent vs policy": [
+   7,
+   1,
+   0.0703
+  ]
+ }
+}

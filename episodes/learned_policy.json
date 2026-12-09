@@ -1,0 +1,183 @@
+{
+ "cost": 0.05,
+ "tree": {
+  "ask": "C.mine_minus_others",
+  "threshold": -0.4585,
+  "missing": "high",
+  "n": 146,
+  "fallback": "faulty_hardware",
+  "low": {
+   "ask": "E2.shift_mean",
+   "threshold": 22.3667,
+   "missing": "high",
+   "n": 40,
+   "fallback": "not_in_view",
+   "low": {
+    "answer": "false_report",
+    "n": 9,
+    "counts": {
+     "false_report": 9
+    }
+   },
+   "high": {
+    "ask": "E2.p_spread",
+    "threshold": 0.7815,
+    "missing": "low",
+    "n": 31,
+    "fallback": "not_in_view",
+    "low": {
+     "answer": "not_in_view",
+     "n": 27,
+     "counts": {
+      "not_in_view": 27
+     }
+    },
+    "high": {
+     "answer": "not_in_view",
+     "n": 4,
+     "counts": {
+      "false_report": 2,
+      "not_in_view": 2
+     }
+    }
+   }
+  },
+  "high": {
+   "ask": "H.exact_repeats",
+   "threshold": 1.0,
+   "missing": "low",
+   "n": 106,
+   "fallback": "faulty_hardware",
+   "low": {
+    "ask": "H.rssi_min",
+    "threshold": -71.0,
+    "missing": "low",
+    "n": 88,
+    "fallback": "faulty_hardware",
+    "low": {
+     "answer": "faulty_hardware",
+     "n": 24,
+     "counts": {
+      "faulty_hardware": 24
+     }
+    },
+    "high": {
+     "ask": "C.others_mean",
+     "threshold": 0.1686,
+     "missing": "high",
+     "n": 64,
+     "fallback": "real_person",
+     "low": {
+      "ask": "E.p_spread",
+      "threshold": 0.2575,
+      "missing": "low",
+      "n": 30,
+      "fallback": "faulty_hardware",
+      "low": {
+       "ask": "C.mine_p_last",
+       "threshold": 0.9655,
+       "missing": "low",
+       "n": 19,
+       "fallback": "faulty_hardware",
+       "low": {
+        "answer": "faulty_hardware",
+        "n": 16,
+        "counts": {
+         "faulty_hardware": 16
+        }
+       },
+       "high": {
+        "answer": "real_person",
+        "n": 3,
+        "counts": {
+         "faulty_hardware": 1,
+         "real_person": 2
+        }
+       }
+      },
+      "high": {
+       "ask": "C.mine_p_last",
+       "threshold": 0.819,
+       "missing": "low",
+       "n": 11,
+       "fallback": "transient_noise",
+       "low": {
+        "answer": "transient_noise",
+        "n": 8,
+        "counts": {
+         "transient_noise": 8
+        }
+       },
+       "high": {
+        "answer": "real_person",
+        "n": 3,
+        "counts": {
+         "real_person": 2,
+         "transient_noise": 1
+        }
+       }
+      }
+     },
+     "high": {
+      "ask": "E2.shift_mean",
+      "threshold": 38.7667,
+      "missing": "high",
+      "n": 34,
+      "fallback": "real_person",
+      "low": {
+       "ask": "C.mine_minus_others",
+       "threshold": 0.2155,
+       "missing": "high",
+       "n": 8,
+       "fallback": "transient_noise",
+       "low": {
+        "answer": "transient_noise",
+        "n": 3,
+        "counts": {
+         "false_report": 1,
+         "transient_noise": 2
+        }
+       },
+       "high": {
+        "answer": "transient_noise",
+        "n": 5,
+        "counts": {
+         "transient_noise": 5
+        }
+       }
+      },
+      "high": {
+       "ask": "E2.motion_mean",
+       "threshold": 181.8833,
+       "missing": "low",
+       "n": 26,
+       "fallback": "real_person",
+       "low": {
+        "answer": "real_person",
+        "n": 23,
+        "counts": {
+         "real_person": 23
+        }
+       },
+       "high": {
+        "answer": "faulty_hardware",
+        "n": 3,
+        "counts": {
+         "faulty_hardware": 2,
+         "real_person": 1
+        }
+       }
+      }
+     }
+    }
+   },
+   "high": {
+    "answer": "stuck_or_replayed",
+    "n": 18,
+    "counts": {
+     "stuck_or_replayed": 18
+    }
+   }
+  }
+ }
+}

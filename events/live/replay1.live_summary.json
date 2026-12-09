@@ -1,0 +1,171 @@
+{
+ "name": "replay1",
+ "records": 302,
+ "records_verified": true,
+ "fast_sampling": {
+  "1": {
+   "windows": 42,
+   "router_frames_per_window_fast": 96.67,
+   "router_frames_per_window_normal": 25.79,
+   "packets": 4103,
+   "packets_marked_fast": 4103,
+   "one_second_readings": 84,
+   "usable_one_second_readings": 84
+  },
+  "2": {
+   "windows": 41,
+   "router_frames_per_window_fast": 95.22,
+   "router_frames_per_window_normal": 31.27,
+   "packets": 4038,
+   "packets_marked_fast": 4038,
+   "one_second_readings": 84,
+   "usable_one_second_readings": 81
+  },
+  "3": {
+   "windows": 42,
+   "router_frames_per_window_fast": 95.48,
+   "router_frames_per_window_normal": 28.81,
+   "packets": 4096,
+   "packets_marked_fast": 4096,
+   "one_second_readings": 84,
+   "usable_one_second_readings": 84
+  }
+ },
+ "investigations": 25,
+ "scored": 14,
+ "not_scored": {
+  "flag 'health' with label 'empty' has no defined truth": 2,
+  "flag 'silent' with label 'empty' has no defined truth": 2,
+  "no steady label over the six readings": 5,
+  "flag 'health' with label 'still' has no defined truth": 1,
+  "the next readings did not arrive": 1
+ },
+ "methods": {
+  "rule": {
+   "right": 13,
+   "of": 14,
+   "unknown": 0,
+   "by_cause": {
+    "not_in_view": [
+     2,
+     2
+    ],
+    "transient_noise": [
+     6,
+     7
+    ],
+    "faulty_hardware": [
+     5,
+     5
+    ]
+   },
+   "faults_found": [
+    5,
+    5
+   ],
+   "fine_boards_blamed": [
+    0,
+    9
+   ],
+   "tool_calls_mean": 3.57,
+   "seconds_mean": 3.86
+  },
+  "policy": {
+   "right": 13,
+   "of": 14,
+   "unknown": 0,
+   "by_cause": {
+    "not_in_view": [
+     1,
+     2
+    ],
+    "transient_noise": [
+     7,
+     7
+    ],
+    "faulty_hardware": [
+     5,
+     5
+    ]
+   },
+   "faults_found": [
+    5,
+    5
+   ],
+   "fine_boards_blamed": [
+    1,
+    9
+   ],
+   "tool_calls_mean": 2.79,
+   "seconds_mean": 1.71
+  },
+  "agent": {
+   "right": 13,
+   "of": 14,
+   "unknown": 0,
+   "by_cause": {
+    "not_in_view": [
+     2,
+     2
+    ],
+    "transient_noise": [
+     6,
+     7
+    ],
+    "faulty_hardware": [
+     5,
+     5
+    ]
+   },
+   "faults_found": [
+    5,
+    5
+   ],
+   "fine_boards_blamed": [
+    0,
+    9
+   ],
+   "tool_calls_mean": 4.5,
+   "seconds_mean": 13.85
+  }
+ },
+ "agent_all_investigations": {
+  "n": 25,
+  "seconds_mean": 16.16,
+  "seconds_max": 29.7,
+  "tool_calls_mean": 4.76,
+  "tools": {
+   "compare_sensors": 37,
+   "get_recent_evidence": 54,
+   "request_observation_window": 10,
+   "request_fast_sampling": 14,
+   "check_sensor_health": 4
+  },
+  "waited": 9,
+  "used_fast_sampling": 13,
+  "unsupported_conclusions": 0,
+  "answered_unknown": 2,
+  "cost_total": 0.52
+ },
+ "rule_and_agent_same_answer": [
+  16,
+  24
+ ],
+ "mcnemar": {
+  "policy vs rule": [
+   1,
+   1,
+   1.0
+  ],
+  "agent vs rule": [
+   1,
+   1,
+   1.0
+  ],
+  "agent vs policy": [
+   1,
+   1,
+   1.0
+  ]
+ }
+}

@@ -11,6 +11,8 @@ in this repository. To restore one, clone it and check out the commit shown.
 | `cogs/` | https://github.com/cognitum-one/cogs | `8970f99e27a62b35e1a2789af87a9be8232d5d56` |
 | `cognitum-claude-plugin/` | https://github.com/cognitum-one/cognitum-claude-plugin | `83f7adb33194bed33ee552b24423e5117f527687` |
 | `.github/` | https://github.com/cognitum-one/.github | `b1442828bc2e12240249a4108ebb75b25778bf91` |
+| `RuView-latest/` (cloned 2026-12-06) | https://github.com/ruvnet/RuView | `ac573401e290f894bae13bf01d4b7cbda71b5995` |
+| `esp32-wifi-radar/` (cloned 2026-12-06) | https://github.com/Sudhakaran7/esp32-wifi-radar | `5421b18817ce88727e04f363602d4d2dacddff1c` |
 
 ```bash
 git clone https://github.com/ruvnet/RuView docs/raw/github/RuView

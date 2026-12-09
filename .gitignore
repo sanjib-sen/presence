@@ -21,6 +21,8 @@ docs/raw/github/support/
 docs/raw/github/cogs/
 docs/raw/github/cognitum-claude-plugin/
 docs/raw/github/.github/
+docs/raw/github/RuView-latest/
+docs/raw/github/esp32-wifi-radar/
 
 # Captures (*.bin), logs (*.csv, *.jsonl, *.log), firmware images and backups are kept on purpose.
 

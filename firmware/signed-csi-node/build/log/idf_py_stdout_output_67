@@ -1,0 +1,20 @@
+[1/12] Performing build step for 'bootloader'
+[1/1] cd /project/build/bootloader/esp-idf/esptool_py && /opt/esp/python_env/idf5.4_py3.12_env/bin/python /opt/esp/idf/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x0 /project/build/bootloader/bootloader.bin
+Bootloader binary size 0x49c0 bytes. 0x3640 bytes (42%) free.
+[2/12] No install step for 'bootloader'
+[3/12] Completed 'bootloader'
+[4/12] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/stream_sender.c.obj
+[5/12] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/signed_link.c.obj
+[6/12] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/main.c.obj
+[7/12] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/csi_collector.c.obj
+[8/12] Linking C static library esp-idf/main/libmain.a
+[9/12] Generating ld/sections.ld
+[10/12] Linking CXX executable esp32-csi-node.elf
+[11/12] Generating binary image from built executable
+esptool.py v4.8.1
+Creating esp32s3 image...
+Merged 2 ELF sections
+Successfully created esp32s3 image.
+Generated /project/build/esp32-csi-node.bin
+[12/12] cd /project/build/esp-idf/esptool_py && /opt/esp/python_env/idf5.4_py3.12_env/bin/python /opt/esp/idf/components/partition_table/check_sizes.py --offset 0x8000 partition --type app /project/build/partition_table/partition-table.bin /project/build/esp32-csi-node.bin
+esp32-csi-node.bin binary size 0x114160 bytes. Smallest app partition is 0x200000 bytes. 0xebea0 bytes (46%) free.

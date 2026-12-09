@@ -1,0 +1,179 @@
+{
+ "investigations": 83,
+ "scored": 63,
+ "groups": {
+  "all": {
+   "n": 63,
+   "rule": 50,
+   "policy": 36,
+   "agent": 51
+  },
+  "board 4 (no antenna)": {
+   "n": 14,
+   "rule": 14,
+   "policy": 5,
+   "agent": 14
+  },
+  "faults caused on boards 1-3": {
+   "n": 12,
+   "rule": 7,
+   "policy": 0,
+   "agent": 1
+  },
+  "healthy boards": {
+   "n": 37,
+   "rule": 29,
+   "policy": 31,
+   "agent": 36
+  },
+  "replayed session only": {
+   "n": 44,
+   "rule": 38,
+   "policy": 19,
+   "agent": 32
+  },
+  "empty-room run only (live)": {
+   "n": 19,
+   "rule": 12,
+   "policy": 17,
+   "agent": 19
+  }
+ },
+ "by_cause": {
+  "real_person": {
+   "n": 4,
+   "rule": 3,
+   "policy": 2,
+   "agent": 4
+  },
+  "not_in_view": {
+   "n": 15,
+   "rule": 15,
+   "policy": 12,
+   "agent": 14
+  },
+  "transient_noise": {
+   "n": 18,
+   "rule": 11,
+   "policy": 17,
+   "agent": 18
+  },
+  "faulty_hardware": {
+   "n": 26,
+   "rule": 21,
+   "policy": 5,
+   "agent": 15
+  }
+ },
+ "blame": {
+  "rule": {
+   "faults_found": 21,
+   "of_faulty": 26,
+   "fine_blamed": 1,
+   "of_fine": 37
+  },
+  "policy": {
+   "faults_found": 5,
+   "of_faulty": 26,
+   "fine_blamed": 3,
+   "of_fine": 37
+  },
+  "agent": {
+   "faults_found": 15,
+   "of_faulty": 26,
+   "fine_blamed": 0,
+   "of_fine": 37
+  }
+ },
+ "confusion": {
+  "rule": {
+   "real_person": {
+    "real_person": 3,
+    "faulty_hardware": 1
+   },
+   "not_in_view": {
+    "not_in_view": 15
+   },
+   "transient_noise": {
+    "transient_noise": 11,
+    "real_person": 7
+   },
+   "faulty_hardware": {
+    "faulty_hardware": 21,
+    "real_person": 5
+   }
+  },
+  "policy": {
+   "real_person": {
+    "transient_noise": 2,
+    "real_person": 2
+   },
+   "not_in_view": {
+    "not_in_view": 12,
+    "false_report": 3
+   },
+   "transient_noise": {
+    "transient_noise": 17,
+    "real_person": 1
+   },
+   "faulty_hardware": {
+    "faulty_hardware": 5,
+    "not_in_view": 9,
+    "real_person": 12
+   }
+  },
+  "agent": {
+   "real_person": {
+    "real_person": 4
+   },
+   "not_in_view": {
+    "not_in_view": 14,
+    "transient_noise": 1
+   },
+   "transient_noise": {
+    "transient_noise": 18
+   },
+   "faulty_hardware": {
+    "faulty_hardware": 15,
+    "real_person": 11
+   }
+  }
+ },
+ "agent": {
+  "n": 83,
+  "seconds_mean": 13.62,
+  "seconds_max": 31.5,
+  "tool_calls_mean": 4.82,
+  "waited": 63,
+  "unsupported": 0,
+  "unknown": 3,
+  "cost": 1.51
+ },
+ "calls_mean": {
+  "rule": 3.86,
+  "policy": 3.16,
+  "agent": 4.75
+ },
+ "seconds_mean": {
+  "rule": 4.29,
+  "policy": 3.71,
+  "agent": 13.25
+ },
+ "mcnemar": {
+  "rule vs agent": [
+   7,
+   8,
+   1.0
+  ],
+  "rule vs policy": [
+   21,
+   7,
+   0.0125
+  ],
+  "agent vs policy": [
+   16,
+   1,
+   0.0003
+  ]
+ }
+}

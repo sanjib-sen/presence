@@ -1,0 +1,189 @@
+{
+ "name": "live2rb",
+ "records": 379,
+ "records_verified": true,
+ "fast_sampling": {
+  "1": {
+   "windows": 15,
+   "router_frames_per_window_fast": 91.67,
+   "router_frames_per_window_normal": 50.03,
+   "packets": 1511,
+   "packets_marked_fast": 1511,
+   "one_second_readings": 30,
+   "usable_one_second_readings": 30
+  },
+  "2": {
+   "windows": 6,
+   "router_frames_per_window_fast": 95.83,
+   "router_frames_per_window_normal": 52.67,
+   "packets": 604,
+   "packets_marked_fast": 604,
+   "one_second_readings": 30,
+   "usable_one_second_readings": 12
+  },
+  "3": {
+   "windows": 15,
+   "router_frames_per_window_fast": 90.87,
+   "router_frames_per_window_normal": 54.46,
+   "packets": 1495,
+   "packets_marked_fast": 1495,
+   "one_second_readings": 30,
+   "usable_one_second_readings": 30
+  },
+  "4": {
+   "windows": 15,
+   "router_frames_per_window_fast": 63.47,
+   "router_frames_per_window_normal": 55.04,
+   "packets": 954,
+   "packets_marked_fast": 954,
+   "one_second_readings": 30,
+   "usable_one_second_readings": 27
+  }
+ },
+ "investigations": 32,
+ "scored": 27,
+ "not_scored": {
+  "no steady label over the six readings": 4,
+  "a fault key was pressed inside the six readings": 1
+ },
+ "methods": {
+  "rule": {
+   "right": 21,
+   "of": 27,
+   "unknown": 0,
+   "by_cause": {
+    "real_person": [
+     1,
+     2
+    ],
+    "not_in_view": [
+     5,
+     5
+    ],
+    "transient_noise": [
+     1,
+     1
+    ],
+    "faulty_hardware": [
+     14,
+     19
+    ]
+   },
+   "faults_found": [
+    14,
+    19
+   ],
+   "fine_boards_blamed": [
+    1,
+    8
+   ],
+   "tool_calls_mean": 3.37,
+   "seconds_mean": 3.55
+  },
+  "policy": {
+   "right": 9,
+   "of": 27,
+   "unknown": 0,
+   "by_cause": {
+    "real_person": [
+     2,
+     2
+    ],
+    "not_in_view": [
+     5,
+     5
+    ],
+    "transient_noise": [
+     1,
+     1
+    ],
+    "faulty_hardware": [
+     1,
+     19
+    ]
+   },
+   "faults_found": [
+    1,
+    19
+   ],
+   "fine_boards_blamed": [
+    0,
+    8
+   ],
+   "tool_calls_mean": 3.3,
+   "seconds_mean": 4.44
+  },
+  "agent": {
+   "right": 16,
+   "of": 27,
+   "unknown": 0,
+   "by_cause": {
+    "real_person": [
+     2,
+     2
+    ],
+    "not_in_view": [
+     5,
+     5
+    ],
+    "transient_noise": [
+     1,
+     1
+    ],
+    "faulty_hardware": [
+     8,
+     19
+    ]
+   },
+   "faults_found": [
+    8,
+    19
+   ],
+   "fine_boards_blamed": [
+    0,
+    8
+   ],
+   "tool_calls_mean": 4.67,
+   "seconds_mean": 12.44
+  }
+ },
+ "agent_all_investigations": {
+  "n": 32,
+  "seconds_mean": 12.2,
+  "seconds_max": 21.1,
+  "tool_calls_mean": 4.72,
+  "tools": {
+   "compare_sensors": 53,
+   "get_recent_evidence": 65,
+   "request_observation_window": 24,
+   "request_fast_sampling": 5,
+   "check_sensor_health": 4
+  },
+  "waited": 24,
+  "used_fast_sampling": 5,
+  "unsupported_conclusions": 0,
+  "answered_unknown": 0,
+  "cost_total": 0.54
+ },
+ "rule_and_agent_same_answer": [
+  24,
+  32
+ ],
+ "mcnemar": {
+  "policy vs rule": [
+   1,
+   13,
+   0.0018
+  ],
+  "agent vs rule": [
+   1,
+   6,
+   0.125
+  ],
+  "agent vs policy": [
+   7,
+   0,
+   0.0156
+  ]
+ }
+}

@@ -1,0 +1,191 @@
+{
+ "name": "live2",
+ "records": 611,
+ "records_verified": true,
+ "fast_sampling": {
+  "1": {
+   "windows": 115,
+   "router_frames_per_window_fast": 79.43,
+   "router_frames_per_window_normal": 44.61,
+   "packets": 11049,
+   "packets_marked_fast": 11049,
+   "one_second_readings": 230,
+   "usable_one_second_readings": 229
+  },
+  "2": {
+   "windows": 99,
+   "router_frames_per_window_fast": 84.14,
+   "router_frames_per_window_normal": 50.15,
+   "packets": 9372,
+   "packets_marked_fast": 9372,
+   "one_second_readings": 230,
+   "usable_one_second_readings": 197
+  },
+  "3": {
+   "windows": 115,
+   "router_frames_per_window_fast": 79.25,
+   "router_frames_per_window_normal": 50.55,
+   "packets": 11031,
+   "packets_marked_fast": 11031,
+   "one_second_readings": 230,
+   "usable_one_second_readings": 229
+  },
+  "4": {
+   "windows": 113,
+   "router_frames_per_window_fast": 53.96,
+   "router_frames_per_window_normal": 54.35,
+   "packets": 7089,
+   "packets_marked_fast": 7089,
+   "one_second_readings": 230,
+   "usable_one_second_readings": 199
+  }
+ },
+ "investigations": 80,
+ "scored": 60,
+ "not_scored": {
+  "flag 'health' with label 'empty' has no defined truth": 3,
+  "flag 'silent' with label 'empty' has no defined truth": 5,
+  "no steady label over the six readings": 11,
+  "a fault key was pressed inside the six readings": 1
+ },
+ "methods": {
+  "rule": {
+   "right": 55,
+   "of": 60,
+   "unknown": 0,
+   "by_cause": {
+    "real_person": [
+     9,
+     9
+    ],
+    "not_in_view": [
+     16,
+     16
+    ],
+    "transient_noise": [
+     0,
+     5
+    ],
+    "faulty_hardware": [
+     30,
+     30
+    ]
+   },
+   "faults_found": [
+    30,
+    30
+   ],
+   "fine_boards_blamed": [
+    0,
+    30
+   ],
+   "tool_calls_mean": 3.0,
+   "seconds_mean": 2.97
+  },
+  "policy": {
+   "right": 30,
+   "of": 60,
+   "unknown": 0,
+   "by_cause": {
+    "real_person": [
+     8,
+     9
+    ],
+    "not_in_view": [
+     14,
+     16
+    ],
+    "transient_noise": [
+     4,
+     5
+    ],
+    "faulty_hardware": [
+     4,
+     30
+    ]
+   },
+   "faults_found": [
+    4,
+    30
+   ],
+   "fine_boards_blamed": [
+    2,
+    30
+   ],
+   "tool_calls_mean": 3.17,
+   "seconds_mean": 5.47
+  },
+  "agent": {
+   "right": 56,
+   "of": 60,
+   "unknown": 2,
+   "by_cause": {
+    "real_person": [
+     9,
+     9
+    ],
+    "not_in_view": [
+     16,
+     16
+    ],
+    "transient_noise": [
+     1,
+     5
+    ],
+    "faulty_hardware": [
+     30,
+     30
+    ]
+   },
+   "faults_found": [
+    30,
+    30
+   ],
+   "fine_boards_blamed": [
+    0,
+    30
+   ],
+   "tool_calls_mean": 4.35,
+   "seconds_mean": 14.41
+  }
+ },
+ "agent_all_investigations": {
+  "n": 80,
+  "seconds_mean": 14.5,
+  "seconds_max": 32.1,
+  "tool_calls_mean": 4.47,
+  "tools": {
+   "compare_sensors": 116,
+   "get_recent_evidence": 144,
+   "request_observation_window": 34,
+   "check_sensor_health": 10,
+   "request_fast_sampling": 54
+  },
+  "waited": 34,
+  "used_fast_sampling": 40,
+  "unsupported_conclusions": 0,
+  "answered_unknown": 2,
+  "cost_total": 1.5
+ },
+ "rule_and_agent_same_answer": [
+  74,
+  80
+ ],
+ "mcnemar": {
+  "policy vs rule": [
+   4,
+   29,
+   0.0
+  ],
+  "agent vs rule": [
+   1,
+   0,
+   1.0
+  ],
+  "agent vs policy": [
+   29,
+   3,
+   0.0
+  ]
+ }
+}
