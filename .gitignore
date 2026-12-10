@@ -29,3 +29,6 @@ docs/raw/github/esp32-wifi-radar/
 # Saved copy of the vendor's website (19 MB of their content, including bundled libraries that
 # trip GitHub's secret scanner). Kept on disk only; docs/10 to docs/12 summarise it.
 docs/raw/website/
+
+# Office lock files
+~$*

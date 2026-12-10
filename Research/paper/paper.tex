@@ -1,0 +1,742 @@
+\documentclass[sigconf,nonacm]{acmart}
+
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{fancyvrb}
+\fvset{fontsize=\fontsize{6.2}{7.4}\selectfont,frame=single,framesep=3pt,rulecolor=\color{gray}}
+
+\settopmatter{printfolios=true}
+\setcopyright{none}
+
+\newcommand{\tool}[1]{\texttt{#1}}
+\emergencystretch=1.5em
+
+\begin{document}
+
+\title{When Wi-Fi Presence Sensors Disagree: Can an AI Agent Find Out Why?}
+\subtitle{A tool-using LLM agent compared with a fixed rule and a learned policy on live low-cost hardware}
+
+\author{Sanjib Kumar Sen}
+\affiliation{%
+  \department{Research Method}
+  \institution{Texas A\&M University-Corpus Christi}
+  \city{Corpus Christi}
+  \state{Texas}
+  \country{USA}}
+
+\begin{abstract}
+Low-cost Wi-Fi boards can sense whether a person is in a room, but each board senses only the area near its own
+signal path. In a room with four boards, one board often reports a person while the others report nothing. That
+reading can be correct, or it can come from noise or from a faulty board, and a single reading cannot tell these
+apart. We study whether an LLM agent that chooses its own next measurement can name the cause of such a disagreement,
+and whether it does so more efficiently than a fixed procedure. The system consists of four ESP32-S3 boards, a home
+router and a Raspberry Pi Zero class hub. Every packet is signed by its board and bound to a fresh challenge, and every
+decision of the hub is written to a signed, hash-chained record. On top of this we expose five measurement actions as
+tools with a budget of six calls, including a new firmware feature that temporarily increases the sampling of router
+frames. Three investigators use the same measurements: a hand-written rule, a cost-aware decision tree learned from
+examples, and an LLM agent that calls the tools through the Model Context Protocol. On 146 cases from recordings the
+rule named the right cause in 103 cases, the agent in 97 and the learned policy in 78. On 63 live cases the rule was
+right in 50, the agent in 51 and the learned policy in 36. The agent was not more efficient: it used 4.8 calls and 13.3
+seconds per case against 3.9 calls and 4.3 seconds for the rule. The agent never cited a number that no tool had
+returned and blamed no healthy board, but it accepted the reading of a physically disturbed board in 11 of 12 cases.
+The rule was misled by coincident noise in 7 of 18 cases. The two methods fail on different cases, which suggests
+using the rule by default and consulting the agent before a board is declared faulty.
+\end{abstract}
+
+\keywords{Wi-Fi sensing, channel state information, sensor fault diagnosis, LLM agents, Model Context Protocol,
+authenticated sensing}
+
+\maketitle
+
+\section{Introduction}
+
+Wi-Fi signals change when a person stands or moves in their path. A cheap microcontroller board that can read the
+channel state information (CSI) of received Wi-Fi frames can therefore act as a presence sensor that needs no camera
+and nothing worn on the body~\cite{youssef2007,ma2019}. The practical difficulty is that one board senses a person
+only near the path between itself and the transmitter. With a few boards in one room, the boards routinely give
+different answers while all of them work correctly.
+
+Consider four boards. Three report an occupancy score near zero and one reports 0.8. There are two opposite
+explanations. Either a person is standing where only that board can sense them, or that board is noisy, frozen,
+drifting or broken. If the system believes the board at once and the second explanation is true, it raises a false
+alarm. If it lets the majority outvote the board and the first explanation is true, it misses a real person. The
+classic remedy in sensor networks, agreement among neighbours~\cite{krishnamachari2004}, assumes that an event is seen
+by several sensors. With four boards in a room that assumption does not hold.
+
+Telling the causes apart needs more measurements: the scores of the other boards, the health of the board in
+question, and what happens in the next few seconds. This paper asks who should choose those measurements. We compare
+a fixed hand-written procedure, a small policy learned from examples, and an LLM agent that sees each result and then
+decides what to measure next. The research question is:
+
+\begin{quote}
+When sensors disagree, can an agent choose a useful next measurement and settle the disagreement more efficiently
+than a fixed procedure?
+\end{quote}
+
+The paper makes the following contributions.
+
+\begin{itemize}
+\item A working system on low-cost hardware in which every sensor packet is authenticated and fresh, and every
+decision is stored in a signed, hash-chained record that can be verified afterwards
+(Section~\ref{sec:system}).
+\item A set of five bounded measurement actions offered as tools, including a firmware change that lets a board
+temporarily spend its whole frame budget on router frames (Section~\ref{sec:design}).
+\item A comparison of three investigators on the same cases with the same measurements: 146 cases from recordings
+and 63 cases from live runs in which the agent acted on the running system (Sections~\ref{sec:setup}
+and~\ref{sec:results}).
+\item An account of where each investigator fails, with the raw data of two cases
+(Section~\ref{sec:cases}).
+\end{itemize}
+
+The answer to the research question is negative on efficiency and mixed on accuracy. The agent matched the rule in
+accuracy, needed more calls and about three times the time, and had a different failure pattern.
+
+\section{Background and Related Work}
+\label{sec:related}
+
+\paragraph{Wi-Fi sensing with CSI.}
+CSI describes how each subcarrier of a Wi-Fi frame was changed in amplitude and phase on its way from transmitter to
+receiver. Tools for commodity cards~\cite{halperin2011} and later for ESP32 microcontrollers~\cite{hernandez2020}
+made CSI available on cheap hardware, and the IEEE 802.11bf amendment now standardises sensing
+support~\cite{ieee80211bf}. Surveys describe presence, activity and gesture sensing~\cite{ma2019}. Commercial
+products built on this technology mostly claim motion detection between fixed devices. A person who sits still is
+the hard case. Our boards started from the open-source RuView firmware~\cite{ruview}. Its developers report
+contradictions between boards in a four-board installation, and the firmware sends its measurements unsigned.
+
+\paragraph{Event or fault.}
+Krishnamachari and Iyengar~\cite{krishnamachari2004} showed that a sensor reading should be accepted when at least
+half of its neighbours agree, under the assumption that faults are independent and events are spatially correlated.
+Ding et al.~\cite{ding2005} used the same correlation to separate faulty sensors from sensors at the boundary of an
+event. Both note that sensors at the boundary of an event are where this reasoning is weakest. In a room with four
+boards, every board is at a boundary. Sharma et al.~\cite{sharma2010} catalogue fault types in real deployments
+(constant readings, noise, short spikes). A sensor that holds a valid key and reports plausible wrong values cannot
+be found by authentication, and aggregation must be made resilient to it~\cite{wagner2004,ho2012}.
+
+\paragraph{Waiting before deciding.}
+Collecting more samples until the evidence is strong enough is the idea of sequential tests~\cite{wald1945} and
+change detection~\cite{page1954}. Declining to answer when the evidence is weak is the reject
+option~\cite{chow1970,geifman2017}. Our fixed rule is a simple member of this family: hold a reading for three more
+intervals and then decide. These methods fix in advance what is observed while waiting.
+
+\paragraph{LLMs on sensor and operations data.}
+Studies of LLMs as anomaly detectors on numeric time series report that they do not beat simple statistical
+baselines~\cite{alnegheimish2024,zhou2025}. In root cause analysis for cloud incidents, systems that reach useful
+accuracy let deterministic handlers collect the evidence before the model reasons~\cite{chen2024}, and a benchmark
+with free exploration reports low exact-match accuracy~\cite{xu2025}. Summarising sensor traces before giving them
+to the model helps~\cite{ouyang2024}. The common advice is to let rules detect and let the LLM explain.
+
+\paragraph{Agents with tools.}
+An LLM that alternates between reasoning and tool calls~\cite{yao2023} can decide what to look at next. The Model
+Context Protocol (MCP)~\cite{mcp} is a standard interface for offering such tools. We did not find published work in
+which an agent chooses additional physical measurements, under a call budget, to settle a disagreement between Wi-Fi
+sensing boards on live low-cost hardware. Our search was limited, so this is a statement of what we did not find
+and not a claim of proven novelty.
+
+\section{System}
+\label{sec:system}
+
+\subsection{Hardware and site}
+
+Table~\ref{tab:devices} lists the devices. Figure~\ref{fig:room} shows their positions and Figure~\ref{fig:site}
+shows the room. The router stays on channel 1 of the 2.4~GHz band. Each board hears the router about 25 times per
+second and measures the CSI of each frame. One person took part in all experiments. During the work the antenna
+connector of node~4 broke. We kept the board in the system as a real example of a faulty sensor. Its signal strength
+is about $-82$~dBm, against $-25$ to $-60$~dBm for the healthy boards.
+
+\begin{table}[t]
+\caption{Devices and their roles.}
+\label{tab:devices}
+\small
+\begin{tabular}{@{}p{0.34\columnwidth}p{0.6\columnwidth}@{}}
+\toprule
+Device & Role \\
+\midrule
+Home Wi-Fi router & Transmits frames through the room continuously. \\
+4 Seeed XIAO ESP32-S3 boards (nodes 1 to 4, about \$9 each) & Each measures how the router's frames arrive, signs
+each measurement and sends it to the hub. \\
+Cognitum Seed (Raspberry Pi Zero~2~W class hub) & Checks and collects the packets, decides ``occupied'', ``empty''
+or ``unknown'' every 2~s and stores a signed record of each decision. \\
+Laptop & Records the ground truth (key presses), follows the hub's records and runs the LLM agent. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\columnwidth]{figures/room.pdf}
+\caption{Positions of the devices. Dashed lines are the signal paths from the router to each board. A person
+changes the signal mainly on the paths near them.}
+\label{fig:room}
+\end{figure}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.74\textwidth]{figures/site_panorama.jpg}\hfill
+\includegraphics[width=0.24\textwidth]{figures/board.jpg}
+\caption{Left: the experiment site, a shared living room. Hand-drawn marks show the boards (N), the router (R) and
+the hub (S). Right: one sensing board with its external antenna.}
+\label{fig:site}
+\end{figure*}
+
+\subsection{What a board reports}
+
+Time is divided into 2-second intervals, which we call readings. For each board and each reading the hub computes
+five numbers (Table~\ref{tab:numbers}). The \emph{shift} $s$ is the distance of the current CSI pattern from the
+pattern of the empty room. The empty-room pattern comes from a calibration, a recording of about one minute with
+nobody in the room. For each board the threshold $\theta$ is twice the median shift during calibration. The
+occupancy score is
+\[
+p = \frac{1}{1 + (\theta / s)^{4}},
+\]
+so that $p = 0.5$ when the shift equals the threshold.
+
+\begin{table}[t]
+\caption{The five numbers per board and reading.}
+\label{tab:numbers}
+\small
+\begin{tabular}{@{}lp{0.72\columnwidth}@{}}
+\toprule
+Number & Meaning \\
+\midrule
+Score $p$ & Occupancy score from 0 to 1. Above 0.5 means ``a person is near this board''. \\
+Shift & Distance of the signal pattern from the empty-room pattern. \\
+Motion & Change of the signal from one frame to the next. \\
+Signal strength & Strength of the router's signal at the board in dBm. \\
+Frames & Number of usable router frames in the reading. Healthy values are 20 to 60. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The hub combines the scores into a decision for the room. The mean score below 0.05 gives ``empty'', above 0.25
+gives ``occupied'', and anything between gives ``unknown''. The stored decision is stricter: it requires at least
+two usable boards and answers ``unknown'' when leaving out any single board would move the mean by more than 0.3.
+One board alone can therefore not decide.
+
+\subsection{Authenticated link and signed records}
+\label{sec:link}
+
+Before reasoning about what a reading means, the system must know that the reading is genuine. We changed the board
+firmware as follows (Figure~\ref{fig:link}). Each board holds its own 32-byte secret key. Every 2~s the hub
+broadcasts a new random challenge. The board appends a 72-byte trailer to every packet that contains the current
+challenge and an HMAC-SHA-256~\cite{rfc2104} over the packet. The hub accepts a packet only if the signature is
+correct, the challenge is the newest one, the packet arrives within the interval and it has not been seen before.
+For every reading the hub writes one record that contains the numbers of each board, the decision, a SHA-256 digest
+of all packets used, the hash of the previous record and an Ed25519 signature~\cite{bernstein2012}. The packets
+themselves are saved, so a third party can recheck a record against its evidence. Figure~\ref{fig:record} shows a
+record.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\scriptsize, node distance=3mm,
+  box/.style={draw, rounded corners=1pt, align=center, text width=17mm, minimum height=11mm, inner sep=2pt}]
+\node[box] (a) {Hub sends a new random challenge every 2 s};
+\node[box, right=of a] (b) {Board signs each packet with its key and the challenge};
+\node[box, right=of b] (c) {Hub checks signature, challenge, time, duplicate};
+\node[box, right=of c] (d) {Hub signs the decision and links it to the last record};
+\draw[-{Stealth}] (a) -- (b); \draw[-{Stealth}] (b) -- (c); \draw[-{Stealth}] (c) -- (d);
+\end{tikzpicture}
+\caption{The authenticated link and the signed record.}
+\label{fig:link}
+\end{figure}
+
+\begin{figure}[t]
+\begin{Verbatim}
+{"seq": 62, "session": "6b464d03", "window": 106,
+ "t_start": 1796731454.377, "t_end": 1796731456.377,
+ "nodes": {
+  "1": {"p": 0.0176, "shift": 0.00709, "frames": 34},
+  "2": {"p": 0.8339, "shift": 0.0579,  "frames": 29},
+  "3": {"p": 0.0176, "shift": 0.00555, "frames": 27},
+  "4": {"p": 0.031,  "shift": 0.02905, "frames": 27}},
+ "health": {
+  "1": {"packets": 103, "rssi": -56.0},
+  "2": {"packets": 103, "rssi": -55.0},
+  "3": {"packets": 102, "rssi": -70.0},
+  "4": {"packets": 34,  "rssi": -83}},
+ "decision": "unknown", "p_bar": 0.223, "loo": 0.2013,
+ "excluded": {}, "rejected": {}, "fast_asked": [],
+ "model": "shift-logistic v1",
+ "calibration": "b02325d428ff",
+ "evidence": {"file": "empty1.evidence.bin",
+  "packets": 342, "sha256": "72e86e2d730db6f9..."},
+ "prev_hash": "299060b3f6ce10f0...",
+ "hash": "eabefbf7b34f52bf...",
+ "sig": "cb14df4488fa7e48..."}
+\end{Verbatim}
+\caption{One signed record as written by the hub (empty-room run, record 62, some fields and digits removed).
+Node 2 has a score of 0.83 while the others are below 0.05, so node 2 is flagged. Node 4 delivers few packets at
+$-83$~dBm.}
+\label{fig:record}
+\end{figure}
+
+A signature proves who sent a packet and that it is new. It does not prove that the reading is true. Node~4, with
+its broken antenna, kept sending correctly signed and fresh packets that could no longer sense anything. This is why
+authenticity is a precondition for our question and not an answer to it.
+
+\section{Problem: Flagged Boards and Their Causes}
+\label{sec:problem}
+
+A board is \emph{flagged} in a reading when one of three conditions holds: it is the only board with $p > 0.5$
+(lone); its score is below 0.15 while at least two others are above 0.5 (silent); or it has no usable data or a
+signal weaker than $-70$~dBm (unhealthy). The task of an investigator is to name the cause for the flagged board, or
+to answer ``unknown''. Table~\ref{tab:causes} lists the six causes we distinguish. In the first three the board
+works correctly. In the last three it is at fault. A high score can be a real person, brief noise or a broken board,
+so the reading alone does not determine the cause.
+
+\begin{table}[t]
+\caption{Possible causes for a flagged board, with an example of each from our room.}
+\label{tab:causes}
+\small
+\begin{tabular}{@{}p{0.2\columnwidth}p{0.38\columnwidth}p{0.33\columnwidth}@{}}
+\toprule
+Cause & What is going on & Example \\
+\midrule
+Real person & A person is near only this board. The board is right. & Sitting next to node 3: only node 3 went
+high. \\
+Not in view & A person is in the room but far from this board. & Sitting at the laptop: three boards high, one
+low. \\
+Brief noise & A short false reading that ends by itself. & Empty room: one board at 0.72 for 2~s. \\
+\midrule
+Faulty hardware & Weak signal, drift, broken antenna or a moved board. & Node 4 after its connector broke:
+$-80$~dBm. \\
+Stuck or replayed & The board repeats an old reading. & The same numbers in every reading. \\
+False report & The board looks healthy but reports the wrong state. & ``Empty'' while a person sits next to it. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Investigation Design}
+\label{sec:design}
+
+The approach has five steps: a board is flagged; its reading is held and not used for the decision yet; a few extra
+measurements are taken within a budget; a cause is named; and the system acts on it by trusting the board, ignoring
+it or reporting it as faulty. The third step is the subject of this study.
+
+\subsection{Measurement actions}
+
+Table~\ref{tab:tools} lists the five measurement actions. An investigator starts with no numbers at all. It sees a
+number only by taking an action, and after six actions it must answer. A case covers six readings of all boards: two
+before the flag ($t{-}2$, $t{-}1$), the flagged one ($t_0$) and three after ($t{+}1$ to $t{+}3$). The later three
+exist only for an investigator that waits.
+
+\begin{table}[t]
+\caption{Measurement actions. Each costs one call. The last two also cost time.}
+\label{tab:tools}
+\small
+\begin{tabular}{@{}p{0.44\columnwidth}p{0.5\columnwidth}@{}}
+\toprule
+Tool & Returns \\
+\midrule
+\tool{compare\_sensors} & The score $p$ of every board for the readings so far. \\
+\tool{get\_recent\_evidence} & All five numbers of one chosen board. \\
+\tool{check\_sensor\_health} & For one chosen board: signal strength, frames and whether its readings repeat
+exactly. \\
+\tool{request\_observation\_window} & Nothing by itself. Waits for three more readings (6~s). \\
+\tool{request\_fast\_sampling} & For chosen boards and a chosen duration: one reading per second for up to 10~s from about twice as many
+router frames (up to 15~s in total). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Fast sampling.}
+The last action required new firmware. A board can process at most 50 frames per second, and normally about half of
+those come from the router. The rest are frames from other transmitters, which are of no use here. On request, the
+board drops every frame whose signal strength differs from the router's by more than 4~dB before the 50 per second
+limit applies, so that the whole budget goes to router frames. The request is carried inside the hub's signed
+challenge. The board confirms the mode with a flag inside its own signed trailer, and the hub's record stores both.
+The action is bounded: at most 10~s per request and 20~s per board per minute, and the board leaves the mode by
+itself 3~s after the last request. While a board samples fast, the hub also scores each second separately.
+
+\subsection{Three investigators}
+
+\paragraph{Fixed rule.}
+A hand-written procedure. (1) If the board has no usable data, fewer than 10 frames or a signal weaker than
+$-70$~dBm, answer ``faulty hardware''. (2) If its readings repeat exactly, answer ``stuck or replayed''.
+(3) Otherwise wait 6~s. If the board was alone and another board has become active, answer ``real person''. If it
+has dropped back, answer ``brief noise''. If it is still alone, answer ``faulty hardware''. If it was the quiet
+board while others were active, answer ``not in view''.
+
+\paragraph{Learned policy.}
+A decision tree~\cite{breiman1984} built from example cases with known causes. Every question in the tree needs the
+output of one tool, and during training a question is kept only if its gain exceeds a fixed cost per
+call~\cite{turney1995}. The tree is therefore a policy: at each step it determines which tool to call next and when
+to stop. Figure~\ref{fig:policy} shows the complete policy trained on all 146 recorded cases. No step or threshold
+was written by hand. The stored file is 4~KB and one diagnosis takes 0.6~ms on the hub.
+
+\begin{figure}[t]
+\begin{Verbatim}
+p = compare_sensors()                       # call 1
+if my_score - highest_other <= -0.46:
+    wait(); e = get_recent_evidence(me)     # calls 2, 3
+    if e.mean_shift <= 22.4: return "false report"
+    return "not in view"
+h = check_sensor_health(me)                 # call 2
+if h.exact_repeats > 1:     return "stuck or replayed"
+if h.weakest_signal <= -71: return "faulty hardware"
+if mean_score_of_others <= 0.17:
+    e = get_recent_evidence(me)             # call 3
+    if e.score_spread <= 0.26:
+        return ("faulty hardware" if my_score <= 0.97
+                else "real person")
+    return ("brief noise" if my_score <= 0.82
+            else "real person")
+wait(); e = get_recent_evidence(me)         # calls 3, 4
+if e.mean_shift <= 38.8:    return "brief noise"
+return ("real person" if e.mean_motion <= 182
+        else "faulty hardware")
+\end{Verbatim}
+\caption{The learned policy written out as code. The handling of missing numbers is omitted. On its own, training
+found two checks that the hand-written rule also contains: exact repeats and a signal weaker than $-71$~dBm.}
+\label{fig:policy}
+\end{figure}
+
+\paragraph{LLM agent.}
+Claude Sonnet, reached over the internet, with the five tools offered through an MCP server. The agent receives a
+description of the six causes and of the tools. It decides which tool to call, in which order and when to stop. Its
+answer is a JSON object with the cause (or ``unknown''), whether the board is faulty, a confidence, the numbers it
+relied on and a short explanation. Board names are replaced by letters that are shuffled for every case. The server
+logs every value it returns. An answer that cites a value that no tool returned counts as an \emph{unsupported
+conclusion}.
+
+Only the agent calls the tools through MCP. The rule and the learned policy are ordinary programs that read the same
+numbers directly. To compare cost, we count every use of one tool's output as one call for all three.
+
+\subsection{Metrics}
+
+For each investigator we report (1) the number of cases in which it named the true cause, (2) calls per case,
+(3) seconds from the flag to the answer, and (4) unsupported conclusions. We also report how often an investigator
+declared a healthy board faulty. Paired differences are tested with the exact McNemar test~\cite{mcnemar1947}.
+
+\section{Evaluation Setup}
+\label{sec:setup}
+
+\subsection{Recorded cases}
+
+We recorded four sessions of 6 to 12 minutes (about 39 minutes in total) in which one person followed a fixed
+routine: outside the room, sitting still on the couch, outside, sitting still at a second spot, outside, walking,
+outside. A key press marked each change. The flag rule of Section~\ref{sec:problem} selected the cases, with at most
+one case per board per 10~s and at most 12 per session and cause. This gave 106 cases exactly as recorded. A frozen
+board, a false report and a slow drift cannot be produced on demand, so we created 40 further cases by changing the
+numbers of one healthy board in copies of real readings: 18 stuck, 12 false report and 10 drift. In total there are
+146 cases: 28 real person, 29 not in view, 16 brief noise, 43 faulty hardware, 18 stuck or replayed and 12 false
+report. The four tools of Table~\ref{tab:tools} other than fast sampling were served from the recorded data. The
+learned policy was trained on three sessions and tested on the fourth, for each session in turn. As baselines we
+include a majority vote, which declares a board faulty when it disagrees with most others, and an earlier version of
+the LLM that received all numbers at once without tools.
+
+\subsection{Live operation}
+
+In a recording nothing is real: waiting costs nothing and no tool can change what a board does. We therefore built a
+live version (Figure~\ref{fig:live}). The hub writes one signed record every 2~s. A program on the laptop copies
+each record as it is written and applies the flag rule. When a board is flagged, the agent is started and its tools
+operate on live data. Waiting for three more readings is real waiting, and fast sampling is a real request to a real
+board. The rule and the learned policy answer on the same six readings, so that all three are compared on the same
+cases.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\scriptsize, node distance=3mm,
+  box/.style={draw, rounded corners=1pt, align=center, text width=17mm, minimum height=11mm, inner sep=2pt}]
+\node[box] (a) {Boards send signed packets};
+\node[box, right=of a] (b) {Hub writes one signed record every 2 s};
+\node[box, right=of b] (c) {Laptop copies each record and applies the flag rule};
+\node[box, right=of c] (d) {Agent starts and calls tools on live data};
+\draw[-{Stealth}] (a) -- (b); \draw[-{Stealth}] (b) -- (c); \draw[-{Stealth}] (c) -- (d);
+\draw[-{Stealth}, dashed] (d.south) -- ++(0,-3mm) -| node[pos=0.25, below] {fast-sampling request, inside the
+signed challenge} (a.south);
+\end{tikzpicture}
+\caption{Live operation.}
+\label{fig:live}
+\end{figure}
+
+\subsection{Live runs and ground truth}
+
+There were two live runs. The first was a 20-minute session: outside the room, sitting near boards 1, 2 and 3 in
+turn, walking, outside again, and then three faults caused by hand (the antenna of node~1 disturbed, the power of
+node~2 removed and restored, node~3 covered). The second was a 6-minute run with the room empty. The hub wrote 611
+and 177 signed records. All of them passed the signature and chain check afterwards.
+
+The true cause of a case comes from the key presses (in the room, still, moving, outside, fault caused on board
+$n$) and from the known state of node~4. It never comes from an investigator. A board that had been disturbed did
+not return to normal, so it counts as faulty from that moment on. Of 83 investigations, 63 have a clear true cause.
+The other 20 fell on a moment at which the person was changing activity and are not scored. The 63 cases are 4 real
+person, 15 not in view, 18 brief noise and 26 faulty hardware. Of the faulty cases, 14 are node~4 and 12 are boards
+1 to 3 after they had been disturbed. Stuck boards and false reports cannot be caused by hand and do not occur in
+the live set.
+
+\paragraph{A calibration error and how it was handled.}
+In the 20-minute session the start script began its empty-room calibration when it was launched and not when the
+person signalled leaving, so the calibration included the person walking out. The scores during that session were
+therefore wrong, and the agent's live answers in it were based on them. The session was not repeated. All packets
+had been saved, so we replayed them at their recorded pace through the same receiver and the same three
+investigators, with calibrations taken from two stretches of the same recording in which the room was empty and
+steady (55~s and 50~s). ``Empty'' counts as ground truth only inside those stretches. Fast sampling was switched off
+in the replay because a recording cannot deliver fast readings. Of the 63 scored cases, 19 come from the empty-room
+run and are scored exactly as it ran, including fast sampling, and 44 come from the replayed session. The script has
+been corrected.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Authenticity and its cost}
+
+Table~\ref{tab:security} summarises the tests of the link. An attacker program sent 342 packets of five kinds during
+two sessions (changed, forged, duplicated, replayed and delayed). The signed receiver accepted none. A receiver
+without the checks has no means to reject them. In a replay attack, packets recorded with a person present were sent
+again while the room was empty. The receiver without checks reported ``occupied'' in 82 of 82 attacked readings. The
+signed receiver rejected all 49,210 replayed packets and none of its decisions changed. Of 90,261 genuine packets
+in that session, about 80 (0.09\%) were rejected because they arrived late. When records were edited, deleted or
+truncated afterwards, the verifier reported each change.
+
+On the hub, checking one packet's signature takes 81~$\mu$s. Running live with two boards at about 96 packets per
+second, the receiver without checks used 6.1 to 6.3\% of one processor core and the signed receiver 8.6 to 9.0\%.
+Signing adds 72 bytes to a 276-byte packet.
+
+The checks do not help against a board that holds a valid key. When we replaced one board's readings with its own
+readings from the opposite room state and signed them with its real key, every packet was accepted, and false
+``occupied'' decisions in 153 empty-room readings rose from 58 to between 98 and 129, depending on the board. The
+stricter decision reduced this to between 39 and 103.
+
+\begin{table}[t]
+\caption{Authenticity tests.}
+\label{tab:security}
+\small
+\begin{tabular}{@{}p{0.36\columnwidth}p{0.26\columnwidth}p{0.28\columnwidth}@{}}
+\toprule
+Test & Without checks & Signed and fresh \\
+\midrule
+342 attack packets of five kinds & all accepted & 0 accepted \\
+Replay into 82 empty-room readings & ``occupied'' in 82 of 82 & 49,210 packets rejected, no decision changed \\
+Processor use on the hub & about 6\% of one core & about 9\% of one core \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Recorded cases}
+
+Figure~\ref{fig:recorded} shows the result on the 146 recorded cases. The fixed rule named the right cause in 103
+cases (71\%) and the agent with tools in 97 (66\%). In 17 cases only the rule was right and in 11 only the agent
+($p = 0.34$), so the two cannot be separated. The agent used 4.8 calls per case against 3.8 for the rule and asked
+to wait in 134 cases against 98. Giving the LLM tools helped it: the version that received all numbers at once was
+right in 80 cases ($p = 0.006$ against the agent with tools). The learned policy was right in 78 cases (53\%) on
+sessions it had not seen. When cases from the same session were in its training data, it reached 80\% on average,
+so what it learned was specific to sessions. Majority vote was right in 33 cases, because it declares every lone
+board faulty, including every board that correctly senses a person. No investigator solved the false-report cases
+reliably: the rule and the agent got 0 of 12.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/recorded.pdf}
+\caption{Recorded cases with the right cause, of 146.}
+\label{fig:recorded}
+\end{figure}
+
+\subsection{Fast sampling and live operation}
+
+Fast sampling worked on the three healthy boards (Figure~\ref{fig:fast}). Router frames per 2-second reading rose
+from 45 to 51 to about 80, and one-second readings were usable in 197 to 229 of 230 cases. Node~4 gained nothing:
+with its weak signal it receives almost only router frames in normal mode as well. Every packet sent in fast mode
+carried the board's signed flag.
+
+In the 20-minute session as it ran, the agent was started 80 times. An investigation took 14.5~s on average and
+32~s at most, with 4.5 calls. The agent chose fast sampling in 40 of the 80 investigations. No answer cited a value
+that a tool had not returned. The 80 investigations cost \$1.50.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fast_sampling.pdf}
+\caption{Router frames per 2-second reading with normal and fast sampling (20-minute live session).}
+\label{fig:fast}
+\end{figure}
+
+\subsection{Accuracy on live cases}
+
+Table~\ref{tab:live} gives the result on the 63 live cases. The rule was right in 50 and the agent in 51. In 7
+cases only the rule was right and in 8 only the agent ($p = 1.0$). The learned policy was right in 36, behind the
+rule ($p = 0.013$) and behind the agent ($p < 0.001$). The order is the same as on the recorded cases.
+
+\begin{table}[t]
+\caption{Result on the 63 live cases for the fixed rule, the LLM agent and the learned policy.}
+\label{tab:live}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & Rule & Agent & Policy \\
+\midrule
+Right cause, of 63 & 50 (79\%) & 51 (81\%) & 36 (57\%) \\
+\quad live empty-room run (19) & 12 & 19 & 17 \\
+\quad replayed session (44) & 38 & 32 & 19 \\
+Healthy boards right, of 37 & 29 & 36 & 31 \\
+Healthy called faulty, of 37 & 1 & 0 & 3 \\
+Faulty boards found, of 26 & 21 & 15 & 5 \\
+\midrule
+Calls per case & 3.9 & 4.8 & 3.2 \\
+Cases with waiting & 45 & 47 & 39 \\
+Seconds, flag to answer & 4.3 & 13.3 & 3.7 \\
+Unsupported conclusions & n/a & 0 & n/a \\
+Cost per case (cents) & 0 & about 1.8 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Accuracy by true cause}
+
+The totals hide where each investigator fails (Figure~\ref{fig:bycause}, Table~\ref{tab:errors}). For a real person
+and for a board that is out of view, the rule and the agent are both accurate. Brief noise is the weak spot of the
+rule: 11 of 18, against 18 of 18 for the agent. In all 7 misses the rule answered ``real person'', because another
+board happened to spike during the 6 seconds of waiting. Node~4 is easy for the rule and the agent, since its weak
+signal identifies it in one look. Disturbed boards are the weak spot of the agent: 1 of 12, against 7 of 12 for the
+rule. In all 11 misses the agent answered ``real person''. The learned policy called node~4 ``not in view'' in 9 of
+14 cases.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/by_cause.pdf}
+\caption{Live cases with the right cause, by true cause. The number of cases is in brackets. Numbers above the bars
+are counts.}
+\label{fig:bycause}
+\end{figure*}
+
+\begin{table}[t]
+\caption{The main error of each investigator on the live cases.}
+\label{tab:errors}
+\small
+\begin{tabular}{@{}p{0.3\columnwidth}p{0.2\columnwidth}p{0.4\columnwidth}@{}}
+\toprule
+Investigator and true cause & Wrong & Answer given instead \\
+\midrule
+Fixed rule, brief noise & 7 of 18 & ``Real person'' in all 7 \\
+LLM agent, disturbed boards & 11 of 12 & ``Real person'' in all 11 \\
+Learned policy, node 4 & 9 of 14 & ``Not in view'' in all 9 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Efficiency}
+
+Figure~\ref{fig:efficiency} shows the cost of an answer. The rule stops after one call when the health check
+decides (18 cases) and needs five otherwise. The agent never stopped after one call and used five or six calls in
+48 of 63 cases. On average it used 4.8 calls against 3.9. It began with \tool{compare\_sensors} in 60 of 63 cases
+and mostly followed one routine: compare, look at the flagged board, wait, look again. It took 13.3~s from the flag
+to the answer against 4.3~s for the rule. The rule's time is waiting for readings only. The agent's time also
+includes model inference, and fast sampling adds about 10~s in the 15 cases in which it was used. The learned policy
+is the cheapest in calls and time.
+
+The agent was therefore not more efficient than the fixed procedure, which answers the research question in the
+negative. What the agent offers in return is restraint: it declared no healthy board faulty (the rule 1, the learned
+policy 3 of 37) and made no unsupported conclusion.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/efficiency.pdf}
+\caption{Left: number of calls used per live case. Right: mean time from the flag to the answer.}
+\label{fig:efficiency}
+\end{figure*}
+
+\subsection{Two cases}
+\label{sec:cases}
+
+\paragraph{Brief noise: the agent is right and the rule is wrong.}
+Figure~\ref{fig:casenoise} shows the case whose flagged reading is the record in Figure~\ref{fig:record}. The room
+was empty. Node~2 rose to 0.83. In the next reading nodes 1 and 3 also rose for one reading, and then all fell back.
+The agent made four calls. It compared the boards (node 2 at 0.83, all others below 0.05), read node 2's numbers
+($-55$~dBm, 29 frames), requested 6~s of fast sampling on all boards, and read node 2 again. The one-second scores
+of node 2 during fast sampling were 0.00, 0.07, 0.21, 0.92, 0.37 and 0.00. The agent answered ``brief noise'' after
+19.8~s with a confidence of 0.65, citing the scores at $t_0$, in two fast readings and at $t{+}3$. The rule waited,
+saw nodes 1 and 3 above 0.5 at $t{+}1$, took this as other boards agreeing and answered ``real person''. The learned
+policy gave the same wrong answer after three calls.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/case_noise.pdf}
+\caption{Scores over the six readings of a brief-noise case (room empty). The horizontal line marks $p = 0.5$.}
+\label{fig:casenoise}
+\end{figure}
+
+\paragraph{Disturbed board: the rule is right and the agent is wrong.}
+In the case of Figure~\ref{fig:casefault} the antenna of node~1 had been disturbed shortly before, and the person
+was sitting still in the middle of the room. Node~1 stays between 0.94 and 0.99 and the other boards are below 0.5
+from $t_0$ on. Node~1's health numbers are normal: $-43$~dBm, 42 to 76 frames, and values that vary slightly from
+reading to reading. The agent made five calls in 11~s and answered ``real person'', explaining that the board stays
+high across all six readings with naturally varying values, normal signal strength and ample frames. The rule
+answered ``faulty hardware'' because the board stayed alone for three more readings. That test was right here. It is
+wrong when a person really sits next to one board, which is the reason the rule declared 11 of 28 real-person cases
+faulty in the recorded set. From the five numbers alone, a disturbed board and a board with a person next to it
+look the same.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/case_fault.pdf}
+\caption{Scores over the six readings of a case in which node~1 had been physically disturbed.}
+\label{fig:casefault}
+\end{figure}
+
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{The agent can do the task, but not more cheaply.}
+On both data sets the agent was as accurate as the hand-written rule within the resolution of the test, and it
+needed more calls and more time. The reason is visible in its behaviour: it followed nearly the same sequence of
+calls in every case and did not stop early when one health check would have been enough. Choosing measurements
+freely did not lead to choosing fewer.
+
+\paragraph{Opposite failure patterns.}
+The rule fails when it mistakes a coincidence for agreement. The agent fails when it believes a board that looks
+healthy and confident. In both failures the wrong answer was ``real person''. Because the patterns are opposite, a
+combination is plausible: the rule decides by default, and the agent is asked only before a board is declared
+faulty. We tried this once on the recorded cases with the earlier LLM version without tools: healthy boards wrongly
+declared faulty fell from 12 to 6 of 73, and faults found fell from 55 to 49 of 73. The design was chosen after
+seeing the data and needs a test on new data.
+
+\paragraph{The learned policy needs more variety.}
+The policy is the cheapest investigator and runs on the hub, but its thresholds fit the sessions it was trained on.
+Its accuracy was 80\% with other cases of the same session in training and 53\% on an unseen session, and it failed
+on node~4 in the live runs after the signal levels had changed. With four sessions there is not enough variety to
+learn general thresholds.
+
+\paragraph{Unsolved situations.}
+Two situations cannot be separated with the present measurements: a disturbed board against a board with a person
+next to it, and a healthy-looking board that falsely reports ``empty''. Both would need information that the five
+numbers do not contain, such as the position of each board, similar past cases, or a new empty-room calibration.
+
+\paragraph{Empty rooms.}
+In five clean minutes of the empty-room run the hub answered ``empty'' in 26, ``unknown'' in 101 and ``occupied'' in
+23 of 150 readings. In an earlier session the empty-room level drifted within minutes of calibration. The base
+sensing layer is therefore itself a limiting factor, independent of the investigators.
+
+\section{Limitations}
+\label{sec:limits}
+
+The study used one room, one person and six runs. The numbers show where each method fails. They are not general
+accuracy figures. Of the 146 recorded cases, 40 were created by changing copies of real readings, and physical
+faults of those kinds may look different. The comparison on the 44 cases of the 20-minute session comes from a
+replay with a calibration made afterwards from the same recording, so its empty-room ground truth is not
+independent. Fast sampling was shown to work, but its effect on accuracy was not measured: in the live session the
+calibration was wrong, and in the replay the action was switched off. One LLM was used, over the internet, with one
+instruction text, and each case was run once. A local model was not tested. The agent's instruction and the
+features offered to the learned policy were written after the first results on the recorded cases were known. The
+time a board needs to sign a packet was not measured directly. The live set contains only four real-person cases
+and no stuck or false-report cases.
+
+\section{Conclusion}
+
+We built a Wi-Fi presence sensing system on four low-cost boards in which every packet is authenticated and every
+decision is recorded verifiably, and used it to compare three ways of investigating a board that disagrees with the
+others. An LLM agent that chooses its own measurements named the right cause in 81\% of 63 live cases, level with a
+hand-written rule at 79\%, and above a learned policy at 57\%. It was not more efficient than the rule: it used more
+calls and about three times the time. It made no unsupported claim and declared no healthy board faulty, and it
+accepted the reading of a disturbed board in 11 of 12 cases. The rule was misled by coincident noise. Next steps are
+a clean live session that measures the effect of fast sampling, giving the investigators the board positions and
+similar past cases, a test of the combination of rule and agent on new data, automatic recalibration when the room
+is known to be empty, more sessions for the learned policy, and a local LLM with the same tools.
+
+\section*{Artifacts}
+The firmware, the receiver, the three investigators, the MCP servers, the recorded and live data, and the scripts
+that produce the numbers in this paper are available at \url{https://github.com/sanjib-sen/presence}.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\end{document}

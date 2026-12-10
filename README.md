@@ -1,125 +1,157 @@
-# Cognitum Seed presence research
+# When Wi-Fi presence sensors disagree: can an AI agent find out why?
 
-Camera-free occupancy sensing with ESP32-S3 WiFi sensors, recorded with proof on a Cognitum Seed.
+Four low-cost Wi-Fi boards sense whether a person is in a room. Each board senses only the area near its own signal
+path, so the boards often disagree. This project asks who should investigate such a disagreement: a fixed rule, a
+small learned policy, or an LLM agent that chooses its own next measurement. All three were tested on recordings and
+on live hardware.
 
-Two ESP32-S3 boards measure how the WiFi signal from a router changes when a person moves. A computer analyses those
-measurements, decides when the room is occupied, and writes each event to a Cognitum Seed, which chains and signs it
-so the log can be verified later.
+Course project for Research Method, Texas A&M University-Corpus Christi.
 
-## Status (2026-10-06)
+## Documents
 
-| Capability | Status |
+| Document | What it is |
 |---|---|
-| Empty room reads as empty | Shown in one scripted run |
-| A person walking is detected | Shown in one scripted run, on one of two boards |
-| Occupancy events stored on the Seed, signed and verifiable | Working |
-| A person sitting still is detected | Not shown yet |
-| Breathing, heart rate, person count | Not achieved |
+| [`Research/paper/paper.pdf`](Research/paper/paper.pdf) | The paper (ACM two-column format, 9 pages). LaTeX source is next to it. |
+| [`Research/Agentic Sensing.pptx`](Research/Agentic%20Sensing.pptx) and [`.pdf`](Research/Agentic%20Sensing.pdf) | The presentation (24 slides, with speaker notes in the `.pptx`). |
+| [`Research/2026-12-07-LLM-fault-diagnosis-report.md`](Research/2026-12-07-LLM-fault-diagnosis-report.md) | The full project report with every table, worked examples and the commands to repeat each step. |
+| [`reports/`](reports/) | Literature reviews written for the project. |
 
-No accuracy figures exist yet. The latest research update is in [`Research/`](Research/).
+## Results in short
 
-## Research scope
+| | Fixed rule | LLM agent | Learned policy |
+|---|---|---|---|
+| Right cause, 146 cases from recordings | 103 (71%) | 97 (66%) | 78 (53%) |
+| Right cause, 63 live cases | 50 (79%) | 51 (81%) | 36 (57%) |
+| Calls per live case | 3.9 | 4.8 | 3.2 |
+| Seconds from flag to answer, live | 4.3 | 13.3 | 3.7 |
+| Healthy boards called faulty, of 37 live cases | 1 | 0 | 3 |
 
-| Direction | Question |
-|---|---|
-| A. Provable, camera-free occupancy | Can occupancy evidence be produced that a third party can verify, with the Seed signing what was actually measured? |
-| B. The Seed's analytics as a change detector | Do the Seed's built-in structure and drift measures track real changes in a room? |
-| C. An agent that wakes on anomalies | Can a small on-device detector decide when a large language model is worth calling? |
-| D. Locating a person by zone | With 4 to 6 boards, can comparison with the empty room tell which part of the room a person is in? |
+- The agent was as accurate as the fixed rule, but not more efficient: more calls and about three times the time.
+- The agent never cited a number that no tool had returned.
+- The rule is misled when two boards give a false reading at the same moment (7 of 18 brief-noise cases wrong).
+- The agent believes a board that looks healthy and confident (11 of 12 physically disturbed boards wrong).
+- The learned policy did not carry over to a session it had not seen.
+- Signing works: 342 attack packets and 49,210 replayed packets were all rejected. A signature does not prove that a
+  reading is true: a board with a broken antenna kept sending correctly signed packets.
 
-Details, status and next steps for each are in the latest file under [`Research/`](Research/).
+One room, one person, six runs. The numbers show where each method fails. They are not general accuracy figures.
+The limits are listed in the paper and in the report.
 
 ## Hardware
 
 | Item | Detail |
 |---|---|
-| Cognitum Seed | Raspberry Pi Zero 2 W based, firmware 0.22.5, reached over USB at `169.254.42.1` |
-| 2 sensor boards | Seeed XIAO ESP32-S3 (8 MB flash), RuView CSI firmware v0.8.8, external antenna attached |
-| Router | Any 2.4 GHz WiFi network the boards and the computer can join |
-| Computer | macOS with [`uv`](https://docs.astral.sh/uv/) |
+| Router | A home Wi-Fi router on 2.4 GHz, channel 1 |
+| 4 sensing boards | Seeed XIAO ESP32-S3 (8 MB flash) with external antenna, running the signed firmware in `firmware/` |
+| Hub | Cognitum Seed (Raspberry Pi Zero 2 W class), firmware 0.22.5, reached over USB at `169.254.42.1` |
+| Laptop | macOS with [`uv`](https://docs.astral.sh/uv/). Runs the labels, the LLM agent and the checks. |
 
-The boards do not work without their external antennas.
+The boards do not work without their external antennas. Node 4's antenna connector broke during the project. It was
+kept as a real example of a faulty board.
 
 ## How it fits together
 
 ```
-[router] ~~ WiFi ~~ [ESP32 node 1] ──┐
-         ~~ WiFi ~~ [ESP32 node 2] ──┤ UDP port 5006
-                                      ▼
-                               [computer]  motion analysis, occupancy decision
-                                      │ HTTPS over USB
-                                      ▼
-                              [Cognitum Seed]  stores, chains and signs each event
-```
-
-## Quick start
-
-```bash
-uv sync                               # install dependencies
-
-uv run seed_check.py                  # is the Seed connected and healthy?
-uv run motion_live.py                 # live quiet / ACTIVE readout for each board
-
-# occupancy log: leave the room empty for the first 60 s so it can calibrate
-uv run occupancy_log.py --calibrate 60 --hold 60
-uv run occupancy_log.py --read        # list the events stored on the Seed
-uv run occupancy_log.py --verify      # check the Seed's chain and every signature
+[router] ~~ Wi-Fi ~~ [4 ESP32-S3 boards]   each packet signed with the board's key and a fresh challenge
+                            | UDP
+                            v
+                    [Seed: link_receiver.py]   checks every packet, decides every 2 seconds,
+                            |                  writes one signed, hash-chained record per decision
+                            | records copied as they are written
+                            v
+                    [Laptop: live_agent.py]    flags a board that disagrees or looks unhealthy, then asks
+                                               the fixed rule, the learned policy and the LLM agent
+                                               (the agent calls the tools in mcp_live.py)
 ```
 
 ## Scripts
 
+**Sensing, signing and checking**
+
 | Script | Purpose |
 |---|---|
-| `seed_check.py` | Health report for the Seed: identity, sensors, whether data is real or synthetic |
-| `motion_live.py` | One line per second per board: motion score and quiet/ACTIVE state |
-| `occupancy_log.py` | Occupancy logger. Calibrates in an empty room, then writes signed start/end events to the Seed |
-| `csi_capture.py` | Records every packet for N seconds and reports link health and signal variation per board |
-| `presence_live.py` | Decodes the firmware's own once-per-second summary packets (its presence score is not reliable here) |
+| `link_receiver.py` | The receiver on the Seed. Checks packets, calibrates, decides, writes signed records, grants fast sampling. |
+| `verify_events.py` | Rechecks every record's signature, hash and chain link. |
+| `evidence_query.py`, `mcp_evidence.py` | Answers "was the room occupied from A to B, and what supports it?" from verified records. The second file offers this as MCP tools. |
+| `attack_live.py` | Sends changed, forged, copied, replayed and delayed packets to test the link. |
+| `replay_systems.py` | Replays one recorded session through three receivers: ordinary logging, signed, signed with consistency check. |
+| `overhead_bench.py` | Measures what the checks cost on the Seed. |
 
-## Setting up a sensor board
+**Building and scoring the test cases from recordings**
 
-1. Attach the external antenna to the board's U.FL socket.
-2. Flash the firmware bundle in `esp32/s3-8mb/` (commands are in `esp32/s3-8mb/FLASHING.md`).
-3. Write the WiFi settings and the collector's address with RuView's `provision.py`
-   (see `docs/raw/github/SOURCES.md` for where to get it):
+| Script | Purpose |
+|---|---|
+| `record_session.py`, `analyse_session.py`, `offline_eval.py` | Record a session with key-press labels and evaluate it. |
+| `fault_episodes.py` | Picks every reading in which a board is flagged and builds the 146 test cases (`episodes/`). |
+| `diagnose.py` | The fixed rule, majority vote, and the first LLM version without tools. |
+| `mcp_diagnose.py`, `diagnose_agent.py` | The four tools on recorded cases, and the LLM agent that uses them. |
+| `learned_policy.py` | Trains and tests the cost-aware decision tree. |
 
-   ```bash
-   printf '%s' 'wifi-password' > ~/.esp32_wifi_pass && chmod 600 ~/.esp32_wifi_pass
-   uvx --with esptool --with esp-idf-nvs-partition-gen --with pyserial python provision.py \
-     --port /dev/cu.usbmodemXXXX --chip esp32s3 --ssid "network-name" \
-     --password-file ~/.esp32_wifi_pass --target-ip <collector-ip> --target-port 5006 --node-id 1
-   ```
-4. Power it from USB. It joins the WiFi and starts sending on its own.
+**Live agent**
 
-Placement advice and how many boards to use: [`docs/06-what-wifi-sensing-can-detect.md`](docs/06-what-wifi-sensing-can-detect.md).
+| Script | Purpose |
+|---|---|
+| `live_start.sh` | Copies the receiver to the Seed and starts a labelled session. |
+| `live_agent.py` | Follows the Seed's records and starts an investigation when a board is flagged. |
+| `mcp_live.py` | The five live tools, including `request_fast_sampling`. |
+| `live_control.py` | Sends a fast-sampling request to the receiver (runs on the Seed). |
+| `live_score.py`, `rescore_live2.py` | Verify the records of a live run and score the three investigators. |
+| `simulate_boards.py`, `replay_live.py` | Replay a recorded session at its recorded pace as if it were live. |
 
-## Warnings
+**Earlier work (October)**: `seed_check.py`, `motion_live.py`, `presence_live.py`, `occupancy_log.py`,
+`csi_capture.py`. These use the original unsigned firmware in `esp32/`.
 
-- **Do not call `POST /api/v1/store/compact` on Seed firmware 0.22.5.** After a compaction the Seed's store failed its
-  integrity check at the next restart and was emptied. This happened twice. See `docs/05`, section 13.
-- **Over USB the Seed applies no authentication** to write endpoints. Anything plugged into it has full control.
-- **The Seed's clock is not synchronised.** Event times in this project come from the collecting computer.
-- **A person sitting still longer than the hold time is logged as a vacancy.**
-- **Never commit WiFi passwords.** The provisioning step reads the password from a file outside this repository.
+## Repeating the main results
+
+```bash
+uv sync
+
+# 146 recorded cases: build them, then score the rule, the saved LLM answers and the learned policy
+uv run --with numpy --with cryptography fault_episodes.py
+uv run --with numpy diagnose.py
+python3 learned_policy.py
+
+# 63 live cases: rescore from the saved records
+uv run --with numpy --with cryptography rescore_live2.py
+
+# check the signed records of a run
+uv run --with cryptography verify_events.py events/live/empty1 --pubkey events/seed/receiver_public_key.hex
+```
+
+The LLM runs (`diagnose_agent.py`, `live_agent.py`) need the `claude` command line tool and an account. The exact
+commands for every step, including a live session on the boards, are in section 16 of the report.
+
+## Firmware
+
+`firmware/signed-csi-node/` is the board firmware. It started from the open-source RuView CSI firmware (version
+0.8.8) and adds per-board signing, the challenge from the Seed, and fast sampling.
+
+```bash
+cd firmware/signed-csi-node
+docker run --rm -v "$(pwd):/project" -w /project espressif/idf:v5.4 bash -c "idf.py build"
+../flash_fast_sampling.sh /dev/cu.usbmodemXXXX        # writes the app only, keeps Wi-Fi settings and key
+```
+
+`firmware/provision_signed.py` writes the Wi-Fi settings, the node number and the board's secret key. Keys are stored
+outside this repository.
 
 ## Repository layout
 
 | Path | Contents |
 |---|---|
-| `Research/` | Dated research updates |
-| `docs/00-README.md` | Index to the documentation set and a summary of where things stand |
-| `docs/01` to `docs/06` | Seed REST API reference (142 endpoints), on-device guide, MCP reference, cog store, findings, sensing guide |
-| `docs/10` to `docs/12` | What Cognitum's website says |
-| `docs/20` to `docs/22` | Python SDK, architecture and protocol, firmware releases, issues, cogs |
-| `docs/30` | How RuView WiFi sensing works and how to set it up |
-| `docs/raw/` | Captured API responses, device pages, website extracts, incident files |
-| `docs/tools/` | Scripts that generated `docs/01` to `docs/04` |
-| `esp32/` | Firmware bundle, original firmware backups, raw captures (`*.bin`), run logs, board photos |
+| `Research/` | Paper, presentation, report, earlier updates, slide build scripts |
+| `events/` | Signed records, saved packets, labels and results of the Seed and live runs |
+| `episodes/` | The 146 recorded test cases, the learned policy file and all results on them |
+| `esp32/sessions/` | Raw recordings of the first sessions |
+| `firmware/` | Signed board firmware, built images, flashing and provisioning scripts |
+| `reports/`, `research_notes/` | Literature reviews and the notes behind them |
+| `docs/` | Reference material on the Seed and on the original firmware (API, findings, setup) |
 
-Third-party repositories used as sources are not stored here; `docs/raw/github/SOURCES.md` lists them with the exact
-commits read.
+## Warnings
 
-## Documentation
-
-Start with [`docs/00-README.md`](docs/00-README.md), then
-[`docs/05-this-device-state-and-findings.md`](docs/05-this-device-state-and-findings.md) for what was tested and found.
+- **Do not call `POST /api/v1/store/compact` on Seed firmware 0.22.5.** After a compaction the Seed's store failed its
+  integrity check at the next restart and was emptied. This happened twice. See `docs/05`, section 13.
+- **The Seed ships with a published default password and applies no authentication over USB.** Change the password.
+- **The Seed has no clock battery.** Set its clock from the laptop before each run.
+- **Calibrate with the room truly empty.** A calibration that includes a person makes every later score wrong.
+- **Never commit Wi-Fi passwords or board keys.** Provisioning reads them from files outside this repository.
